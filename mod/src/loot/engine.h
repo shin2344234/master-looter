@@ -64,7 +64,8 @@ namespace ml::loot
     bool ChestParse(uintptr_t sender, uint32_t target, bool after);
     // The same either side of its parse of a discard, the request a drop by
     // hand raises. Before: reads the slot and tells the scan to expect the
-    // item on the ground at `at`, the world position the payload names. After:
+    // item on the ground at `at`, the world position the payload names, or
+    // where the player stands when `at` is null. After:
     // says in the log whether it left the bag. The scan leaves it there.
     bool HandDropParse(uintptr_t sender, uint16_t key, uint16_t slot, long long amount, const float* at, bool after);
     // Whether a pet is reaching for something the player dropped by hand.

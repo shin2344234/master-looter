@@ -18,6 +18,7 @@
 #include "core/rules.h"
 #include "core/settings.h"
 #include "loot/breakjudge.h"
+#include "loot/discardlayout.h"
 #include "loot/scanretry.h"
 #include "loot/respawn.h"
 
@@ -26,6 +27,7 @@ using loot::BreakVerdict;
 using loot::JudgeBreak;
 using loot::NextScanRetryMs;
 using loot::IsRespawnOf;
+using loot::DiscardSpotOffset;
 
 static int g_failed = 0, g_passed = 0;
 
@@ -57,6 +59,17 @@ static void BreakTiming()
     const uint32_t w = 0xFFFFFF00u;
     Check(JudgeBreak(w + 1549, w, w + 50, false) == BreakVerdict::Wait, "wrap: 1499 ms after the run is still waited on");
     Check(JudgeBreak(w + 1550, w, w + 50, false) == BreakVerdict::NotVein, "wrap: judged across the tick counter wrapping");
+}
+
+static void DiscardLayout()
+{
+    // Demon9886, issue #248: items dropped out of the bag went straight back
+    // in. The spot is where 2.03.00 put it and where 1.0.0.3840 puts it now.
+    Check(DiscardSpotOffset(230) == 0x11, "a 230-byte discard body has its spot at +0x11");
+    Check(DiscardSpotOffset(234) == 0xD1, "a 234-byte discard body has its spot at +0xD1");
+    Check(DiscardSpotOffset(234) + 12 <= 5u + 234u, "the 3840 spot ends inside the packet");
+    Check(DiscardSpotOffset(0) == 0 && DiscardSpotOffset(229) == 0 && DiscardSpotOffset(240) == 0,
+          "a body length nobody has read gives no spot");
 }
 
 static void ScanRetry()
@@ -492,6 +505,7 @@ int main()
 
     BreakTiming();
     ScanRetry();
+    DiscardLayout();
     Respawns();
     SeaMounts();
     ProtectedTags();

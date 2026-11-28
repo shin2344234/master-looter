@@ -652,6 +652,7 @@ namespace ml::loot
         bool     scanLive = false;  // the scan was running then, so it knows what already lay there
         Vec3     stamp{};           // the scan centre when the scan took the note
         bool     useStamp = false;  // measure from the stamp, because the frames did not convert
+        bool     noSpot = false;    // the request's layout gave no spot, so the stamp is all there is
         DWORD    seenAt = 0;        // when the spot first came within reach of the scan; the window runs from here
         float    nearest = -1.0f;   // the closest thing of the same row the scan saw, for the log
     };
@@ -5474,8 +5475,14 @@ namespace ml::loot
     // moment later, and if it is later, withdrawing would hand every drop back
     // to the scan. A note left open for a refused drop costs fifteen seconds
     // of watching for something that never lands.
+    //
+    // Per thread, so the parse needs no test of which thread it is on. The
+    // test it used to have, a context at the TLS block's +0x250, was learned
+    // on 2.03.00 and never checked again. On 1.0.0.3840 the byte beside it
+    // that picks the world root moved from +0x1EC to +0x1FB, and if the
+    // context moved too, every drop was refused here without a word.
     struct HandParse { uintptr_t holder; uint16_t key, slot, tid; uint32_t iid; long long count; };
-    static HandParse g_handParse{};
+    static thread_local HandParse g_handParse{};
 
     // The occupied slot `slot` of the inventory the key names. False when it
     // is empty or the holder cannot be read.
@@ -5497,15 +5504,32 @@ namespace ml::loot
         if (!after)
         {
             g_handParse = {};
-            if (!sender || !at || slot == 0xFFFF || amount <= 0 || !hooks::ThreadContext()) return false;
+            if (!sender || slot == 0xFFFF || amount <= 0)
+            {
+                LOG("[drop] a discard request was not watched: sender %s, slot %u, amount %lld",
+                    sender ? "present" : "missing", slot, amount);
+                return false;
+            }
             const uintptr_t holder = game::HolderNow(sender);
             game::InvEntry e{};
-            if (!holder || !SlotAt(holder, key, slot, &e)) return false;
+            if (!holder)
+            {
+                LOG_ERR("[drop] your drop from slot %u was not recorded: the sender has no bag holder on this thread (context %s); "
+                        "the mod may pick it straight back up", slot, hooks::ThreadContext() ? "set" : "null");
+                return false;
+            }
+            if (!SlotAt(holder, key, slot, &e))
+            {
+                LOG_ERR("[drop] your drop from slot %u was not recorded: inventory key %u slot %u reads empty in the sender's bag "
+                        "(type %u); the mod may pick it straight back up", slot, key, slot, game::InvTypeLookup(key));
+                return false;
+            }
             HandDrop d;
             d.tid = e.tid;
             d.bagIid = e.iid;
             d.left = static_cast<int>(amount < 256 ? amount : 256);
-            for (int a = 0; a < 3; ++a) d.world[a] = at[a];
+            if (at) for (int a = 0; a < 3; ++a) d.world[a] = at[a];
+            else d.noSpot = true;
             d.at = GetTickCount();
             d.pass = static_cast<uint32_t>(InterlockedCompareExchange(&g_handPass, 0, 0));
             // Two seconds covers the slowest scan rate the menu allows.
@@ -5598,7 +5622,7 @@ namespace ml::loot
         // be converted. Any other note has only the converted spot, and waits
         // for a pass that has it.
         auto spotOf = [&](const HandDrop& d, Vec3* out) {
-            if (d.scanLive && (d.useStamp || !haveOff)) { *out = d.stamp; return true; }
+            if (d.noSpot || (d.scanLive && (d.useStamp || !haveOff))) { *out = d.stamp; return true; }
             if (!haveOff) return false;
             out->x = d.world[0] - off[0]; out->y = d.world[1] - off[1]; out->z = d.world[2] - off[2];
             return true;
@@ -5681,6 +5705,7 @@ namespace ml::loot
                 LOG("[drop] nothing new turned up within 5 m of where the game put the %s you dropped; %s%s%s",
                     it ? it->name.c_str() : "item", nearest,
                     d.scanLive ? "" : ", and the scan was not running the whole time since the drop",
+                    d.noSpot ? ", measured from where you stood because the request named no spot" :
                     d.useStamp ? ", measured from where you stood because the frames did not convert" : "");
             }
             g_handDrops.erase(g_handDrops.begin() + static_cast<long>(i));
