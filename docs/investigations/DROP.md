@@ -231,6 +231,26 @@ behind it for any item that turns out to get a new id when it lands. The
 opposite direction does not hold: a pick-up gives the bag a new id, which the
 duplicate probe of 15 September 2026 found on all 133 of its tries.
 
+## The discard request on 1.0.0.3840
+
+Issue #248, read from the exe on 28 November 2026 with no drop played. The
+body is 234 bytes now, where 2.03.00 sent 230. The parser at `+0x2E36630`
+still reads the key at +5, the slot at +7 and the amount at +9, and still
+refuses a request whose consumed length differs from the field at +3. What
+follows is a 222-byte block that `+0x279AD90` fills field by field in wire
+order: 0x88 bytes through `+0x15558D0`, 40 through `+0x16CEF00` at +0x88, 16
+through `+0x16CEE20` at +0xB0, then 12 at +0xC0, 4, 8, 4, 1 and 1. The drop
+routine `+0x2FB2DE0` takes that block, and its zero test `+0x279AC00` reads
++0xC0, +0xC4 and +0xC8. So the landing spot is +0xD1 in the packet. At +0x11
+3840 carries the first field of the block instead, which the mod read as the
+spot until this. `DiscardSpotOffset` in `discardlayout.h` picks the offset by
+body length, and the first request of each length writes `[drop] the discard
+request carries a N-byte body` with the offset and the spot it read.
+
+The drop routine's world-root byte in the TLS block moved from +0x1EC to
++0x1FB. Whether the context at +0x250 moved with it was not settled, so the
+hand-drop note no longer depends on it.
+
 ## Chests the mod opens
 
 Issue #89. Sov asked on 27 September 2026 whether the drop could happen on
