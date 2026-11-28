@@ -394,10 +394,13 @@ namespace ml::sig
     // only the fallback when the table cannot be read. 34 on 1.0.0.3392. The 12
     // written here before was Dead_Loot_Swim on 1.0.0.2976, where Dead_Loot_Pet
     // was 13, so on that build the body half of the pet switch refused the
-    // wrong row.
+    // wrong row. Exe 1.0.0.3840 put one row in front of it, so it is 35 there
+    // (34 on 3732), and its row index in the 3840 record agrees with that
+    // position; the fallback is chosen by table layout.
     inline constexpr const char*    kStr_InteractionTable    = "interactioninfo";
     inline constexpr const char*    kRowKey_DeadLootPet      = "Dead_Loot_Pet";
     inline constexpr unsigned short kInteraction_DeadLootPet = 34;
+    inline constexpr unsigned short kInteraction_DeadLootPet3840 = 35;
 
     // Event descriptor classes (ids are looked up by class name at runtime).
     inline constexpr const char* kDesc_Search = "TrocTrProcessLootingDeadDropOnceTimer";

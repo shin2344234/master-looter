@@ -1523,6 +1523,7 @@ namespace ml::game
     }
     int ItemTableState() { return g_tableState; }
     bool ItemTableLazy() { return g_table3663 && !g_table3840; }
+    bool Tables3840() { return g_table3840; }
 
     bool ItemKeyForType(uint16_t typeId, char* out, size_t n)
     {

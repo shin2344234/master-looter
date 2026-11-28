@@ -151,6 +151,9 @@ namespace ml::game
     // True when the game builds table rows lazily (exe 1.0.0.3663 on), so a
     // missing key can mean a row not built yet rather than a nameless item.
     bool ItemTableLazy();
+    // True when the static tables use the exe 1.0.0.3840 layout. Known once
+    // ResolveAll has run.
+    bool Tables3840();
     uint32_t ItemTableCount();
     bool ItemKeyForType(uint16_t typeId, char* out, size_t n);
     bool GimmickKeyForType(uint16_t typeId, char* out, size_t n);

@@ -1117,6 +1117,14 @@ namespace ml::loot::hooks
     static volatile LONG g_deadLootPetRow = ml::sig::kInteraction_DeadLootPet;
     static volatile LONG g_interRowsDone = 0;
 
+    // The written-down row for this build's table layout. Exe 1.0.0.3840 put
+    // one row in front of Dead_Loot_Pet, so 3732's 34 names another interaction
+    // there.
+    static unsigned short DeadLootPetFallback()
+    {
+        return game::Tables3840() ? ml::sig::kInteraction_DeadLootPet3840 : ml::sig::kInteraction_DeadLootPet;
+    }
+
     void ResolveInteractionRows()
     {
         if (g_interRowsDone) return;
@@ -1132,11 +1140,12 @@ namespace ml::loot::hooks
         {
             InterlockedExchange(&g_deadLootPetRow, row);
             LOG("[pet] %s is interaction row %d on this build%s", ml::sig::kRowKey_DeadLootPet, row,
-                row == ml::sig::kInteraction_DeadLootPet ? ", as written down" : ", not the row written down; using the table's");
+                row == DeadLootPetFallback() ? ", as written down" : ", not the row written down; using the table's");
         }
         else
-            LOG_ERR("[pet] %s was not found in %s; the body half of the pet switch keeps row %u, its place in the base table of 1.0.0.3392",
-                    ml::sig::kRowKey_DeadLootPet, ml::sig::kStr_InteractionTable, ml::sig::kInteraction_DeadLootPet);
+            LOG_ERR("[pet] %s was not found in %s; the body half of the pet switch keeps row %u, its place in the base table of %s",
+                    ml::sig::kRowKey_DeadLootPet, ml::sig::kStr_InteractionTable, DeadLootPetFallback(),
+                    game::Tables3840() ? "1.0.0.3840" : "1.0.0.3392 to 1.0.0.3732");
     }
 
     static uint64_t hkHasInteraction(void* self, void* a2, void* a3, void* a4)
@@ -1230,6 +1239,16 @@ namespace ml::loot::hooks
     // so it takes both or it reports that it has none.
     static void InstallPetLooting()
     {
+        // Signatures and the table layout are resolved before any hook goes
+        // in, so the row the body hook compares against until interactioninfo
+        // has been read is this build's.
+        if (!g_interRowsDone)
+        {
+            InterlockedExchange(&g_deadLootPetRow, DeadLootPetFallback());
+            LOG("[pet] until interactioninfo is read, the body half of the pet switch refuses interaction row %u, "
+                "%s's place in the %s table", DeadLootPetFallback(), ml::sig::kRowKey_DeadLootPet,
+                game::Tables3840() ? "1.0.0.3840" : "1.0.0.3392 to 1.0.0.3732");
+        }
         char petLabel[160] = "", hasLabel[160] = "";
         const uintptr_t pet = FindCondition(ml::sig::kRtti_CondPetLooting, ml::sig::kLabel_PetLooting,
                                             petLabel, sizeof petLabel);
