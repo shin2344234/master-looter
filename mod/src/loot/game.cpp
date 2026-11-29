@@ -367,15 +367,36 @@ namespace ml::game
     static void GimmickLayout()
     {
         size_t hits = 0;
-        const uintptr_t at = mem::FindUnique(kSig_SetState, &hits);
+        uintptr_t at = FindEntry(kSig_SetState, &hits);
+        uint32_t sd = 0, cd = 0;
+        bool read = at && mem::Read32(at + kOff_SetState_StateDisp, &sd) && mem::Read32(at + kOff_SetState_CounterDisp, &cd);
         if (!at)
         {
-            LOG_ERR("[sig] set_state has %zu hits; gimmick fields stay at the 3732 offsets (state +0x%X)", hits, g_gimState);
-            return;
+            // Another plugin has patched the head of set_state. The fields come
+            // out of the instructions after the helper call, which hooks leave
+            // alone, and the load and the store have to agree on the state.
+            size_t tailHits = 0;
+            const uintptr_t tail = mem::FindUnique(kSig_SetStateTail, &tailHits);
+            uint32_t store = 0;
+            if (!tail || !mem::Read32(tail + kOff_SetStateTail_StateDisp, &sd) ||
+                !mem::Read32(tail + kOff_SetStateTail_StoreDisp, &store) ||
+                !mem::Read32(tail + kOff_SetStateTail_CounterDisp, &cd) || store != sd)
+            {
+                LOG_ERR("[sig] set_state has %zu hits and its tail %zu (state load %X, store %X); gimmick fields stay at the 3732 offsets (state +0x%X)",
+                        hits, tailHits, sd, store, g_gimState);
+                return;
+            }
+            at = tail - kOff_SetStateTail_Entry;
+            uint8_t head[16] = {};
+            const bool gotHead = mem::ReadBytes(at, head, sizeof head);
+            char hex[16 * 3 + 1] = "";
+            for (size_t i = 0; gotHead && i < sizeof head; ++i)
+                snprintf(hex + i * 3, 4, "%02X ", head[i]);
+            LOG("[sig] set_state's head is patched by another plugin; layout read from its tail at +0x%llX (entry bytes now %s)",
+                static_cast<unsigned long long>(mem::Rva(tail)), gotHead ? hex : "unreadable");
+            read = true;
         }
-        uint32_t sd = 0, cd = 0;
-        if (!mem::Read32(at + kOff_SetState_StateDisp, &sd) || !mem::Read32(at + kOff_SetState_CounterDisp, &cd) ||
-            sd < 0x200 || sd > 0x400 || cd < 0x300 || cd > 0x500)
+        if (!read || sd < 0x200 || sd > 0x400 || cd < 0x300 || cd > 0x500)
         {
             LOG_ERR("[sig] set_state displacements read %X and %X, which are not a gimmick layout; offsets stay at 3732", sd, cd);
             return;
