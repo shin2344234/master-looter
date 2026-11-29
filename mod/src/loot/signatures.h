@@ -85,6 +85,20 @@ namespace ml::sig
     // again (the store), and the change counter.
     inline constexpr unsigned kOff_SetState_StateDisp   = 61;
     inline constexpr unsigned kOff_SetState_CounterDisp = 80;
+    // The same function from the nop after the helper call onward: the state
+    // load, the state store, the pointer store and the counter increment. A
+    // plugin that hooks set_state puts its own bytes over the first 58, and a
+    // jump into a cave inside the game image is invisible to FindUnderPatch,
+    // so the whole pattern found nothing and the mod read every gimmick at the
+    // 3732 offsets, where the locked byte reads 1 on everything (issue #250,
+    // 58 other plugins loaded). Unique on 1.0.0.3840 at set_state +0x3A. The
+    // load and the store name the same field, and GimmickLayout checks that.
+    inline constexpr const char* kSig_SetStateTail =
+        "90 8B AB ?? ?? 00 00 89 B3 ?? ?? 00 00 48 89 BB ?? ?? 00 00 FF 83 ?? ?? 00 00";
+    inline constexpr unsigned kOff_SetStateTail_Entry       = 0x3A; // tail match minus this is the entry
+    inline constexpr unsigned kOff_SetStateTail_StateDisp   = 3;
+    inline constexpr unsigned kOff_SetStateTail_StoreDisp   = 9;
+    inline constexpr unsigned kOff_SetStateTail_CounterDisp = 22;
     // The state field and the change counter in the layout the mod was written
     // against (1.0.0.3732). Every other gimmick field the mod reads sits at a
     // fixed distance from one of the two: the trigger-name map at the state minus
