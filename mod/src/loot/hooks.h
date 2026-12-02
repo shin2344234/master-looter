@@ -102,8 +102,11 @@ namespace ml::loot::hooks
     void InstallDrop(uintptr_t discardDesc, uintptr_t searchDesc, uintptr_t pickupDesc);
     bool DropReady();
     // The per-thread context the drop routine reads out of the exe's TLS
-    // block at +0x250. Only the game's server thread has one.
+    // block, at the offset InstallDrop reads from the routine's own code
+    // (+0x250 before 1.0.0.3840, +0x260 on it). Only the game's server
+    // thread has one.
     uintptr_t ThreadContext();
+    unsigned ThreadContextOffset();
     // One call into the drop routine. Server thread only. False when it
     // faulted; otherwise *err is the game's answer, 0 for success. The
     // transform is the position at +0 and a rotation quaternion at +0xC.

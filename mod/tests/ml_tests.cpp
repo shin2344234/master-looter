@@ -70,6 +70,20 @@ static void DiscardLayout()
     Check(DiscardSpotOffset(234) + 12 <= 5u + 234u, "the 3840 spot ends inside the packet");
     Check(DiscardSpotOffset(0) == 0 && DiscardSpotOffset(229) == 0 && DiscardSpotOffset(240) == 0,
           "a body length nobody has read gives no spot");
+
+    // thricereckless-SS, issue #252: every body search on 3840 was left
+    // unjudged because the context had moved from +0x250. The bytes are the
+    // drop routine's own, +0x2FB30A9 and +0x2FB2D6F on 1.0.0.3850.
+    const uint8_t ctxLoad[] = { 0xB9, 0x60, 0x02, 0x00, 0x00, 0x48, 0x8D, 0x95, 0xA0, 0x00, 0x00, 0x00,
+                                0x48, 0x8B, 0x75, 0x80, 0x48, 0x8B, 0x0C, 0x31 };
+    const uint8_t worldByte[] = { 0xB9, 0xFB, 0x01, 0x00, 0x00, 0x48, 0x8B, 0x1D, 0xF5, 0xE1, 0x43, 0x04,
+                                  0x80, 0x3C, 0x01, 0x00, 0x48, 0x0F, 0x45, 0x1D };
+    Check(loot::ContextOffsetIn(ctxLoad, sizeof ctxLoad) == 0x260, "the 3840 drop routine loads its context at +0x260");
+    Check(loot::ContextOffsetIn(worldByte, sizeof worldByte) == 0, "the world-root byte test is not taken for the context");
+    std::vector<uint8_t> both(worldByte, worldByte + sizeof worldByte);
+    both.insert(both.end(), ctxLoad, ctxLoad + sizeof ctxLoad);
+    Check(loot::ContextOffsetIn(both.data(), both.size()) == 0x260, "the context is found past the world-root byte");
+    Check(loot::ContextOffsetIn(ctxLoad, sizeof ctxLoad - 1) == 0, "a load cut off by the end of the code is not read");
 }
 
 static void ScanRetry()

@@ -5179,7 +5179,8 @@ namespace ml::loot
     // pile per stack.
     //
     // That routine only works on the game's server thread. It reads a context
-    // from the thread's TLS block at +0x250 that no other thread has, and a
+    // from the thread's TLS block (+0x250, +0x260 since 1.0.0.3840, read from
+    // the routine's code at install) that no other thread has, and a
     // first try from the mod's own game thread faulted on it every time. The
     // server also keeps its own actor for the player and its own holder for
     // the same bag. So this runs inside the server's parse of the mod's own
@@ -5348,7 +5349,7 @@ namespace ml::loot
             else
             { LOG("[drop] the search of %08X is not judged: neither this mod nor a companion asked for it, so it counts as searched by hand and keeps what it pays", target); return false; }
             if (!hooks::ThreadContext())
-            { LOG("[drop] %s %08X is not judged: no thread context on this thread", what, target); return false; }
+            { LOG("[drop] %s %08X is not judged: no thread context at +0x%X on this thread", what, target, hooks::ThreadContextOffset()); return false; }
             const uintptr_t holder = game::HolderNow(sender);
             if (!holder)
             { LOG("[drop] %s %08X is not judged: the sender %08X has no bag holder", what, target, eid); return false; }

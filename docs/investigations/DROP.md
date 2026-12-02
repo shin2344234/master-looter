@@ -251,6 +251,18 @@ The drop routine's world-root byte in the TLS block moved from +0x1EC to
 +0x1FB. Whether the context at +0x250 moved with it was not settled, so the
 hand-drop note no longer depends on it.
 
+It did move, to +0x260. Issue #252, 1 December 2026: a 1.6.68 log on 3840
+has 586 body searches and every one stops at `no thread context on this
+thread`, while a 1.6.65 log on 3732 judged its search with +0x250. On 3850
+the drop routine (`+0x2FB2CF0`) loads the block from gs:[0x58] at its head
+and, 0x3B9 in, reads `mov ecx, 0x260` then `mov rcx, [rcx+rsi]` and passes
+that to its next call. No other aligned load of that shape appears in its
+first 0x800 bytes. `ContextOffsetIn` in `discardlayout.h` reads the offset
+out of the routine when the hooks go in, keeps +0x250 when it finds nothing,
+and the log says `[drop] the drop routine reads its server context at
++0x260` when it worked. The mod reads the world-root byte nowhere, so its
+move needed no change.
+
 ## Chests the mod opens
 
 Issue #89. Sov asked on 27 September 2026 whether the drop could happen on

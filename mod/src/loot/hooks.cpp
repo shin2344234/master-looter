@@ -1529,13 +1529,38 @@ namespace ml::loot::hooks
         return 0;
     }
 
+    // Where the drop routine reads its context in the TLS block. +0x250 until
+    // 1.0.0.3840 moved it to +0x260, which left every body search unjudged
+    // (issue #252); InstallDrop reads it out of the routine's code now.
+    static unsigned g_ctxOff = 0x250;
+
     // gs:[0x58] is the thread's TLS array, and its first entry the exe's block.
     uintptr_t ThreadContext()
     {
         const uintptr_t arr = static_cast<uintptr_t>(__readgsqword(0x58));
         uintptr_t block = 0, ctx = 0;
-        if (!arr || !mem::ReadPtr(arr, &block) || !mem::ReadPtr(block + 0x250, &ctx)) return 0;
+        if (!arr || !mem::ReadPtr(arr, &block) || !mem::ReadPtr(block + g_ctxOff, &ctx)) return 0;
         return ctx;
+    }
+    unsigned ThreadContextOffset() { return g_ctxOff; }
+
+    // The routine is a little over 0x5E0 bytes on 3840 and loads the context
+    // 0x3B9 in. A read that fails partway leaves the default in place.
+    static void FindContextOffset(uintptr_t dropFn)
+    {
+        uint8_t code[0x800];
+        size_t n = 0;
+        while (n < sizeof code && mem::Read8(dropFn + n, &code[n])) ++n;
+        const unsigned off = loot::ContextOffsetIn(code, n);
+        if (off)
+        {
+            g_ctxOff = off;
+            LOG("[drop] the drop routine reads its server context at +0x%X in the thread's TLS block", off);
+        }
+        else
+            LOG_ERR("[drop] the drop routine's context load was not found in its first %u bytes; using +0x%X, "
+                    "and a body search that says no thread context means that offset is wrong on this build",
+                    static_cast<unsigned>(n), g_ctxOff);
     }
 
     bool CallDrop(uintptr_t holder, uint32_t* err, uintptr_t actor, uint16_t key,
@@ -1637,6 +1662,7 @@ namespace ml::loot::hooks
                     static_cast<unsigned long long>(mem::Rva(parser)));
             return;
         }
+        FindContextOffset(g_dropFn);
         const uintptr_t search = ParserOf(searchDesc);
         if (!search || !Hook("body search, server side", search, reinterpret_cast<void*>(&hkSearchParse), reinterpret_cast<void**>(&oSearchParse)))
         {
