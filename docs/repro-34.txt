@@ -19,7 +19,7 @@ ONE THING YOU HAVE TO DO
 
       https://reshade.me/downloads/ReShade_Setup_6.8.0_Addon.exe
 
-  Run it. Pick CrimsonDesert.exe in D:\SteamLibrary\steamapps\common\Crimson
+  Run it. Pick CrimsonDesert.exe in E:\Steam\steamapps\common\Crimson
   Desert\bin64, choose DirectX 10/11/12, and on the effects page untick
   everything and continue, since we want the addon and not the shaders. It
   writes dxgi.dll and ReShade.ini beside the game and finishes.

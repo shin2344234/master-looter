@@ -10,7 +10,7 @@ qword in .rdata-ish data whose value is that COL, and the vtable starts 8 after.
 """
 import os, struct, sys
 
-EXE = r"D:\SteamLibrary\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
+EXE = r"E:\Steam\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
 IMAGE_BASE = 0x140000000
 
 

@@ -18,7 +18,7 @@
 
 param([switch]$Kill)
 
-$game = "D:\SteamLibrary\steamapps\common\Crimson Desert\bin64"
+$game = "E:\Steam\steamapps\common\Crimson Desert\bin64"
 $root = "C:\working\cd mods\master looter\docs\repro-34-captures"
 $p = Get-Process CrimsonDesert -ErrorAction SilentlyContinue | Select-Object -First 1
 if (-not $p) { Write-Host "CrimsonDesert.exe is not running; nothing to capture."; exit 1 }

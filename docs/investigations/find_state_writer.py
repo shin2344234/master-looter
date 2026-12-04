@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "codex", "python-deps"))
 import capstone  # noqa: E402
 
-EXE = r"D:\SteamLibrary\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
+EXE = r"E:\Steam\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
 IMAGE_BASE = 0x140000000
 DISP = bytes([0x50, 0x03, 0x00, 0x00])   # 0x350 little-endian
 

@@ -22,8 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from statehash import hashlittle  # noqa: E402
 
-EXE = r"D:\SteamLibrary\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
-LOG = r"D:\SteamLibrary\steamapps\common\Crimson Desert\bin64\MasterLooter.log"
+EXE = r"E:\Steam\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
+LOG = r"E:\Steam\steamapps\common\Crimson Desert\bin64\MasterLooter.log"
 ASCII = re.compile(rb"[A-Za-z][A-Za-z0-9_]{2,95}")
 WIDE = re.compile(rb"(?:[A-Za-z][\x00][A-Za-z0-9_][\x00]){3,96}")
 

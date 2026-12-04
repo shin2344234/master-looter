@@ -23,7 +23,7 @@ index, so prefer this for anything that has to be right.
 import struct
 import sys
 
-EXE = r"D:\SteamLibrary\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
+EXE = r"E:\Steam\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe"
 
 # This exe carries unusual section names; the code lives in these three.
 CODE_SECTIONS = {".sbss", ".text1", ".idata"}

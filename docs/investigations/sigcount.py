@@ -1,5 +1,5 @@
 import struct,sys,re
-EXE=r'D:\SteamLibrary\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe'
+EXE=r'E:\Steam\steamapps\common\Crimson Desert\bin64\CrimsonDesert.exe'
 d=open(EXE,'rb').read()
 pe=struct.unpack_from('<I',d,0x3C)[0]
 n=struct.unpack_from('<H',d,pe+6)[0]; o=struct.unpack_from('<H',d,pe+20)[0]

@@ -12,7 +12,7 @@
 import io, os, re, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOG = r"D:\SteamLibrary\steamapps\common\Crimson Desert\bin64\MasterLooter.log"
+LOG = r"E:\Steam\steamapps\common\Crimson Desert\bin64\MasterLooter.log"
 IMAGE_BASE = 0x140000000
 STATE_OFF = 0x350
 
