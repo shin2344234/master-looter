@@ -8,6 +8,7 @@
 #include "farhook.h"
 #include "events.h"
 #include "game.h"
+#include "itemlog_merge.h"
 #include "mem.h"
 #include "signatures.h"
 #include "../core/itemdb.h"
@@ -1291,6 +1292,133 @@ namespace ml::loot::hooks
     static FnItemLogPush oItemLogPush = nullptr;
     static volatile LONG g_itemLogHidden = 0, g_itemLogShown = 0;
 
+    // GroupItemLog, issue #253, after ColMoutarde's patch against 1.6.68. A
+    // pickup line of a stackable item adds its count to a line of the same
+    // item still waiting in the queue, and is then left in its batch slot the
+    // way HideItemLog leaves one, for the game's clear to delete. The ring
+    // and the line are laid out in itemlog_merge.h. Grouping runs only when
+    // the push at the call's target still reads the ring the way the walk
+    // does (kSig_ItemLogQueuePush), and only on lines whose vtable is
+    // ItemLogData's, so a game update that moves either leaves the push
+    // running as before. The push and the panel's pop both run where the
+    // game builds its UI, and the slot is read again just before the write,
+    // so the line changed is the one the walk found.
+    static bool g_itemLogGroupReady = false;
+    static uintptr_t g_itemLogDataVt = 0;
+    static volatile LONG g_itemLogGrouped = 0;
+
+    static bool ReadItemLogLine(uintptr_t line, itemlog::Line& l)
+    {
+        uintptr_t vt = 0;
+        l.address = line;
+        return g_itemLogDataVt && mem::ReadPtr(line, &vt) && vt == g_itemLogDataVt
+            && mem::Read8(line + 8, &l.kind)
+            && mem::Read16(line + ml::sig::kOff_ItemLog_Row, &l.row)
+            && mem::Read64(line + ml::sig::kOff_ItemLog_Count, reinterpret_cast<uint64_t*>(&l.count))
+            && mem::Read64(line + ml::sig::kOff_ItemLog_CountCopy, reinterpret_cast<uint64_t*>(&l.countMirror))
+            && mem::Read64(line + ml::sig::kOff_ItemLog_Annotation, &l.annotation)
+            && mem::Read8(line + ml::sig::kOff_ItemLog_Category, &l.category)
+            && mem::Read16(line + ml::sig::kOff_ItemLog_Qualifier, &l.qualifier)
+            && mem::Read16(line + ml::sig::kOff_ItemLog_Related, &l.relatedRow);
+    }
+
+    // Both counts, only while both still hold what the walk read.
+    static bool WriteItemLogCounts(uintptr_t line, int64_t was, int64_t total)
+    {
+        if (!mem::Readable(line + ml::sig::kOff_ItemLog_Count, ml::sig::kOff_ItemLog_CountCopy + 8 - ml::sig::kOff_ItemLog_Count))
+            return false;
+        __try
+        {
+            volatile int64_t* count = reinterpret_cast<volatile int64_t*>(line + ml::sig::kOff_ItemLog_Count);
+            volatile int64_t* copy = reinterpret_cast<volatile int64_t*>(line + ml::sig::kOff_ItemLog_CountCopy);
+            if (*count != was || *copy != was) return false;
+            *copy = total;
+            *count = total;
+            return true;
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
+    }
+
+    // True when the line was added to one already waiting, so the push must
+    // not run. Every line it sees writes one [itemlog] line saying which.
+    static bool GroupItemLogLine(void* queuePtr, void* slot)
+    {
+        const uintptr_t queue = reinterpret_cast<uintptr_t>(queuePtr);
+        uintptr_t line = 0, vt = 0;
+        if (!mem::ReadPtr(reinterpret_cast<uintptr_t>(slot), &line) || !mem::ReadPtr(line, &vt))
+        {
+            LOG("[itemlog] GroupItemLog kept a line as it was: its slot %p could not be read", slot);
+            return false;
+        }
+        if (!g_itemLogDataVt)
+        {
+            const char* type = mem::RttiName(line);
+            if (!type || strcmp(type, ".?AVItemLogData@uiCommonScript@pa@@") != 0)
+            {
+                LOG("[itemlog] GroupItemLog kept a line as it was: it is a %s, not an ItemLogData",
+                    type ? type : "type with no name");
+                return false;
+            }
+            g_itemLogDataVt = vt;
+            LOG("[itemlog] ItemLogData's vtable is +0x%llX", static_cast<unsigned long long>(mem::Rva(vt)));
+        }
+        itemlog::Line in;
+        if (vt != g_itemLogDataVt || !ReadItemLogLine(line, in))
+        {
+            LOG("[itemlog] GroupItemLog kept the line at %p as it was: it does not read as an ItemLogData",
+                reinterpret_cast<void*>(line));
+            return false;
+        }
+        const Item* it = in.row != 0xFFFF ? ItemDb::ByRow(in.row) : nullptr;
+        const char* name = it ? it->Label() : "an item the table cannot name";
+        const char* refuse = nullptr;
+        if (!ItemDb::HasLiveRows()) refuse = "the game's item rows have not been read yet";
+        else if (!it) refuse = "the item table has no such row";
+        else if (!it->HasTag("stackable")) refuse = "the item does not stack";
+        else if (it->HasTag("quest")) refuse = "it is a quest item";
+        if (refuse)
+        {
+            LOG("[itemlog] kept %s x%lld as its own line (row %u): %s", name, static_cast<long long>(in.count),
+                static_cast<unsigned>(in.row), refuse);
+            return false;
+        }
+
+        itemlog::Queue q;
+        uintptr_t array = 0;
+        if (!mem::ReadBytes(queue, &q, sizeof q) || !mem::ReadPtr(queue + ml::sig::kOff_ItemLogQueue_Array, &array))
+        {
+            LOG("[itemlog] kept %s x%lld as its own line: the queue at %p could not be read", name,
+                static_cast<long long>(in.count), queuePtr);
+            return false;
+        }
+        uint32_t at = 0;
+        int64_t total = 0;
+        itemlog::Line was;
+        const itemlog::Result r = itemlog::MergePending(q, in,
+            [&](uint32_t s, itemlog::Line& p)
+            {
+                uintptr_t a = 0;
+                return mem::ReadPtr(array + 8ull * s, &a) && ReadItemLogLine(a, p);
+            },
+            [&](uint32_t s, const itemlog::Line& p, int64_t sum)
+            {
+                uintptr_t a = 0;
+                return mem::ReadPtr(array + 8ull * s, &a) && a == p.address && WriteItemLogCounts(a, p.count, sum);
+            },
+            &at, &total, &was);
+        if (r != itemlog::Result::Merged)
+        {
+            LOG("[itemlog] kept %s x%lld as its own line (row %u, %u waiting): %s", name,
+                static_cast<long long>(in.count), static_cast<unsigned>(in.row), q.count, itemlog::Why(r));
+            return false;
+        }
+        const long n = InterlockedIncrement(&g_itemLogGrouped);
+        LOG("[itemlog] grouped %s x%lld into the waiting line, which now reads x%lld (row %u, slot %u, %u waiting), "
+            "%ld grouped this session", name, static_cast<long long>(in.count), static_cast<long long>(total),
+            static_cast<unsigned>(in.row), at, q.count, n);
+        return true;
+    }
+
     static uint64_t hkItemLogPush(void* queue, void* slot)
     {
         if (!Settings::Get().hideItemLog)
@@ -1299,6 +1427,10 @@ namespace ml::loot::hooks
             if (InterlockedIncrement(&g_itemLogShown) == 1 && g_itemLogHidden)
                 LOG("[itemlog] HideItemLog is off now, so the game's pickup lines show again (%ld hidden before)",
                     static_cast<long>(g_itemLogHidden));
+            // Answering 0 leaves the grouped line in its batch slot, which the
+            // game deletes after the loop, the same as a hidden one.
+            if (Settings::Get().groupItemLog && g_itemLogGroupReady && GroupItemLogLine(queue, slot))
+                return 0;
             return oItemLogPush(queue, slot);
         }
         InterlockedExchange(&g_itemLogShown, 0);
@@ -1344,6 +1476,14 @@ namespace ml::loot::hooks
         LOG_OK("[itemlog] item log call at +0x%llX redirected, its push is +0x%llX. HideItemLog is %s; money lines "
                "are not touched.", static_cast<unsigned long long>(mem::Rva(site)),
                static_cast<unsigned long long>(mem::Rva(callee)), Settings::Get().hideItemLog ? "on" : "off");
+        g_itemLogGroupReady = mem::MatchAt(callee, ml::sig::kSig_ItemLogQueuePush);
+        if (g_itemLogGroupReady)
+            LOG_OK("[itemlog] the item log queue reads as GroupItemLog expects, so waiting lines of one item can be "
+                   "grouped. GroupItemLog is %s.", Settings::Get().groupItemLog ? "on" : "off");
+        else
+            LOG_ERR("[itemlog] the item log push at +0x%llX no longer reads its queue the way GroupItemLog expects, so "
+                    "pickup lines are not grouped this session. The game has probably been updated.",
+                    static_cast<unsigned long long>(mem::Rva(callee)));
     }
 
     bool Install()

@@ -55,6 +55,16 @@
           "help": "Stops the game listing each item you pick up on the right of the screen, whoever picked it up, the mod or you. Money lines still show. Nothing else changes: the items reach the bag the same way. Not in the in-game menu yet; this ini line is the only switch for it.",
           "order": 5
         },
+        "GroupItemLog": {
+          "label": "Group the game's pickup lines",
+          "type": "bool",
+          "group": "General",
+          "default": "0",
+          "true": "1",
+          "false": "0",
+          "help": "When you pick up a stackable item while a line for the same item is still waiting its turn on the right of the screen, the count is added to that line instead of queuing another, so fifty stones show as one line of fifty. Different items keep their own lines in order, and the line already on screen is left alone. Quest items keep their own lines. Does nothing while Hide the game's pickup lines is on. Not in the in-game menu yet; this ini line is the only switch for it.",
+          "order": 5
+        },
         "Language": {
           "label": "Menu language",
           "type": "enum",

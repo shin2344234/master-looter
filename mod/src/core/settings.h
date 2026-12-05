@@ -193,6 +193,11 @@ namespace ml
         // fraidnot and xICEMANx117, issue #124. Money lines still show.
         // Off by default and ini only, like PauseWhenMounted.
         bool  hideItemLog = false;
+        // Fold a pickup line into one of the same stackable item still
+        // waiting in the game's item log, so fifty stones show as one line of
+        // fifty. ColMoutarde, issue #253. HideItemLog wins when both are on.
+        // Off by default and ini only, like HideItemLog.
+        bool  groupItemLog = false;
         // Leave alone anything attached to a creature that is still alive, and
         // any living creature that carries a node of its own. Sov1737, 16
         // September 2026: the mod killed a group of stone crabs by extracting

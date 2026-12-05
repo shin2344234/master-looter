@@ -513,6 +513,26 @@ namespace ml::sig
     // u16 item row and +0x28 the count.
     inline constexpr unsigned kOff_ItemLog_Row   = 0x20;
     inline constexpr unsigned kOff_ItemLog_Count = 0x28;
+    // GroupItemLog, issue #253. The rest of the line, from the builders at
+    // +0xFA4020 and +0xFA40C0 on 1.0.0.3850: a second copy of the count, a
+    // qword the plain builder zeroes, a category byte, a u16 beside it, and a
+    // u16 both builders set to 0xFFFF. itemlog_merge.h has the whole layout.
+    inline constexpr unsigned kOff_ItemLog_CountCopy  = 0xE0;
+    inline constexpr unsigned kOff_ItemLog_Annotation = 0xE8;
+    inline constexpr unsigned kOff_ItemLog_Category   = 0xF0;
+    inline constexpr unsigned kOff_ItemLog_Qualifier  = 0xF2;
+    inline constexpr unsigned kOff_ItemLog_Related    = 0xF4;
+    // The push itself, matched at the call's target before GroupItemLog reads
+    // the queue: capacity at +0xC against count at +8, the grow step at +0x10,
+    // tail at +4 taken modulo capacity, the array at +0x18, the slot zeroed
+    // and count bumped. Grouping walks the ring by exactly these fields, so
+    // when the push stops reading this way grouping stays off and the push
+    // runs as before. +0xFAB0B0 on 1.0.0.3850.
+    inline constexpr const char* kSig_ItemLogQueuePush =
+        "48 89 5C 24 08 57 48 83 EC 20 48 8B D9 48 8B FA 8B 49 0C 39 4B 08 72 ?? 8B 43 10 85 C0 75 ?? "
+        "48 8B 5C 24 30 48 83 C4 20 5F C3 8D 14 01 48 8B CB E8 ?? ?? ?? ?? 8B 43 04 33 D2 8D 48 01 F7 73 0C "
+        "89 4B 04 48 8B 07 48 8B 4B 18 48 89 04 D1 B0 01 48 C7 07 00 00 00 00 FF 43 08";
+    inline constexpr unsigned kOff_ItemLogQueue_Array = 0x18;
 
     // --- Event body layout --------------------------------------------------
     // Issue #32, build 2760: the inventory delete routine that

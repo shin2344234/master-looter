@@ -78,3 +78,36 @@ themselves, it stays. A play test with the switch on answers it.
 The game's string table has "Hide Notifications", "Toggle Notifications" and
 "Hide the notification UI from the screen.", which may be a game option of its
 own. Where they are used was not traced.
+
+## Grouping waiting lines
+
+Issue #253. ColMoutarde sent a patch against 1.6.68 that adds a new pickup to
+a line of the same item still waiting in the queue. `GroupItemLog=1` is built
+from it. Read from exe 1.0.0.3850 on 5 December 2026:
+
+- The push is +0xFAB0B0. The queue it is handed is a ring: head u32 at +0,
+  tail u32 at +4, count at +8, capacity at +0xC, grow step at +0x10, the array
+  at +0x18. It writes `array[tail % capacity]`, adds one to tail and count,
+  and zeroes the batch slot.
+- The panel's update pops at +0xFA516B: `array[head % capacity]`, head plus
+  one, count minus one, and head and tail both reset to 0 when count reaches
+  0. So the waiting lines, oldest first, are `array[(head + i) % capacity]`.
+  The line on screen has already been popped.
+- An `ItemLogData` is built by +0xFA4020 or +0xFA40C0, vtable +0x5C0F148. Both
+  copy the item struct in at +0x18, which puts the row at +0x20 and the count
+  at +0x28, and copy the same count again to +0xE0. The first builder zeroes
+  +0xE8 and the second stores an extra argument there. +0xF0 is a byte and
+  +0xF2 a u16 from the caller, and +0xF4 is set to 0xFFFF.
+
+The mod matches the push's code with `kSig_ItemLogQueuePush` before grouping
+anything. A line is grouped when it reads as a plain one from the first
+builder (kind 0, a row, +0xE8 zero, +0xF4 0xFFFF, both counts equal and
+positive), the item table calls it stackable and not quest, and a waiting line
+has the same row, +0xF0 and +0xF2. Both counts on the waiting line are written,
+and only while both still hold what was read. The new line is then left in the
+batch the way HideItemLog leaves one. Every line writes `[itemlog] grouped` or
+`[itemlog] kept` with the reason.
+
+Whether the pickup sound plays once per grouped line is still not known. The
+appear sequence plays once per popped line, so fewer lines should mean fewer
+sounds, but nobody has said so from play yet.

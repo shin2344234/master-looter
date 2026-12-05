@@ -9,6 +9,7 @@
 #include <Windows.h>
 #include <cstdio>
 #include <cstring>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -19,6 +20,7 @@
 #include "core/settings.h"
 #include "loot/breakjudge.h"
 #include "loot/discardlayout.h"
+#include "loot/itemlog_merge.h"
 #include "loot/scanretry.h"
 #include "loot/respawn.h"
 
@@ -84,6 +86,89 @@ static void DiscardLayout()
     both.insert(both.end(), ctxLoad, ctxLoad + sizeof ctxLoad);
     Check(loot::ContextOffsetIn(both.data(), both.size()) == 0x260, "the context is found past the world-root byte");
     Check(loot::ContextOffsetIn(ctxLoad, sizeof ctxLoad - 1) == 0, "a load cut off by the end of the code is not read");
+}
+
+// GroupItemLog, issue #253, ColMoutarde. A ring laid out the way the game's
+// push fills it: slot = tail % capacity.
+struct FakeLog
+{
+    loot::itemlog::Queue q;
+    std::vector<loot::itemlog::Line> slots;
+    uintptr_t next = 0x1000;
+    explicit FakeLog(uint32_t cap) { q.capacity = cap; slots.resize(cap); }
+    loot::itemlog::Line Make(uint16_t row, int64_t n)
+    {
+        loot::itemlog::Line l;
+        l.address = next += 0x100; l.kind = 0; l.row = row; l.count = n; l.countMirror = n;
+        return l;
+    }
+    void Push(const loot::itemlog::Line& l) { slots[q.tail % q.capacity] = l; ++q.tail; ++q.count; }
+    void Pop() { ++q.head; if (!--q.count) q.head = q.tail = 0; }
+    loot::itemlog::Result Offer(const loot::itemlog::Line& in)
+    {
+        auto r = loot::itemlog::MergePending(q, in,
+            [&](uint32_t s, loot::itemlog::Line& p) { p = slots[s]; return true; },
+            [&](uint32_t s, const loot::itemlog::Line& p, int64_t total)
+            {
+                if (slots[s].address != p.address) return false;
+                slots[s].count = slots[s].countMirror = total;
+                return true;
+            });
+        if (r != loot::itemlog::Result::Merged) Push(in);
+        return r;
+    }
+    const loot::itemlog::Line& Waiting(uint32_t i) const { return slots[(q.head + i) % q.capacity]; }
+};
+
+static void ItemLogGrouping()
+{
+    using loot::itemlog::Result;
+    FakeLog log(8);
+    Check(log.Offer(log.Make(1319, 1)) == Result::EmptyQueue, "the first stone queues on its own");
+    for (int i = 0; i < 199; ++i) log.Offer(log.Make(1319, 1));
+    Check(log.q.count == 1 && log.Waiting(0).count == 200 && log.Waiting(0).countMirror == 200,
+          "200 stones picked up while one waits make one line of 200");
+
+    FakeLog mix(8);
+    mix.Offer(mix.Make(1319, 1));
+    mix.Offer(mix.Make(1338, 2));
+    Check(mix.Offer(mix.Make(1319, 3)) == Result::Merged, "a stone joins the waiting stone line past a timber line");
+    Check(mix.q.count == 2 && mix.Waiting(0).row == 1319 && mix.Waiting(0).count == 4 && mix.Waiting(1).row == 1338
+          && mix.Waiting(1).count == 2, "different items keep their own lines in their order");
+    mix.Pop();
+    Check(mix.Offer(mix.Make(1319, 1)) == Result::NoMatch, "a stone after the stone line left the queue gets a new line");
+    Check(mix.q.count == 2 && mix.Waiting(1).row == 1319 && mix.Waiting(1).count == 1, "the new stone line waits behind timber");
+
+    FakeLog wrap(4);
+    for (int i = 0; i < 3; ++i) { wrap.Offer(wrap.Make(static_cast<uint16_t>(10 + i), 1)); }
+    wrap.Pop(); wrap.Pop();
+    wrap.Offer(wrap.Make(20, 1));
+    wrap.Offer(wrap.Make(21, 1));
+    Check(wrap.q.tail == 5 && wrap.q.head == 2, "the ring has wrapped past its capacity");
+    Check(wrap.Offer(wrap.Make(21, 5)) == Result::Merged && wrap.Waiting(2).count == 6, "a line in the wrapped part is found");
+
+    FakeLog odd(8);
+    odd.Offer(odd.Make(1319, 1));
+    auto other = odd.Make(1319, 1); other.category = 3;
+    Check(odd.Offer(other) == Result::NoMatch, "a line of another category keeps its own line");
+    auto noted = odd.Make(1319, 1); noted.annotation = 7;
+    Check(odd.Offer(noted) == Result::NotOrdinary, "a line with an annotation keeps its own line");
+    auto split = odd.Make(1319, 2); split.countMirror = 1;
+    Check(odd.Offer(split) == Result::NotOrdinary, "a line whose two counts disagree keeps its own line");
+    auto none = odd.Make(0xFFFF, 1);
+    Check(odd.Offer(none) == Result::NotOrdinary, "a line with no item row keeps its own line");
+    auto zero = odd.Make(1319, 0);
+    Check(odd.Offer(zero) == Result::NotOrdinary, "a line of zero keeps its own line");
+
+    FakeLog big(4);
+    big.Offer(big.Make(1319, (std::numeric_limits<int64_t>::max)() - 1));
+    Check(big.Offer(big.Make(1319, 2)) == Result::Overflow, "a total past the largest count is not written");
+    Check(big.Waiting(0).count == (std::numeric_limits<int64_t>::max)() - 1, "the waiting line is untouched on overflow");
+
+    loot::itemlog::Queue bad; bad.capacity = 4; bad.count = 2; bad.head = 0; bad.tail = 3;
+    Check(!loot::itemlog::Sane(bad), "a ring whose head, count and tail disagree is refused");
+    loot::itemlog::Queue none0; none0.capacity = 0; none0.count = 1;
+    Check(!loot::itemlog::Sane(none0), "a ring with no capacity is refused");
 }
 
 static void ScanRetry()
@@ -436,6 +521,11 @@ static void NotVeins()
     Check(WriteText(ini, "[MasterLooter]\r\nConfigVersion=9\r\n\r\n[Items]\r\nHideItemLog=1\r\n"), "the misplaced HideItemLog ini is written");
     Settings::Load();
     Check(!Settings::Snapshot().hideItemLog, "HideItemLog outside [MasterLooter] does nothing");
+    Check(!Settings::Snapshot().groupItemLog, "GroupItemLog is off when the ini does not name it");
+    Check(WriteText(ini, "[MasterLooter]\r\nConfigVersion=9\r\nGroupItemLog=1\r\n"), "the GroupItemLog test ini is written");
+    Settings::Load();
+    Check(Settings::Snapshot().groupItemLog, "GroupItemLog=1 in the ini turns it on");
+    Check(!Settings::Snapshot().hideItemLog, "GroupItemLog=1 leaves HideItemLog off");
     Check(!Settings::Snapshot().skipCarriedGear, "SkipCarriedGear is off when the ini does not name it");
     Check(WriteText(ini, "[MasterLooter]\r\nConfigVersion=9\r\nSkipCarriedGear=1\r\n"), "the SkipCarriedGear test ini is written");
     Settings::Load();
@@ -520,6 +610,7 @@ int main()
     BreakTiming();
     ScanRetry();
     DiscardLayout();
+    ItemLogGrouping();
     Respawns();
     SeaMounts();
     ProtectedTags();
