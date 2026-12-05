@@ -72,7 +72,12 @@ Stack Master 1.0.6 adds `StackSize` to `StackMaster.ini`, one stack size for eve
 
 ## Installing
 
-**1.6.69 is built for game 2.06.00, exe 1.0.0.3840.** Every signature it needs also resolves on the 30 November hotfix, exe 1.0.0.3850. On game 2.05.01, exe 1.0.0.3732, use 1.6.65 from [Releases](https://github.com/shin2344234/master-looter/releases). 1.6.69 still resolves its signatures on 3732, but the item table was rebuilt for 3840 and nobody has played 1.6.66 or later on 3732, so 1.6.65 is the one made for it. 1.6.62 stays on [Releases](https://github.com/shin2344234/master-looter/releases) for game 2.05.00, exe 1.0.0.3663. That update moved every table the plugin reads item and gimmick names from. 1.6.56 still loads on it, but with no names it treats every item as unidentified, and with Unidentified nodes on it takes things it should leave. 1.6.56 is there for game 2.04.08, exe 1.0.0.3576, and 1.6.50 for a game still on exe 1.0.0.2976. The DLC update moved every function the plugin hooks, so 1.6.50 loots nothing on anything newer.
+**1.6.70 is built for game 2.06.00, exe 1.0.0.3840.** Every signature it needs also resolves on the 30 November hotfix, exe 1.0.0.3850. On game 2.05.01, exe 1.0.0.3732, use 1.6.65 from [Releases](https://github.com/shin2344234/master-looter/releases). 1.6.70 still resolves its signatures on 3732, but the item table was rebuilt for 3840 and nobody has played 1.6.66 or later on 3732, so 1.6.65 is the one made for it. 1.6.62 stays on [Releases](https://github.com/shin2344234/master-looter/releases) for game 2.05.00, exe 1.0.0.3663. That update moved every table the plugin reads item and gimmick names from. 1.6.56 still loads on it, but with no names it treats every item as unidentified, and with Unidentified nodes on it takes things it should leave. 1.6.56 is there for game 2.04.08, exe 1.0.0.3576, and 1.6.50 for a game still on exe 1.0.0.2976. The DLC update moved every function the plugin hooks, so 1.6.50 loots nothing on anything newer.
+
+What changed in 1.6.70:
+
+- `GroupItemLog=1` in `MasterLooter.ini` folds repeated pickups of one item into the line for it that is still waiting on the right of the screen, so a field of rocks gives one Stone line with the total. It is off by default and ini only. Asked for by a player, with a patch to build from.
+- This build was not tested in play.
 
 What changed in 1.6.69:
 
@@ -164,7 +169,7 @@ One scanner out of sixty-nine flags `MasterLooter.asi` on 1.6.69. Webroot calls 
 
 The number moves release to release without the code changing character: 1.2.1 scored four, 1.4.0 four, 1.5.0 two, 1.5.1 four, 1.6.0 two, 1.6.1 three, 1.6.2 three, 1.6.3 three, 1.6.4 four, 1.6.5 four, 1.6.6 four, 1.6.7 three, 1.6.8 four, 1.6.9 four, 1.6.10, the first signed build, two, 1.6.12 one, 1.6.13 one, 1.6.14 one, 1.6.15 two, 1.6.16 two, 1.6.17 one, 1.6.18 two, 1.6.19 two, 1.6.20 one, 1.6.21 one, 1.6.22 one, 1.6.23 one, 1.6.24 one, 1.6.25 two, 1.6.26 one, 1.6.27 one, 1.6.28 one, 1.6.29 one, 1.6.30 one, 1.6.31 one, 1.6.32 one, 1.6.33 two, 1.6.34 two, 1.6.35 one, 1.6.36 one, 1.6.37 one, 1.6.38 one, 1.6.39 one, 1.6.40 one, 1.6.41 one, 1.6.42 one, 1.6.43 one, 1.6.44 none, with Webroot timing out, 1.6.45 two, 1.6.46 one, 1.6.47 two, 1.6.48 one, 1.6.49 one, 1.6.50 one, 1.6.51 one, 1.6.52 one, 1.6.53 one, 1.6.54 one, 1.6.55 one, 1.6.56 one, 1.6.57 one, 1.6.58 one, 1.6.59 one, 1.6.60 one, 1.6.61 one, 1.6.62 one, 1.6.63 one, 1.6.64 one, 1.6.65 one, 1.6.66 one, 1.6.67 one, 1.6.68 one and 1.6.69 one. Microsoft flagged every one of them up to the signature, went quiet for five releases, came back for two, dropped off for five more, returned on 1.6.25, left again on 1.6.26, came back on 1.6.45 and left on 1.6.46, then flagged only the DMM zip on 1.6.59 and nothing on 1.6.60 through 1.6.69; Symantec flagged every unsigned build and none since. Everything else comes and goes: Deep Instinct flagged early builds, went quiet, came back for 1.6.33 and 1.6.34 and left on 1.6.35, CrowdStrike Falcon stayed three releases and dropped off on 1.6.6, Cynet appeared on 1.6.4, was gone by 1.6.5, came back on 1.6.6, left on 1.6.7, returned on 1.6.9 and left again with the signature, Webroot arrived on 1.6.5, a build whose one change is that it no longer creates a Direct3D device at startup, and Elastic arrived on 1.6.8, was gone again on 1.6.9, came back on 1.6.47 and left on 1.6.48. That is what a model guessing looks like, as against a scanner recognising something.
 
-Reports for 1.6.69: [the plugin](https://www.virustotal.com/gui/file/fa0376f38c1a0172f92f456f115ec26370306a6d711e62b58688f7014250ba18) and [the package](https://www.virustotal.com/gui/file/445abb3a9ee3c200eb366268433364cf43f06e12e9fb75773946b0c62d7e6e59).
+Reports for 1.6.70: [the plugin](https://www.virustotal.com/gui/file/c28d16e88a899690f51aaa58a362f781ff9992835e532787a679e2606c1c6f69) and [the package](https://www.virustotal.com/gui/file/3b62e1fea8ddeccf23a4e69e97c60eba2e98928eaf053f942986f25ec0aa649c).
 
 The guess is easy to explain. The plugin is a DLL that a loader puts inside the game, and once there it rewrites instructions in memory, searches the game's code for byte patterns, reads the keyboard before the game does and draws over Direct3D 12. A trainer does the same things, so a model trained on trainers answers trainer, and a release a day old has no install history to argue back with.
 
@@ -172,11 +177,11 @@ What it does not do is reach the network. It imports no networking library, and 
 
 Since 1.6.10 the plugin is code signed: right-click `MasterLooter.asi`, Properties, Digital Signatures shows Seth Walker, issued through Microsoft's identity-verified signing service and timestamped. A signature carries reputation from one release to the next, where a false-positive report to a vendor clears one file only, so the numbers above should move over the coming releases; this section will say whether they do.
 
-If Defender or your browser quarantines the download, restore it and exclude the game's `bin64` folder, or build from source and use your own binary. SHA-256 for 1.6.69:
+If Defender or your browser quarantines the download, restore it and exclude the game's `bin64` folder, or build from source and use your own binary. SHA-256 for 1.6.70:
 
-    445abb3a9ee3c200eb366268433364cf43f06e12e9fb75773946b0c62d7e6e59  MasterLooter-1.6.69-DMM.zip
-    e18ffba6090ea3ab062f8dec24d993c6351b462e4ebf92448e572c5e91dbcb8d  MasterLooter-1.6.69.zip
-    fa0376f38c1a0172f92f456f115ec26370306a6d711e62b58688f7014250ba18  MasterLooter.asi
+    3b62e1fea8ddeccf23a4e69e97c60eba2e98928eaf053f942986f25ec0aa649c  MasterLooter-1.6.70-DMM.zip
+    69062b6f1becdad283d2680fff2dba6a56f7fa7f6fab9e7964c0e8494fe99762  MasterLooter-1.6.70.zip
+    c28d16e88a899690f51aaa58a362f781ff9992835e532787a679e2606c1c6f69  MasterLooter.asi
 
 ## Controls
 
