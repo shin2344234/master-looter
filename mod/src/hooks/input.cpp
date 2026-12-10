@@ -37,6 +37,18 @@ namespace ml::input
     static bool    g_gcpHooked = false;
     static int     g_dbgLines  = 0;         // per-second lines used this opening
     static DWORD   g_dbgNext   = 0;
+
+    // Raw reports of each kind since the last cursor line. A position report
+    // (MOUSE_MOVE_ABSOLUTE) puts the virtual cursor where it says, so on 10
+    // December 2026, with the game clipping the OS cursor to one pixel at the
+    // top of the screen, the menu cursor moved only inside a patch near the
+    // top left while hundreds of moves a second arrived. These say which kind
+    // came and from how many devices.
+    static long      g_dbgRel = 0, g_dbgAbs = 0, g_dbgAbsUsed = 0;
+    static HANDLE    g_dbgDev[4] = {};
+    static int       g_dbgDevN = 0;
+    static POINT     g_dbgAbsAt = {};
+    static ULONGLONG g_lastRel = 0;          // tick of the last relative move
     static WNDPROC g_ours      = nullptr;
 
     // A plugin that subclasses the game window after us sits in front of our
@@ -80,18 +92,37 @@ namespace ml::input
         const RAWMOUSE& m = ri->data.mouse;
         int w, hgt; ClientSize(&w, &hgt);
         Lock();
+        bool known = false;
+        for (int i = 0; i < g_dbgDevN; ++i) if (g_dbgDev[i] == ri->header.hDevice) known = true;
+        if (!known && g_dbgDevN < 4) g_dbgDev[g_dbgDevN++] = ri->header.hDevice;
+        const ULONGLONG now = GetTickCount64();
         if (m.usFlags & MOUSE_MOVE_ABSOLUTE)
         {
-            // Absolute devices (tablets, remote desktop) report 0..65535 over the desktop.
+            // Absolute devices (tablets, remote desktop) report 0..65535 over
+            // the desktop, and the virtual desktop starts at its own origin,
+            // which is left of or above zero when a monitor sits there.
             const bool virt = (m.usFlags & MOUSE_VIRTUAL_DESKTOP) != 0;
+            const int sx0 = virt ? GetSystemMetrics(SM_XVIRTUALSCREEN) : 0;
+            const int sy0 = virt ? GetSystemMetrics(SM_YVIRTUALSCREEN) : 0;
             const int sw = GetSystemMetrics(virt ? SM_CXVIRTUALSCREEN : SM_CXSCREEN);
             const int sh = GetSystemMetrics(virt ? SM_CYVIRTUALSCREEN : SM_CYSCREEN);
-            POINT p = { static_cast<LONG>(m.lLastX * sw / 65535.0), static_cast<LONG>(m.lLastY * sh / 65535.0) };
+            POINT p = { sx0 + static_cast<LONG>(m.lLastX * sw / 65535.0), sy0 + static_cast<LONG>(m.lLastY * sh / 65535.0) };
             ScreenToClient(g_hwnd, &p);
-            g_vx = static_cast<float>(p.x); g_vy = static_cast<float>(p.y);
+            ++g_dbgAbs;
+            g_dbgAbsAt = p;
+            // A real mouse reports moves, and something that reports a place
+            // in the same moment is following the OS cursor, which the game
+            // holds in a corner. Only a device that reports places and
+            // nothing else gets to set the menu cursor.
+            if (!g_lastRel || now - g_lastRel > 1000)
+            {
+                g_vx = static_cast<float>(p.x); g_vy = static_cast<float>(p.y);
+                ++g_dbgAbsUsed;
+            }
         }
         else
         {
+            if (m.lLastX || m.lLastY) { g_lastRel = now; ++g_dbgRel; }
             g_vx += static_cast<float>(m.lLastX);
             g_vy += static_cast<float>(m.lLastY);
         }
@@ -144,6 +175,12 @@ namespace ml::input
             LOG("[input] cursor: %ld raw moves, %ld legacy moves, %ld button messages | virtual %.0f,%.0f fed as %.0f,%.0f | ImGui %.0f,%.0f of %.0fx%.0f | client %dx%d | OS cursor %ld,%ld",
                 InterlockedExchange(&g_dbgInput, 0), InterlockedExchange(&g_dbgMove, 0), InterlockedExchange(&g_dbgButton, 0),
                 vx, vy, vx * sx, vy * sy, io.MousePos.x, io.MousePos.y, io.DisplaySize.x, io.DisplaySize.y, cw, chh, os.x, os.y);
+            Lock();
+            const long rel = g_dbgRel, abs = g_dbgAbs, used = g_dbgAbsUsed; const int devs = g_dbgDevN; const POINT at = g_dbgAbsAt;
+            g_dbgRel = g_dbgAbs = g_dbgAbsUsed = 0;
+            Unlock();
+            LOG("[input] raw kinds: %ld relative moves, %ld position reports (%ld obeyed, last at client %ld,%ld), %d mouse device(s) seen",
+                rel, abs, used, at.x, at.y, devs);
         }
     }
 
