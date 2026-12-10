@@ -1,11 +1,11 @@
 # Drop sets, build 2.02.00
 
-17192 drop sets, 21771 entries, parsed from dropsetinfo.staticinfobody with every record ending on its byte boundary.
+17193 drop sets, 21774 entries, parsed from dropsetinfo.staticinfobody with every record ending on its byte boundary.
 
 ## Kinds of set
 
 - inline item: 13946
-- designed: 1346
+- designed: 1347
 - inline knowledge: 1316
 - mercenary: 321
 - inline friendly: 112
@@ -16,7 +16,7 @@ Inline sets are generated from scripts and quests (their name is literally `Item
 
 ## What entries point at
 
-- item: 19134
+- item: 19137
 - knowledge: 1829
 - character (mount): 355
 - contribution: 169
@@ -75,7 +75,7 @@ Inline sets are generated from scripts and quests (their name is literally `Item
 
 ## Items
 
-- 3321 of 8379 items appear in at least one drop set; 1682 appear in a designed set.
+- 3321 of 8363 items appear in at least one drop set; 1682 appear in a designed set.
 
 ## Field semantics
 

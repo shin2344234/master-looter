@@ -1,6 +1,6 @@
 # Master Looter item tags, build 2.02.00
 
-8379 items parsed from iteminfo.staticinfobody; 8307 have an English name.
+8363 items parsed from iteminfo.staticinfobody; 8291 have an English name.
 
 ## Class column (one per item, first match in priority order)
 
@@ -27,7 +27,6 @@
 - shield: 100
 - mount-gear: 94
 - accessory: 92
-- storage: 91
 - gloves: 91
 - recipe-food: 85
 - other: 84
@@ -36,6 +35,7 @@
 - kuku-power-core: 78
 - fish: 77
 - bounty-notice: 76
+- storage: 75
 - treasure: 73
 - recipe-book: 72
 - treasure-map: 69
@@ -115,8 +115,8 @@
 
 ## All tags
 
-- tier-0: 4778
-- stackable: 3403
+- tier-0: 4762
+- stackable: 3402
 - armor: 2288
 - wild: 1749
 - goods: 1736
@@ -126,22 +126,22 @@
 - tier-1: 1283
 - quest: 1254
 - knowledge: 1233
-- no-sell: 1150
+- no-sell: 1148
 - extractable: 1108
-- furniture: 1055
 - body-armor: 1042
-- no-discard: 1009
+- furniture: 1039
+- no-discard: 993
 - tier-2: 897
 - leather: 882
 - tier-3: 805
-- important: 759
+- important: 758
 - weapon: 623
 - cloth: 563
 - housing-only: 563
 - recipe: 554
 - plate: 551
 - docking: 542
-- gimmick: 486
+- gimmick: 485
 - keepsake: 484
 - decoration: 431
 - restores-hp: 417
@@ -179,12 +179,12 @@
 - light: 118
 - use-immediately: 116
 - recipe-abyss-gear: 112
-- storage: 112
 - recipe-book: 108
 - backpack: 105
 - seafood: 101
 - shield: 101
 - mount-gear: 98
+- storage: 96
 - sword: 88
 - recipe-food: 85
 - banner: 82
@@ -281,7 +281,6 @@
 - grain: 9
 - magic-bullet: 9
 - beetle: 8
-- character-exclusive: 8
 - currency-pack: 8
 - legendary-animal: 8
 - recipe-armor: 8
@@ -320,6 +319,7 @@
 - bee: 3
 - bracelet: 3
 - centipede: 3
+- character-exclusive: 3
 - drill: 3
 - kuku-pot: 3
 - moth: 3

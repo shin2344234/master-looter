@@ -1924,7 +1924,6 @@ gimmick_woodlog_set_05_02_pail	wood		Woodlog set 05 02 pail	name	0		0	0	0
 gimmick_woodlog_set_05_03_pail	wood		Woodlog set 05 03 pail	name	0		0	0	0
 gimmick_woodlog_set_05_04_pail	wood		Woodlog set 05 04 pail	name	0		0	0	0
 gimmick_woodlog_set_05_05_pail	wood		Woodlog set 05 05 pail	name	0		0	0	0
-me_00_str_cliffstone_001_0001	stone		Me 00 str cliffstone 001	name	0	Sealed_Abyss_Artifact_0003	0	0	0
 mo_00_prp_broken_tree_000_0001	wood		Mo 00 prp broken tree 000	name	0		0	0	0
 pa_00_veg_sea_abalone_000_0001	item	Item_Rare_Collect_Abalone	Abalone	tag	0	Item_Rare_Collect_Abalone	0	0	0
 pa_00_veg_sea_abalone_001_0001	item	Item_Rare_Collect_GiantAbalone	Giant Abalone	tag	0	Item_Rare_Collect_GiantAbalone	0	0	0

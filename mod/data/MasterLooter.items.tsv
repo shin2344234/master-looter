@@ -933,7 +933,7 @@ row	key	string_key	name	class	tags	tier	value_copper	placed_prefab	heal_hp
 931	1003989	Item_gimmick_gemstone_hanger_top_chandelier_0103	Icy White Starcluster Light	lamp	furniture gimmick knowledge lamp light no-discard stackable tier-0	0	1750		0
 932	1003990	Item_gimmick_gemstone_hanger_top_chandelier_0103_index01	Twilight Starcluster Light	lamp	furniture gimmick knowledge lamp light no-discard stackable tier-0	0	1750		0
 933	1003991	Item_gimmick_gemstone_hanger_top_chandelier_0103_index02	Lilac Starcluster Light	lamp	furniture gimmick knowledge lamp light no-discard stackable tier-0	0	1750		0
-934	1003992	Item_cd_lamp_hanger_legendanimal_0002	Twisted Nightmare Lamp	lamp	furniture gimmick housing-only lamp light no-sell stackable tier-0	0	1	cd_lamp_hanger_legendanimal_0002	0
+934	1003992	Item_cd_lamp_hanger_legendanimal_0002	Twisted Nightmare Lamp	lamp	furniture gimmick housing-only lamp light stackable tier-0	0	5000	cd_lamp_hanger_legendanimal_0002	0
 935	1002735	Legendary_Animal_PureWhite_Bion	Lamp of Crossed Dreams	lamp	furniture important lamp legendary legendary-animal light no-discard no-sell stackable tier-0	0	1		0
 936	1002736	Legendary_Animal_White_Moose	Beckoning Forest	lamp	furniture important lamp legendary legendary-animal light no-discard no-sell stackable tier-0	0	1		0
 937	1002738	Legendary_Animal_White_Stag	The Beholder	lamp	furniture important lamp legendary legendary-animal light no-discard no-sell stackable tier-0	0	1		0
@@ -2182,189 +2182,189 @@ row	key	string_key	name	class	tags	tier	value_copper	placed_prefab	heal_hp
 2180	1000559	MarniDragon_DemenissLetter	Caliburn's Orders	document	document quest tier-0 wild	0	27		0
 2181	1001291	Paper_Kuku_Pot	Mysterious Pot Crafting Contract	document	document quest tier-0 wild	0	27		0
 2182	1001337	Quest_PendantInSnow_Letter	Letter to Younger Brother	document	document quest tier-0 wild	0	27		0
-2183	1001745	Quest_CelesterToBarden	Celeste's Confidential Letter	document	document quest tier-0 wild	0	2		0
-2184	1001776	Memo_RuinedChapel	Mysterious Note	document	document quest tier-0 wild	0	27		0
-2185	1001857	Memo_SebastianMemo	Mapmaker's Note	document	document quest tier-0 wild	0	2		0
-2186	1003697	Quest_Hunter_Letter	A Hunter's Letter	document	document quest tier-0 wild	0	27		0
-2187	1001846	NoticePaper_Finale_Timberton	Harris's Letter	document	document quest tier-0 wild	0	2		0
-2188	1001774	NoticePaper_Finale_Byron	Warning Written in Blood	document	document quest tier-0 wild	0	2		0
-2189	1001879	NoticePaper_Finale_Calphade	Letter of Gratitude from Calphade	document	document quest tier-0 wild	0	27		0
-2190	1001803	Memo_Judgment	Warning of Judgment	document	document quest stackable tier-0 wild	0	27		0
-2191	1000959	Quest_ByronMyurdin_Letter	Letter from Abroad	document	document quest tier-0 wild	0	2		0
-2192	1000960	Quest_ByronBastier_Letter	Anonymous Letter	document	document quest tier-0 wild	0	2		0
-2193	1000961	Quest_ByronBastier_Letter_1	Alliance Progress Report	document	document quest tier-0 wild	0	27		0
-2194	1000962	Quest_MarchellBastier_Letter	Marshell's Letter	document	document quest tier-0 wild	0	2		0
-2195	1000969	Quest_MarchellByron_Letter	B's Secret Letter	document	document quest tier-0 wild	0	2		0
-2196	1000630	Letter_Visione_MotherLetter	Letter from a Mother	document	document quest tier-0 wild	0	27		0
-2197	1002493	Paper_StonemireRuins_Report_2	Stonemire Ruins Record No. 2	document	document quest tier-0 wild	0	27		0
-2198	1002590	Paper_StonemireRuins_Report_3	Stonemire Ruins Record No. 3	document	document quest tier-0 wild	0	27		0
-2199	1002560	Memo_CabinLeftMemo	Note in the Cabin	document	document quest tier-0 wild	0	27		0
-2200	1002616	Memo_lightningstriketree	Lightning-Struck Tree	document	document quest tier-0 wild	0	27		0
-2201	1002801	Memo_ButlerLeftMemo	A Butler's Note	document	document quest tier-0 wild	0	27		0
-2202	1000706	Memo_Proceedings	Supply Delivery Log	document	document quest tier-0 wild	0	27		0
-2203	1001528	Paper_FromYann	Yann's Letter	document	document quest tier-0 wild	0	2		0
-2204	1002516	Memo_Serkis_Clue_1	Clue from Oakenshield Manor	document	document quest tier-0 wild	0	2		0
-2205	1002547	Memo_Serkis_Clue_2	Clue from Lioncrest Watchtower	document	document quest tier-0 wild	0	2		0
-2206	1003282	Memo_Serkis_FalseEvidence_1	The Thief's First Note	document	document quest tier-0 wild	0	2		0
-2207	1003283	TreasureMap_FalseEvidence_1	A Map Left at the Torchlight Beacon	document	document quest tier-0 wild	0	2		0
-2208	1001751	Memo_Serkis_FalseEvidence_2	The Thief's Second Note	document	document quest tier-0 wild	0	2		0
-2209	1001752	Memo_Serkis_FalseEvidence_3	The Thief's Third Note	document	document quest tier-0 wild	0	2		0
-2210	1002577	Memo_Serkis_Clue_3	Clue from Duskwood	document	document quest tier-0 wild	0	2		0
-2211	1002586	Memo_Serkis_Clue_4	Clue from St. Halssius	document	document quest tier-0 wild	0	2		0
-2212	1002757	Memo_Serkis_Clue_5	Clue from Fort Anvil	document	document quest tier-0 wild	0	2		0
-2213	1002987	Paper_DelesyiaInstitute_Clue_ResearchPaper	Research Suspension Warning	document	document quest tier-0 wild	0	2		0
-2214	1003252	Paper_GoldleafGuildhouse_Clue_II	Trade Schedule Log	document	document quest tier-0 wild	0	27		0
-2215	1003254	Paper_GoldleafGuildhouse_Clue_IV	Tax Notice	document	document quest tier-0 wild	0	27		0
-2216	1003256	Paper_GoldleafGuildhouse_Clue_VI	Guard's Letter	document	document quest tier-0 wild	0	27		0
-2217	1000676	Quest_Bloodcoronation_Document	Report on Myurdin's Whereabouts	document	document quest tier-0 wild	0	2		0
-2218	1001255	Quest_Bloodcoronation_CampDocument_I	Informant's First Letter	document	document quest tier-0 wild	0	27		0
-2219	1001302	Quest_Bloodcoronation_CampDocument_II	Informant's Second Letter	document	document quest tier-0 wild	0	27		0
-2220	1001303	Quest_Bloodcoronation_CampDocument_III	Informant's Third Letter	document	document quest tier-0 wild	0	27		0
-2221	1000188	Demeniss_Revolutionary_Paper_I	Demenissian Rebel's Secret Letter	document	document quest tier-0 wild	0	27		0
-2222	1002504	Quest_Paper_DrugFactory_I	Ingredient Dispenser Instructions	document	document quest tier-0 wild	0	27		0
-2223	1002511	Quest_Paper_DrugFactory_II	Washer Instructions	document	document quest tier-0 wild	0	27		0
-2224	1002512	Quest_Paper_DrugFactory_III	Grinder Instructions	document	document quest tier-0 wild	0	27		0
-2225	1002513	Quest_Paper_DrugFactory_IV	Dosing Pump Instructions	document	document quest tier-0 wild	0	27		0
-2226	1002514	Quest_Paper_DrugFactory_V	Heater Instructions	document	document quest tier-0 wild	0	27		0
-2227	1002515	Quest_Paper_DrugFactory_VI	Bottling Machine Instructions	document	document quest tier-0 wild	0	27		0
-2228	1002517	Quest_Paper_DrugFactory_VII	Lift Instructions	document	document quest tier-0 wild	0	27		0
-2229	1000856	Quest_Paper_HowToRemoveCrime	Light's Guidance	document	document quest tier-0 wild	0	27		0
-2230	1002889	Quest_Paper_TaxStatement	Tax Notice	document	document quest tier-0 wild	0	27		0
-2231	1003829	Quest_Paper_HowToMakeFundAccount	Investment Offer	document	document quest tier-0 wild	0	27		0
-2232	1002781	Quest_Paper_HowToQuenching_I	Turnali's Smithy Flyer	document	document quest tier-0 wild	0	27		0
-2233	1003644	Quest_Paper_Propagation	Wisdom Between Donation and Fruition	document	document quest tier-0 wild	0	27		0
-2234	1003646	Quest_Paper_Stamina	Lost Letter	document	document quest tier-0 wild	0	27		0
-2235	1003647	Quest_Paper_Nature	Lost Letter	document	document quest tier-0 wild	0	27		0
-2236	1003701	Quest_Paper_AbyssTeleport	White Crow's Letter	document	document quest tier-0 wild	0	27		0
-2237	1003648	Quest_Paper_Progression	Alustin's Letter	document	document quest tier-0 wild	0	27		0
-2238	1000016	Quest_Paper_ContributionShop_Hernand	Hernand Contribution Office Flyer	document	document quest tier-0 wild	0	27		0
-2239	1003657	Quest_Paper_KuKuATAG	Small Kuku A.T.A.G. Design	document	document quest tier-0 wild	0	27		0
-2240	1003836	Quest_Paper_Foodstorage	Kuku Cooler Blueprint	document	document quest tier-0 wild	0	27		0
-2241	1003837	Quest_Paper_HeavyFoodstorage	Enhanced Kuku Cooler Blueprint	document	document quest tier-0 wild	0	27		0
-2242	1002802	Quest_Paper_Damian_AirJump	Letter for Damiane	document	document quest tier-0 wild	0	27		0
-2243	1002840	Quest_Paper_Recipe_KuKu_Pot_RoketBag	Letter from Grimnir	document	document quest tier-0 wild	0	27		0
-2244	1003748	Quest_Haldin_Stolen_Map	Haldin's Hideout	document	document quest tier-0 wild	0	27		0
-2245	1003757	Quest_Paper_Chocolate_Factory_BackPack	Mobile Chocolate Workshop Research Journal	document	document quest tier-0 wild	0	27		0
-2246	1004904	Quest_Paper_MarniDragon_Boss_Rescue	Bio Power Source Experimental Log	document	document quest tier-0 wild	0	27		0
-2247	1005529	BlackBears_WantedPaper_Greyfur_Oongka	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
-2248	1005530	BlackBears_WantedPaper_Greyfur_Yann	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
-2249	1005531	BlackBears_WantedPaper_Greyfur_Nairah	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
-2250	1005532	BlackBears_WantedPaper_Greyfur_Andrew	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
-2251	1005533	BlackBears_WantedPaper_Greyfur_Russo	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
-2252	1005534	BlackBears_WantedPaper_Greyfur_Roy	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
-2253	1005538	Bandit_Greyfur_HuntingMap	Greymane Tracking Map	document	document quest stackable tier-0 wild	0	27		0
-2254	1004072	Quest_Paper_Crowman_Adoptation	Damaged Consent to Adoption	document	document quest tier-0 wild	0	27		0
-2255	1004826	Quest_Paper_Ward_List	Consent to Adoption	document	document quest tier-0 wild	0	27		0
-2256	1004073	Quest_Paper_Bastion_Secret	Bastier's Secret Letter	document	document quest tier-0 wild	0	27		0
-2257	1004074	Quest_Paper_Letter	Jian's Letter	document	document quest tier-0 wild	0	27		0
-2258	1004076	Quest_Paper_Gregor_Letter	Records of Tributes to Gregor	document	document quest tier-0 wild	0	27		0
-2259	1004217	Quest_Paper_Gregor_Record	Letter Regarding Tributes to Gregor	document	document quest tier-0 wild	0	27		0
-2260	1004077	Quest_Paper_DemenissPolice	Demeniss Tribunal	document	document quest tier-0 wild	0	27		0
-2261	1004080	Quest_Paper_MasterDoo_Ideology	Master Du's Beliefs	document	document quest tier-0 wild	0	27		0
-2262	1004081	Quest_Paper_MineFortress_Blueprint	Storm Crusher Blueprint	document	document quest tier-0 wild	0	27		0
-2263	1004082	Quest_Paper_LaserTank_Blueprint	Thunder Crusher Blueprint	document	document quest tier-0 wild	0	27		0
-2264	1004083	Quest_Paper_Marnihouse_Blueprint	Marni's Bio-Capsule Design	document	document quest tier-0 wild	0	27		0
-2265	1004084	Quest_Paper_BioExperiment_Blueprint	H.A.L.L. Bio-Capsule Design	document	document quest tier-0 wild	0	27		0
-2266	1004236	Quest_Paper_Sentry_Journal	A Guard's Memoir	document	document quest tier-0 wild	0	27		0
-2267	1004265	Quest_WantedPaper_Traitor_Hit_List	Traitor Hit List	document	document quest tier-0 wild	0	27		0
-2268	1004055	Quest_WantedPaper_Arsonist_TheFaceless	Bounty Notice - The Masked Liberator	document	document quest tier-0 wild	0	27		0
-2269	1004075	Quest_Paper_Antumbra_Contract	Pact of Antumbra	document	document quest tier-0 wild	0	27		0
-2270	1004220	Quest_Paper_MoonScribbles_01	Child's Moon Doodle	document	document quest tier-0 wild	0	27		0
-2271	1004221	Quest_Paper_MoonScribbles_02	Child's Moon Doodle	document	document quest tier-0 wild	0	27		0
-2272	1004222	Quest_Paper_MoonScribbles_03	Child's Moon Doodle	document	document quest tier-0 wild	0	27		0
-2273	1004089	Quest_Paper_Bankruptcy_Document	Notice of Bankruptcy	document	document quest tier-0 wild	0	27		0
-2274	1004223	Quest_Paper_Merrick_SeizureList	Merrick Seizure List	document	document quest tier-0 wild	0	27		0
-2275	1004224	Quest_Paper_Merrick_Letter	Merrick's Letter	document	document quest tier-0 wild	0	27		0
-2276	1004225	Quest_Paper_NoblePropertyList	Noble House's Assets List	document	document quest tier-0 wild	0	27		0
-2277	1004090	Quest_Paper_Dismissal_Document	Discharge Order	document	document quest tier-0 wild	0	27		0
-2278	1004286	Quest_Paper_Navy_Inquiry_Report	Internal Naval Investigation Records	document	document quest tier-0 wild	0	27		0
-2279	1004093	Quest_Paper_Verdict_Treason	Treason Verdict	document	document quest tier-0 wild	0	27		0
-2280	1004094	Quest_Paper_Torn_Order	Torn Subjugation Order	document	document quest tier-0 wild	0	27		0
-2281	1004095	Quest_Paper_Zoo_Flyer	Wildlife Park Flyer	document	document quest tier-0 wild	0	27		0
-2282	1004096	Quest_Paper_Balthazar_Memo	Balthazar's Note	document	document quest tier-0 wild	0	27		0
-2283	1004097	Quest_Paper_Wyvern_Species_Memo	Wyvern Traits	document	document quest tier-0 wild	0	27		0
-2284	1004098	Quest_Paper_Merchant_Warning	Warning for the Merchant Guild	document	document quest tier-0 wild	0	27		0
-2285	1004099	Quest_Paper_DeadHunter_Journal	Dead Hunter's Log	document	document quest tier-0 wild	0	27		0
-2286	1004103	Quest_Paper_LongleafForest_PatrolRecord	Longleaf Forest Patrol Report	document	document quest tier-0 wild	0	27		0
-2287	1004105	Quest_Paper_Cult_Order	Directive of the Order	document	document quest tier-0 wild	0	27		0
-2288	1004241	Quest_Paper_Delinquency_Notice	Notice of Arrears	document	document quest tier-0 wild	0	27		0
-2289	1004242	Quest_Paper_Seizure_Tag	Seizure Notice	document	document quest tier-0 wild	0	27		0
-2290	1004243	Quest_Paper_Heresy_WarningFlyer	Heresy Warning Flyer	document	document quest tier-0 wild	0	27		0
-2291	1004244	Quest_Paper_Heresy_Registry	Heretic Register	document	document quest tier-0 wild	0	27		0
-2292	1004260	Quest_Paper_UltimateWeapon_Blueprint_01	Ultimate Weapon Interior Blueprint	document	document quest tier-0 wild	0	27		0
-2293	1004261	Quest_Paper_UltimateWeapon_Blueprint_02	Ultimate Weapon Exterior Blueprint	document	document quest tier-0 wild	0	27		0
-2294	1004262	Quest_Paper_Orc_TechnicalList	Orc Technician List	document	document quest tier-0 wild	0	27		0
-2295	1004263	Quest_Paper_CaliburnSoldiers_Letter	Righteous Inquisitor's Letter	document	document quest tier-0 wild	0	27		0
-2296	1004071	Zoo_Entry_Ticket	Wildlife Park Ticket	document	document quest tier-0 wild	0	27		0
-2297	1005411	Paper_WhiteCrow_Witch_Letter	White Crow's Letter	document	document quest tier-0 wild	0	27		0
-2298	1005412	Paper_Engineer_Working_Memo	Note of a Mechanic's Grumblings	document	document quest tier-0 wild	0	27		0
-2299	1005413	ToWhiteBear_FromMyurdin_Letter	Myurdin's Letter	document	document quest tier-0 wild	0	27		0
-2300	1005414	Mechanicus_Marni_Memo	Notes on Mechanicus's Development	document	document quest tier-0 wild	0	27		0
-2301	1005415	Arboria_Caretaker_Journal	Caretaker's Journal	document	document quest tier-0 wild	0	27		0
-2302	1002322	Paper_Bruna	Bruna's Note	document	document quest tier-0 wild	0	27		0
-2303	1002415	Paper_Bruna_I	Saddler's Note	document	document quest tier-0 wild	0	27		0
-2304	1002475	Paper_Bruna_II	Royal Trading Post Note	document	document quest tier-0 wild	0	27		0
-2305	1002968	Paper_Forex	Forrex's Note	document	document quest tier-0 wild	0	27		0
-2306	1003645	Paper_Forex_I	Arms Scholar's Note	document	document quest tier-0 wild	0	27		0
-2307	1003665	Paper_Forex_II	Windrose Farm Note	document	document quest tier-0 wild	0	27		0
-2308	1003669	Paper_FriendNews	Merchant's Note	document	document quest tier-0 wild	0	27		0
-2309	1003670	Paper_FriendNews_I	Duskway Camp Note	document	document quest tier-0 wild	0	27		0
-2310	1003671	Paper_FriendNews_II	Note Found at the Fence	document	document quest tier-0 wild	0	27		0
-2311	1003676	Paper_Fiona	Fiona's Note	document	document quest tier-0 wild	0	27		0
-2312	1003677	Paper_Fiona_I	Chief Trainer's Journal	document	document quest tier-0 wild	0	27		0
-2313	1003680	Paper_FieldVoice	Excavation Site Manager's Note	document	document quest tier-0 wild	0	27		0
-2314	1003681	Paper_FieldVoice_I	Foreman's Note	document	document quest tier-0 wild	0	27		0
-2315	1003682	Paper_Aldred	Eldred's Note	document	document quest tier-0 wild	0	27		0
-2316	1003683	Paper_Aldred_I	Farmer's Note	document	document quest tier-0 wild	0	27		0
-2317	1003684	Paper_Aldred_II	Provisioner's Shop Note	document	document quest tier-0 wild	0	27		0
-2318	1003689	Paper_BoundbyLies	Wronged Man's Note	document	document quest tier-0 wild	0	27		0
-2319	1003690	Paper_BoundbyLies_I	Note at a Man's House	document	document quest tier-0 wild	0	27		0
-2320	1003694	Paper_Lenard	Leonard's Note	document	document quest tier-0 wild	0	27		0
-2321	1003695	Paper_Lenard_I	Assistant's Note	document	document quest tier-0 wild	0	27		0
-2322	1003703	Paper_Adelina	Adrina's Note	document	document quest tier-0 wild	0	27		0
-2323	1003704	Paper_Adelina_I	Carpenter's Note	document	document quest tier-0 wild	0	27		0
-2324	1003705	Paper_Adelina_II	Training Field Note	document	document quest tier-0 wild	0	27		0
-2325	1003706	Paper_Maiden	Maidon's Note	document	document quest tier-0 wild	0	27		0
-2326	1003707	Paper_Maiden_I	Harbor Manager's Note	document	document quest tier-0 wild	0	27		0
-2327	1003708	Paper_Maiden_II	Note from the Bank	document	document quest tier-0 wild	0	27		0
-2328	1003709	Paper_Harveston	Haverson's Note	document	document quest tier-0 wild	0	27		0
-2329	1003710	Paper_Harveston_I	Baker's Note	document	document quest tier-0 wild	0	27		0
-2330	1003711	Paper_Harveston_II	Church Note	document	document quest tier-0 wild	0	27		0
-2331	1003712	Paper_Flint	Flint's Note	document	document quest tier-0 wild	0	27		0
-2332	1003713	Paper_Flint_I	Potter's Journal	document	document quest tier-0 wild	0	27		0
-2333	1003716	Paper_Castiel	Castiel's Note	document	document quest tier-0 wild	0	27		0
-2334	1003717	Paper_Castiel_I	Stained Work Log	document	document quest tier-0 wild	0	27		0
-2335	1002576	Paper_VegetableBox	Produce Order Form	document	document quest tier-0 wild	0	27		0
-2336	1002581	Paper_Beatrice	Bea's Note	document	document quest tier-0 wild	0	27		0
-2337	1000550	Paper_Eliza	Elise's Note	document	document quest tier-0 wild	0	27		0
-2338	1002584	Paper_Eliza_I	Note from the Shopping Street	document	document quest tier-0 wild	0	27		0
-2339	1002585	Paper_Omar	Omar's Note	document	document quest tier-0 wild	0	27		0
-2340	1002589	Paper_Omar_I	Varnia Entrance Note	document	document quest tier-0 wild	0	27		0
-2341	1002593	Paper_BraveToLove	A Man's Note	document	document quest tier-0 wild	0	27		0
-2342	1002597	Paper_Ugmum	Ugmon's Note	document	document quest tier-0 wild	0	27		0
-2343	1002600	Paper_Drianna	Driana's Note	document	document quest tier-0 wild	0	27		0
-2344	1002604	Paper_Drianna_I	Watchtower Note	document	document quest tier-0 wild	0	27		0
-2345	1002637	Paper_Randel	Randelle's Note	document	document quest tier-0 wild	0	27		0
-2346	1002640	Paper_Randel_I	Engineer's Research Log	document	document quest tier-0 wild	0	27		0
-2347	1002646	Paper_Doni	Donny's Note	document	document quest tier-0 wild	0	27		0
-2348	1002647	Paper_Doni_I	Flower Shop Customer's Note	document	document quest tier-0 wild	0	27		0
-2349	1002482	Paper_SecretSip	Trainee's Note	document	document quest tier-0 wild	0	27		0
-2350	1002652	Paper_SecretSip_I	Note from Point of Contact	document	document quest tier-0 wild	0	27		0
-2351	1002655	Paper_RacingStage	Researcher's Note	document	document quest tier-0 wild	0	27		0
-2352	1002763	Paper_RacingStage_I	Racecourse Owner's Note	document	document quest tier-0 wild	0	27		0
-2353	1002765	Paper_Sniks	Nix's Note	document	document quest tier-0 wild	0	27		0
-2354	1002767	Paper_Sniks_I	Note from the Freesword Barracks	document	document quest tier-0 wild	0	27		0
-2355	1004304	Quest_Faction_Old_Royal_Edict	Pailune Alliance Declaration	document	document quest tier-0 wild	0	27		0
-2356	1004305	Quest_Faction_Urdavah_Letter	Letter from Scholastone Institute	document	document quest tier-0 wild	0	27		0
-2357	1004307	Quest_Faction_Payment_Statement	Billing Statement	document	document quest tier-0 wild	0	27		0
-2358	1004308	Quest_Faction_Silvermoon_Merchant_Letter	Letter to the Great Magnate of the Silvermoon Trade Group	document	document quest tier-0 wild	0	27		0
-2359	1004409	Quest_Faction_Silvermoon_Merchant_Letter_I	Letter to the Great Magnate of the Silvermoon Trade Group	document	document quest tier-0 wild	0	27		0
-2360	1004410	Quest_Faction_Silvermoon_Merchant_Letter_II	Letter to the Great Magnate of the Silvermoon Trade Group	document	document quest tier-0 wild	0	27		0
-2361	1004311	Quest_Faction_Sizlek_Plan	Sizlek's Plan	document	document quest tier-0 wild	0	27		0
-2362	1004312	Quest_Faction_Neutralzone_Strategy_Report	Neutral Territory Strategy Report	document	document quest tier-0 wild	0	27		0
-2363	1004313	Quest_Faction_Bastier_Report	Gorthak Reconnaissance Report	document	document quest tier-0 wild	0	27		0
-2364	1004314	Quest_Faction_Demeniss_Notice	Demenissian Grand General's Letter	document	document quest tier-0 wild	0	27		0
-2365	1004301	Quest_Faction_Solumena_Doctrine	Solumena Doctrine	document	document quest tier-0 wild	0	27		0
+2183	1001776	Memo_RuinedChapel	Mysterious Note	document	document quest tier-0 wild	0	27		0
+2184	1001857	Memo_SebastianMemo	Mapmaker's Note	document	document quest tier-0 wild	0	2		0
+2185	1003697	Quest_Hunter_Letter	A Hunter's Letter	document	document quest tier-0 wild	0	27		0
+2186	1001846	NoticePaper_Finale_Timberton	Harris's Letter	document	document quest tier-0 wild	0	2		0
+2187	1001774	NoticePaper_Finale_Byron	Warning Written in Blood	document	document quest tier-0 wild	0	2		0
+2188	1001879	NoticePaper_Finale_Calphade	Letter of Gratitude from Calphade	document	document quest tier-0 wild	0	27		0
+2189	1001803	Memo_Judgment	Warning of Judgment	document	document quest stackable tier-0 wild	0	27		0
+2190	1000959	Quest_ByronMyurdin_Letter	Letter from Abroad	document	document quest tier-0 wild	0	2		0
+2191	1000960	Quest_ByronBastier_Letter	Anonymous Letter	document	document quest tier-0 wild	0	2		0
+2192	1000961	Quest_ByronBastier_Letter_1	Alliance Progress Report	document	document quest tier-0 wild	0	27		0
+2193	1000962	Quest_MarchellBastier_Letter	Marshell's Letter	document	document quest tier-0 wild	0	2		0
+2194	1000969	Quest_MarchellByron_Letter	B's Secret Letter	document	document quest tier-0 wild	0	2		0
+2195	1000630	Letter_Visione_MotherLetter	Letter from a Mother	document	document quest tier-0 wild	0	27		0
+2196	1002493	Paper_StonemireRuins_Report_2	Stonemire Ruins Record No. 2	document	document quest tier-0 wild	0	27		0
+2197	1002590	Paper_StonemireRuins_Report_3	Stonemire Ruins Record No. 3	document	document quest tier-0 wild	0	27		0
+2198	1002560	Memo_CabinLeftMemo	Note in the Cabin	document	document quest tier-0 wild	0	27		0
+2199	1002616	Memo_lightningstriketree	Lightning-Struck Tree	document	document quest tier-0 wild	0	27		0
+2200	1002801	Memo_ButlerLeftMemo	A Butler's Note	document	document quest tier-0 wild	0	27		0
+2201	1000706	Memo_Proceedings	Supply Delivery Log	document	document quest tier-0 wild	0	27		0
+2202	1001528	Paper_FromYann	Yann's Letter	document	document quest tier-0 wild	0	2		0
+2203	1002516	Memo_Serkis_Clue_1	Clue from Oakenshield Manor	document	document quest tier-0 wild	0	2		0
+2204	1002547	Memo_Serkis_Clue_2	Clue from Lioncrest Watchtower	document	document quest tier-0 wild	0	2		0
+2205	1003282	Memo_Serkis_FalseEvidence_1	The Thief's First Note	document	document quest tier-0 wild	0	2		0
+2206	1003283	TreasureMap_FalseEvidence_1	A Map Left at the Torchlight Beacon	document	document quest tier-0 wild	0	2		0
+2207	1001751	Memo_Serkis_FalseEvidence_2	The Thief's Second Note	document	document quest tier-0 wild	0	2		0
+2208	1001752	Memo_Serkis_FalseEvidence_3	The Thief's Third Note	document	document quest tier-0 wild	0	2		0
+2209	1002577	Memo_Serkis_Clue_3	Clue from Duskwood	document	document quest tier-0 wild	0	2		0
+2210	1002586	Memo_Serkis_Clue_4	Clue from St. Halssius	document	document quest tier-0 wild	0	2		0
+2211	1002757	Memo_Serkis_Clue_5	Clue from Fort Anvil	document	document quest tier-0 wild	0	2		0
+2212	1002987	Paper_DelesyiaInstitute_Clue_ResearchPaper	Research Suspension Warning	document	document quest tier-0 wild	0	2		0
+2213	1003252	Paper_GoldleafGuildhouse_Clue_II	Trade Schedule Log	document	document quest tier-0 wild	0	27		0
+2214	1003254	Paper_GoldleafGuildhouse_Clue_IV	Tax Notice	document	document quest tier-0 wild	0	27		0
+2215	1003256	Paper_GoldleafGuildhouse_Clue_VI	Guard's Letter	document	document quest tier-0 wild	0	27		0
+2216	1000676	Quest_Bloodcoronation_Document	Report on Myurdin's Whereabouts	document	document quest tier-0 wild	0	2		0
+2217	1001255	Quest_Bloodcoronation_CampDocument_I	Informant's First Letter	document	document quest tier-0 wild	0	27		0
+2218	1001302	Quest_Bloodcoronation_CampDocument_II	Informant's Second Letter	document	document quest tier-0 wild	0	27		0
+2219	1001303	Quest_Bloodcoronation_CampDocument_III	Informant's Third Letter	document	document quest tier-0 wild	0	27		0
+2220	1000188	Demeniss_Revolutionary_Paper_I	Demenissian Rebel's Secret Letter	document	document quest tier-0 wild	0	27		0
+2221	1002504	Quest_Paper_DrugFactory_I	Ingredient Dispenser Instructions	document	document quest tier-0 wild	0	27		0
+2222	1002511	Quest_Paper_DrugFactory_II	Washer Instructions	document	document quest tier-0 wild	0	27		0
+2223	1002512	Quest_Paper_DrugFactory_III	Grinder Instructions	document	document quest tier-0 wild	0	27		0
+2224	1002513	Quest_Paper_DrugFactory_IV	Dosing Pump Instructions	document	document quest tier-0 wild	0	27		0
+2225	1002514	Quest_Paper_DrugFactory_V	Heater Instructions	document	document quest tier-0 wild	0	27		0
+2226	1002515	Quest_Paper_DrugFactory_VI	Bottling Machine Instructions	document	document quest tier-0 wild	0	27		0
+2227	1002517	Quest_Paper_DrugFactory_VII	Lift Instructions	document	document quest tier-0 wild	0	27		0
+2228	1000856	Quest_Paper_HowToRemoveCrime	Light's Guidance	document	document quest tier-0 wild	0	27		0
+2229	1002889	Quest_Paper_TaxStatement	Tax Notice	document	document quest tier-0 wild	0	27		0
+2230	1003829	Quest_Paper_HowToMakeFundAccount	Investment Offer	document	document quest tier-0 wild	0	27		0
+2231	1002781	Quest_Paper_HowToQuenching_I	Turnali's Smithy Flyer	document	document quest tier-0 wild	0	27		0
+2232	1003644	Quest_Paper_Propagation	Wisdom Between Donation and Fruition	document	document quest tier-0 wild	0	27		0
+2233	1003646	Quest_Paper_Stamina	Lost Letter	document	document quest tier-0 wild	0	27		0
+2234	1003647	Quest_Paper_Nature	Lost Letter	document	document quest tier-0 wild	0	27		0
+2235	1003701	Quest_Paper_AbyssTeleport	White Crow's Letter	document	document quest tier-0 wild	0	27		0
+2236	1003648	Quest_Paper_Progression	Alustin's Letter	document	document quest tier-0 wild	0	27		0
+2237	1000016	Quest_Paper_ContributionShop_Hernand	Hernand Contribution Office Flyer	document	document quest tier-0 wild	0	27		0
+2238	1003657	Quest_Paper_KuKuATAG	Small Kuku A.T.A.G. Design	document	document quest tier-0 wild	0	27		0
+2239	1003836	Quest_Paper_Foodstorage	Kuku Cooler Blueprint	document	document quest tier-0 wild	0	27		0
+2240	1003837	Quest_Paper_HeavyFoodstorage	Enhanced Kuku Cooler Blueprint	document	document quest tier-0 wild	0	27		0
+2241	1002802	Quest_Paper_Damian_AirJump	Letter for Damiane	document	document quest tier-0 wild	0	27		0
+2242	1002840	Quest_Paper_Recipe_KuKu_Pot_RoketBag	Letter from Grimnir	document	document quest tier-0 wild	0	27		0
+2243	1003748	Quest_Haldin_Stolen_Map	Haldin's Hideout	document	document quest tier-0 wild	0	27		0
+2244	1003757	Quest_Paper_Chocolate_Factory_BackPack	Mobile Chocolate Workshop Research Journal	document	document quest tier-0 wild	0	27		0
+2245	1004904	Quest_Paper_MarniDragon_Boss_Rescue	Bio Power Source Experimental Log	document	document quest tier-0 wild	0	27		0
+2246	1005529	BlackBears_WantedPaper_Greyfur_Oongka	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
+2247	1005530	BlackBears_WantedPaper_Greyfur_Yann	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
+2248	1005531	BlackBears_WantedPaper_Greyfur_Nairah	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
+2249	1005532	BlackBears_WantedPaper_Greyfur_Andrew	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
+2250	1005533	BlackBears_WantedPaper_Greyfur_Russo	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
+2251	1005534	BlackBears_WantedPaper_Greyfur_Roy	The Greymanes' Bounty Notice	document	document quest stackable tier-0 wild	0	27		0
+2252	1005538	Bandit_Greyfur_HuntingMap	Greymane Tracking Map	document	document quest stackable tier-0 wild	0	27		0
+2253	1004072	Quest_Paper_Crowman_Adoptation	Damaged Consent to Adoption	document	document quest tier-0 wild	0	27		0
+2254	1004826	Quest_Paper_Ward_List	Consent to Adoption	document	document quest tier-0 wild	0	27		0
+2255	1004073	Quest_Paper_Bastion_Secret	Bastier's Secret Letter	document	document quest tier-0 wild	0	27		0
+2256	1004074	Quest_Paper_Letter	Jian's Letter	document	document quest tier-0 wild	0	27		0
+2257	1004076	Quest_Paper_Gregor_Letter	Records of Tributes to Gregor	document	document quest tier-0 wild	0	27		0
+2258	1004217	Quest_Paper_Gregor_Record	Letter Regarding Tributes to Gregor	document	document quest tier-0 wild	0	27		0
+2259	1004077	Quest_Paper_DemenissPolice	Demeniss Tribunal	document	document quest tier-0 wild	0	27		0
+2260	1004080	Quest_Paper_MasterDoo_Ideology	Master Du's Beliefs	document	document quest tier-0 wild	0	27		0
+2261	1004081	Quest_Paper_MineFortress_Blueprint	Storm Crusher Blueprint	document	document quest tier-0 wild	0	27		0
+2262	1004082	Quest_Paper_LaserTank_Blueprint	Thunder Crusher Blueprint	document	document quest tier-0 wild	0	27		0
+2263	1004083	Quest_Paper_Marnihouse_Blueprint	Marni's Bio-Capsule Design	document	document quest tier-0 wild	0	27		0
+2264	1004084	Quest_Paper_BioExperiment_Blueprint	H.A.L.L. Bio-Capsule Design	document	document quest tier-0 wild	0	27		0
+2265	1004236	Quest_Paper_Sentry_Journal	A Guard's Memoir	document	document quest tier-0 wild	0	27		0
+2266	1004265	Quest_WantedPaper_Traitor_Hit_List	Traitor Hit List	document	document quest tier-0 wild	0	27		0
+2267	1004055	Quest_WantedPaper_Arsonist_TheFaceless	Bounty Notice - The Masked Liberator	document	document quest tier-0 wild	0	27		0
+2268	1004075	Quest_Paper_Antumbra_Contract	Pact of Antumbra	document	document quest tier-0 wild	0	27		0
+2269	1004220	Quest_Paper_MoonScribbles_01	Child's Moon Doodle	document	document quest tier-0 wild	0	27		0
+2270	1004221	Quest_Paper_MoonScribbles_02	Child's Moon Doodle	document	document quest tier-0 wild	0	27		0
+2271	1004222	Quest_Paper_MoonScribbles_03	Child's Moon Doodle	document	document quest tier-0 wild	0	27		0
+2272	1004089	Quest_Paper_Bankruptcy_Document	Notice of Bankruptcy	document	document quest tier-0 wild	0	27		0
+2273	1004223	Quest_Paper_Merrick_SeizureList	Merrick Seizure List	document	document quest tier-0 wild	0	27		0
+2274	1004224	Quest_Paper_Merrick_Letter	Merrick's Letter	document	document quest tier-0 wild	0	27		0
+2275	1004225	Quest_Paper_NoblePropertyList	Noble House's Assets List	document	document quest tier-0 wild	0	27		0
+2276	1004090	Quest_Paper_Dismissal_Document	Discharge Order	document	document quest tier-0 wild	0	27		0
+2277	1004286	Quest_Paper_Navy_Inquiry_Report	Internal Naval Investigation Records	document	document quest tier-0 wild	0	27		0
+2278	1004093	Quest_Paper_Verdict_Treason	Treason Verdict	document	document quest tier-0 wild	0	27		0
+2279	1004094	Quest_Paper_Torn_Order	Torn Subjugation Order	document	document quest tier-0 wild	0	27		0
+2280	1004095	Quest_Paper_Zoo_Flyer	Wildlife Park Flyer	document	document quest tier-0 wild	0	27		0
+2281	1004096	Quest_Paper_Balthazar_Memo	Balthazar's Note	document	document quest tier-0 wild	0	27		0
+2282	1004097	Quest_Paper_Wyvern_Species_Memo	Wyvern Traits	document	document quest tier-0 wild	0	27		0
+2283	1004098	Quest_Paper_Merchant_Warning	Warning for the Merchant Guild	document	document quest tier-0 wild	0	27		0
+2284	1004099	Quest_Paper_DeadHunter_Journal	Dead Hunter's Log	document	document quest tier-0 wild	0	27		0
+2285	1004103	Quest_Paper_LongleafForest_PatrolRecord	Longleaf Forest Patrol Report	document	document quest tier-0 wild	0	27		0
+2286	1004105	Quest_Paper_Cult_Order	Directive of the Order	document	document quest tier-0 wild	0	27		0
+2287	1004241	Quest_Paper_Delinquency_Notice	Notice of Arrears	document	document quest tier-0 wild	0	27		0
+2288	1004242	Quest_Paper_Seizure_Tag	Seizure Notice	document	document quest tier-0 wild	0	27		0
+2289	1004243	Quest_Paper_Heresy_WarningFlyer	Heresy Warning Flyer	document	document quest tier-0 wild	0	27		0
+2290	1004244	Quest_Paper_Heresy_Registry	Heretic Register	document	document quest tier-0 wild	0	27		0
+2291	1004260	Quest_Paper_UltimateWeapon_Blueprint_01	Ultimate Weapon Interior Blueprint	document	document quest tier-0 wild	0	27		0
+2292	1004261	Quest_Paper_UltimateWeapon_Blueprint_02	Ultimate Weapon Exterior Blueprint	document	document quest tier-0 wild	0	27		0
+2293	1004262	Quest_Paper_Orc_TechnicalList	Orc Technician List	document	document quest tier-0 wild	0	27		0
+2294	1004263	Quest_Paper_CaliburnSoldiers_Letter	Righteous Inquisitor's Letter	document	document quest tier-0 wild	0	27		0
+2295	1004071	Zoo_Entry_Ticket	Wildlife Park Ticket	document	document quest tier-0 wild	0	27		0
+2296	1005411	Paper_WhiteCrow_Witch_Letter	White Crow's Letter	document	document quest tier-0 wild	0	27		0
+2297	1005412	Paper_Engineer_Working_Memo	Note of a Mechanic's Grumblings	document	document quest tier-0 wild	0	27		0
+2298	1005413	ToWhiteBear_FromMyurdin_Letter	Myurdin's Letter	document	document quest tier-0 wild	0	27		0
+2299	1005414	Mechanicus_Marni_Memo	Notes on Mechanicus's Development	document	document quest tier-0 wild	0	27		0
+2300	1005415	Arboria_Caretaker_Journal	Caretaker's Journal	document	document quest tier-0 wild	0	27		0
+2301	1002322	Paper_Bruna	Bruna's Note	document	document quest tier-0 wild	0	27		0
+2302	1002415	Paper_Bruna_I	Saddler's Note	document	document quest tier-0 wild	0	27		0
+2303	1002475	Paper_Bruna_II	Royal Trading Post Note	document	document quest tier-0 wild	0	27		0
+2304	1002968	Paper_Forex	Forrex's Note	document	document quest tier-0 wild	0	27		0
+2305	1003645	Paper_Forex_I	Arms Scholar's Note	document	document quest tier-0 wild	0	27		0
+2306	1003665	Paper_Forex_II	Windrose Farm Note	document	document quest tier-0 wild	0	27		0
+2307	1003669	Paper_FriendNews	Merchant's Note	document	document quest tier-0 wild	0	27		0
+2308	1003670	Paper_FriendNews_I	Duskway Camp Note	document	document quest tier-0 wild	0	27		0
+2309	1003671	Paper_FriendNews_II	Note Found at the Fence	document	document quest tier-0 wild	0	27		0
+2310	1003676	Paper_Fiona	Fiona's Note	document	document quest tier-0 wild	0	27		0
+2311	1003677	Paper_Fiona_I	Chief Trainer's Journal	document	document quest tier-0 wild	0	27		0
+2312	1003680	Paper_FieldVoice	Excavation Site Manager's Note	document	document quest tier-0 wild	0	27		0
+2313	1003681	Paper_FieldVoice_I	Foreman's Note	document	document quest tier-0 wild	0	27		0
+2314	1003682	Paper_Aldred	Eldred's Note	document	document quest tier-0 wild	0	27		0
+2315	1003683	Paper_Aldred_I	Farmer's Note	document	document quest tier-0 wild	0	27		0
+2316	1003684	Paper_Aldred_II	Provisioner's Shop Note	document	document quest tier-0 wild	0	27		0
+2317	1003689	Paper_BoundbyLies	Wronged Man's Note	document	document quest tier-0 wild	0	27		0
+2318	1003690	Paper_BoundbyLies_I	Note at a Man's House	document	document quest tier-0 wild	0	27		0
+2319	1003694	Paper_Lenard	Leonard's Note	document	document quest tier-0 wild	0	27		0
+2320	1003695	Paper_Lenard_I	Assistant's Note	document	document quest tier-0 wild	0	27		0
+2321	1003703	Paper_Adelina	Adrina's Note	document	document quest tier-0 wild	0	27		0
+2322	1003704	Paper_Adelina_I	Carpenter's Note	document	document quest tier-0 wild	0	27		0
+2323	1003705	Paper_Adelina_II	Training Field Note	document	document quest tier-0 wild	0	27		0
+2324	1003706	Paper_Maiden	Maidon's Note	document	document quest tier-0 wild	0	27		0
+2325	1003707	Paper_Maiden_I	Harbor Manager's Note	document	document quest tier-0 wild	0	27		0
+2326	1003708	Paper_Maiden_II	Note from the Bank	document	document quest tier-0 wild	0	27		0
+2327	1003709	Paper_Harveston	Haverson's Note	document	document quest tier-0 wild	0	27		0
+2328	1003710	Paper_Harveston_I	Baker's Note	document	document quest tier-0 wild	0	27		0
+2329	1003711	Paper_Harveston_II	Church Note	document	document quest tier-0 wild	0	27		0
+2330	1003712	Paper_Flint	Flint's Note	document	document quest tier-0 wild	0	27		0
+2331	1003713	Paper_Flint_I	Potter's Journal	document	document quest tier-0 wild	0	27		0
+2332	1003716	Paper_Castiel	Castiel's Note	document	document quest tier-0 wild	0	27		0
+2333	1003717	Paper_Castiel_I	Stained Work Log	document	document quest tier-0 wild	0	27		0
+2334	1002576	Paper_VegetableBox	Produce Order Form	document	document quest tier-0 wild	0	27		0
+2335	1002581	Paper_Beatrice	Bea's Note	document	document quest tier-0 wild	0	27		0
+2336	1000550	Paper_Eliza	Elise's Note	document	document quest tier-0 wild	0	27		0
+2337	1002584	Paper_Eliza_I	Note from the Shopping Street	document	document quest tier-0 wild	0	27		0
+2338	1002585	Paper_Omar	Omar's Note	document	document quest tier-0 wild	0	27		0
+2339	1002589	Paper_Omar_I	Varnia Entrance Note	document	document quest tier-0 wild	0	27		0
+2340	1002593	Paper_BraveToLove	A Man's Note	document	document quest tier-0 wild	0	27		0
+2341	1002597	Paper_Ugmum	Ugmon's Note	document	document quest tier-0 wild	0	27		0
+2342	1002600	Paper_Drianna	Driana's Note	document	document quest tier-0 wild	0	27		0
+2343	1002604	Paper_Drianna_I	Watchtower Note	document	document quest tier-0 wild	0	27		0
+2344	1002637	Paper_Randel	Randelle's Note	document	document quest tier-0 wild	0	27		0
+2345	1002640	Paper_Randel_I	Engineer's Research Log	document	document quest tier-0 wild	0	27		0
+2346	1002646	Paper_Doni	Donny's Note	document	document quest tier-0 wild	0	27		0
+2347	1002647	Paper_Doni_I	Flower Shop Customer's Note	document	document quest tier-0 wild	0	27		0
+2348	1002482	Paper_SecretSip	Trainee's Note	document	document quest tier-0 wild	0	27		0
+2349	1002652	Paper_SecretSip_I	Note from Point of Contact	document	document quest tier-0 wild	0	27		0
+2350	1002655	Paper_RacingStage	Researcher's Note	document	document quest tier-0 wild	0	27		0
+2351	1002763	Paper_RacingStage_I	Racecourse Owner's Note	document	document quest tier-0 wild	0	27		0
+2352	1002765	Paper_Sniks	Nix's Note	document	document quest tier-0 wild	0	27		0
+2353	1002767	Paper_Sniks_I	Note from the Freesword Barracks	document	document quest tier-0 wild	0	27		0
+2354	1004304	Quest_Faction_Old_Royal_Edict	Pailune Alliance Declaration	document	document quest tier-0 wild	0	27		0
+2355	1004305	Quest_Faction_Urdavah_Letter	Letter from Scholastone Institute	document	document quest tier-0 wild	0	27		0
+2356	1004307	Quest_Faction_Payment_Statement	Billing Statement	document	document quest tier-0 wild	0	27		0
+2357	1004308	Quest_Faction_Silvermoon_Merchant_Letter	Letter to the Great Magnate of the Silvermoon Trade Group	document	document quest tier-0 wild	0	27		0
+2358	1004409	Quest_Faction_Silvermoon_Merchant_Letter_I	Letter to the Great Magnate of the Silvermoon Trade Group	document	document quest tier-0 wild	0	27		0
+2359	1004410	Quest_Faction_Silvermoon_Merchant_Letter_II	Letter to the Great Magnate of the Silvermoon Trade Group	document	document quest tier-0 wild	0	27		0
+2360	1004311	Quest_Faction_Sizlek_Plan	Sizlek's Plan	document	document quest tier-0 wild	0	27		0
+2361	1004312	Quest_Faction_Neutralzone_Strategy_Report	Neutral Territory Strategy Report	document	document quest tier-0 wild	0	27		0
+2362	1004313	Quest_Faction_Bastier_Report	Gorthak Reconnaissance Report	document	document quest tier-0 wild	0	27		0
+2363	1004314	Quest_Faction_Demeniss_Notice	Demenissian Grand General's Letter	document	document quest tier-0 wild	0	27		0
+2364	1004301	Quest_Faction_Solumena_Doctrine	Solumena Doctrine	document	document quest tier-0 wild	0	27		0
+2365	1001745	Quest_CelesterToBarden	Celeste's Confidential Letter	document	document quest tier-0 wild	0	2		0
 2366	14510	Marni_Devotee_PlateArmor_Helm	Visione	helm	armor docking equipment extractable helm important no-sell plate quest tier-0 visione wild	0	1		0
 2367	14511	Marni_Devotee_PlateArmor_Helm_I	Bespoke Visione	helm	armor docking equipment extractable helm important plate quest tier-0 visione wild	0	15000		0
 2368	1000231	Marni_Devotee_PlateArmor_Helm_II	Guard Visione	helm	armor docking equipment extractable helm important plate quest tier-0 visione wild	0	25000		0
@@ -2804,16 +2804,16 @@ row	key	string_key	name	class	tags	tier	value_copper	placed_prefab	heal_hp
 2802	1004388	Item_Egg_KuKu	Kuku Bird's Egg	keepsake	keepsake no-sell quest quest-reward stackable tier-0	0	1		0
 2803	1004389	Item_Egg_Wyvern	Wyvern Egg	keepsake	keepsake no-sell quest quest-reward stackable tier-0	0	1		0
 2804	1000859	Paper_ReventineMonastery_Document	Reventine Monastery Exclusive Document	document	document quest stackable tier-0	0	2130		0
-2805	1001605	CharacterCustomize_Damian_DefultHair	Damiane's Basic Hair Ticket	keepsake	character-exclusive keepsake no-sell quest tier-0 use-immediately	0	1		0
-2806	1001740	CharacterCustomize_Damian_TieHair	Damiane's Ponytail Ticket	keepsake	character-exclusive keepsake no-sell quest tier-0 use-immediately	0	1		0
-2807	1000389	Notepad	Notepad	keepsake	character-exclusive keepsake no-sell quest tier-0 tool wild	0	1		0
-2808	1000390	Feather_Pen	Feather Pen	keepsake	character-exclusive keepsake no-sell quest tier-0 tool wild	0	1		0
-2809	1003363	Item_Scale	Scales of Fairness and Justice	keepsake	character-exclusive keepsake no-sell quest tier-0 tool wild	0	1		0
-2810	1000329	Abacus	Abacus	keepsake	keepsake no-sell quest tier-0 tool wild	0	1		0
-2811	1000529	CharacterCustomize_Oongka_Arm_Aging	Oongka's Arms Aging Appearance Change Coupon	keepsake	keepsake no-sell quest tier-0 use-immediately	0	1		0
-2812	1000064	CharacterCustomize_Kliff_Neck_Scar	Kliff's Neck Scar Change Coupon	keepsake	character-exclusive keepsake no-sell quest tier-0 use-immediately	0	1		0
-2813	1002857	CharacterCustomize_Kliff_Aging	Kliff Aging Appearance Change Coupon	keepsake	character-exclusive keepsake no-sell quest tier-0 use-immediately	0	1		0
-2814	1003755	CharacterCustomize_Kliff_Deaging	Kliff Youthful Appearance Change Coupon	keepsake	character-exclusive keepsake no-sell quest tier-0 use-immediately	0	1		0
+2805	1000389	Notepad	Notepad	keepsake	character-exclusive keepsake no-sell quest tier-0 tool wild	0	1		0
+2806	1000390	Feather_Pen	Feather Pen	keepsake	character-exclusive keepsake no-sell quest tier-0 tool wild	0	1		0
+2807	1003363	Item_Scale	Scales of Fairness and Justice	keepsake	character-exclusive keepsake no-sell quest tier-0 tool wild	0	1		0
+2808	1001605	CharacterCustomize_Damian_DefultHair	Damiane's Basic Hair Ticket	keepsake	keepsake no-sell quest tier-0 use-immediately	0	1		0
+2809	1001740	CharacterCustomize_Damian_TieHair	Damiane's Ponytail Ticket	keepsake	keepsake no-sell quest tier-0 use-immediately	0	1		0
+2810	1000529	CharacterCustomize_Oongka_Arm_Aging	Oongka's Arms Aging Appearance Change Coupon	keepsake	keepsake no-sell quest tier-0 use-immediately	0	1		0
+2811	1000064	CharacterCustomize_Kliff_Neck_Scar	Kliff's Neck Scar Change Coupon	keepsake	keepsake no-sell quest tier-0 use-immediately	0	1		0
+2812	1002857	CharacterCustomize_Kliff_Aging	Kliff Aging Appearance Change Coupon	keepsake	keepsake no-sell quest tier-0 use-immediately	0	1		0
+2813	1003755	CharacterCustomize_Kliff_Deaging	Kliff Youthful Appearance Change Coupon	keepsake	keepsake no-sell quest tier-0 use-immediately	0	1		0
+2814	1000329	Abacus	Abacus	keepsake	keepsake no-sell quest tier-0 tool wild	0	1		0
 2815	801001	Permit_Her_Pass	Hernand Entry Permit	document	document important no-sell quest tier-0 wild	0	1		0
 2816	802204	MonasteryVisitorPass	St. Halssius Visitor Pass	document	document important quest tier-0 wild	0	1000		0
 2817	1001762	License_Operation_HernandBank	Personal Strongbox Permit	document	document tier-0 use-immediately	0	10000		0
@@ -7222,7 +7222,6 @@ row	key	string_key	name	class	tags	tier	value_copper	placed_prefab	heal_hp
 -1	1005655	Collection_Lamp_stand_ocean_0002	Pearl Remembrance Lamp	lamp	furniture knowledge lamp legendary light stackable tier-0	0	2000		0
 -1	1005656	Collection_Lamp_stand_ocean_0003	Blue Coral Lamp	lamp	furniture knowledge lamp legendary light stackable tier-0	0	799		0
 -1	1005657	Collection_Lamp_stand_ocean_0004	Moonshell Cluster	lamp	furniture knowledge lamp legendary light no-discard stackable tier-0	0	25000		0
--1	1006013	Item_gimmick_island_warehouse_box_0001	Island Storage	storage	furniture gimmick important no-discard no-sell stackable storage tier-0	0	1		0
 -1	1005658	Item_in_dff_set_bookcase_0001	Rowboat Bookshelf	furniture	furniture stackable tier-0	0	8000		0
 -1	1006430	Item_Background_Breakable_81	Solid Wood Bookshelf	furniture	furniture housing-only stackable tier-0	0	600	gimmick_breakable_in_dff_bookcase_03a	0
 -1	1005659	Item_in_dff_ocean_bed_0001	Captain's Bed of Dignity	furniture	furniture stackable tier-0	0	25000		0
@@ -7339,21 +7338,6 @@ row	key	string_key	name	class	tags	tier	value_copper	placed_prefab	heal_hp
 -1	1006265	Item_gimmick_pavilion_housing_0006	Small Stone Roof Shade	furniture	furniture gimmick housing-only no-discard tier-0	0	1500	gimmick_pavilion_housing_0006	0
 -1	1007039	Item_gimmick_pavilion_housing_0006_index0001	Small Arched Black Stone Shade	furniture	furniture gimmick housing-only no-discard tier-0	0	1500	gimmick_pavilion_housing_0006_index0001	0
 -1	1007040	Item_gimmick_pavilion_housing_0006_index0002	Small Red Brown Shade	furniture	furniture gimmick housing-only no-discard tier-0	0	1500	gimmick_pavilion_housing_0006_index0002	0
--1	1006031	Item_me_00_str_cliffwood_000_0001	Camp Timber Warehouse	storage	furniture no-discard storage tier-0	0	500		0
--1	1006032	Item_me_00_str_cliffarmory_100_0001	Camp Weapons Storage	storage	furniture no-discard storage tier-0	0	500		0
--1	1006033	Item_me_00_str_cliffstone_001_0001	Camp Stone Storage	storage	furniture no-discard storage tier-0	0	500		0
--1	1006034	Item_me_00_str_cliffmoney_000_0001	Camp Funds Storage	storage	furniture no-discard storage tier-0	0	500		0
--1	1006035	Item_me_00_str_clifffood_100_0001	Camp Food Storage	storage	furniture no-discard storage tier-0	0	500		0
--1	1006036	Item_me_00_str_clifftrade_200_0001	Camp Trade Goods Storage	storage	furniture no-discard storage tier-0	0	500		0
--1	1006142	Item_me_00_str_cliffhouse_000_0001	Camp Barracks	storage	furniture no-discard storage tier-0	0	500		0
--1	1006143	Item_me_00_str_cliffhouse_000_0002	Camp Barracks	storage	furniture no-discard storage tier-0	0	500		0
--1	1006144	Item_me_00_str_cliffhouse_100_0001	Camp Barracks	storage	furniture no-discard storage tier-0	0	500		0
--1	1006145	Item_me_00_str_cliffhouse_200_0001	Camp Barracks	storage	furniture no-discard storage tier-0	0	500		0
--1	1006146	Item_me_00_str_cliffhouse_300_0001	Camp Barracks	storage	furniture no-discard storage tier-0	0	500		0
--1	1006147	Item_me_00_str_cliffhotel_300_0001	Camp Inn	storage	furniture no-discard storage tier-0	0	500		0
--1	1006148	Item_me_00_str_cliffcamp_000_0001	Camp Garrison	storage	furniture no-discard storage tier-0	0	500		0
--1	1006149	Item_me_00_str_cliffcamp_000_0002	Camp Garrison	storage	furniture no-discard storage tier-0	0	500		0
--1	1006150	Item_me_00_str_cliffcamp_100_0001	Camp Garrison	storage	furniture no-discard storage tier-0	0	500		0
 -1	1005271	Item_festival_stage_01	Striped Teal Wooden Stage	storage	furniture no-discard stackable storage tier-0	0	12000		0
 -1	1005272	Item_festival_stage_01_index01	Striped Red Wooden Stage	storage	furniture no-discard stackable storage tier-0	0	12000		0
 -1	1005274	Item_festival_firework_01	Firecracker	storage	furniture no-discard stackable storage tier-0	0	8000		0
