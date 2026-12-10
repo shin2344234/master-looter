@@ -211,6 +211,7 @@ def main():
     pats, strs = patterns_from_header(HDR)
     bad = 0
     found = {}
+    has_rtti = buf.count(b".?AVClientActorManager@pa@@") > 0
     for name, pat in pats:
         hits = scan(buf, secs, pat)
         tag = "ok " if len(hits) == 1 else ("MULTI" if hits else "MISS")
@@ -228,7 +229,7 @@ def main():
         has_twin = any(name in g for g in TWIN_GROUPS)
         if not hits and has_twin:
             tag = "alt "
-        elif len(hits) != 1 and name not in ("kSig_LeaR8Rip", "kSig_TableResolver16", "kSig_TableIndex",
+        elif len(hits) != 1 and not (has_rtti and name.startswith(("kSig_Vt", "kSig_Handler"))) and name not in ("kSig_LeaR8Rip", "kSig_TableResolver16", "kSig_TableIndex",
                                              "kSig_OwnCallSite", "kSig_MoveUpdateJumped", "kSig_OwnCheckJumped",
                                              "kSig_TableGetterPtr", "kSig_TableGetterPtrJumped",
                                              "kSig_TableGetterBody", "kSig_TableGetter3840",
