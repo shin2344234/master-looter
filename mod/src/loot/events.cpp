@@ -169,22 +169,98 @@ namespace ml::events
         LOG("[desc] %d of %d descriptor handlers found by pattern", found, static_cast<int>(sizeof g_handlers / sizeof g_handlers[0]));
         InterlockedExchange(&g_handlersState, 2);
     }
+    // Where a jump at `at` goes, or 0 when the bytes there are not a jump:
+    // E9 rel32, EB rel8, FF 25 through a pointer, and mov rax or r11 to an
+    // immediate followed by a jump through it.
+    static uintptr_t JumpTarget(uintptr_t at)
+    {
+        uint8_t b[13] = {};
+        if (!mem::ReadBytes(at, b, sizeof b)) return 0;
+        if (b[0] == 0xE9) { int32_t r; memcpy(&r, b + 1, 4); return at + 5 + static_cast<intptr_t>(r); }
+        if (b[0] == 0xEB) return at + 2 + static_cast<int8_t>(b[1]);
+        if (b[0] == 0xFF && b[1] == 0x25)
+        {
+            int32_t r; memcpy(&r, b + 2, 4);
+            uintptr_t to = 0;
+            return mem::ReadPtr(at + 6 + static_cast<intptr_t>(r), &to) ? to : 0;
+        }
+        if (b[0] == 0x48 && b[1] == 0xB8 && b[10] == 0xFF && b[11] == 0xE0) { uintptr_t to; memcpy(&to, b + 2, 8); return to; }
+        if (b[0] == 0x49 && b[1] == 0xBB && b[10] == 0x41 && b[11] == 0xFF && b[12] == 0xE3) { uintptr_t to; memcpy(&to, b + 2, 8); return to; }
+        return 0;
+    }
+
+    // Slot 2 of a descriptor's vtable and up to four jumps from it. On 3999
+    // the pick-up handler's slot is a thunk into the rwx .trace section, and
+    // the 09:00 log of 10 December 2026 found its handler by pattern while no
+    // descriptor's slot reached it in one E9 hop, so the game had pointed the
+    // thunk elsewhere by then. Every hop is compared with each handler's
+    // address, and the last one is also matched against each handler's
+    // pattern, which holds wherever the code was copied to.
+    static int HandlerChain(uintptr_t desc, uintptr_t* chain, int cap)
+    {
+        uintptr_t vt = 0, h = 0;
+        if (!mem::ReadPtr(desc, &vt) || !mem::InImage(vt) || !mem::ReadPtr(vt + 8ull * kVtSlot_Handler, &h) || !h) return 0;
+        int n = 0;
+        chain[n++] = h;
+        while (n < cap)
+        {
+            const uintptr_t to = JumpTarget(chain[n - 1]);
+            if (!to) break;
+            chain[n++] = to;
+        }
+        return n;
+    }
+
     static const char* DescClassName(uintptr_t desc)
     {
         if (const char* n = mem::RttiName(desc)) return n;
         if (g_handlersState != 2) ResolveHandlers();
-        uintptr_t vt = 0, h = 0;
-        if (!mem::ReadPtr(desc, &vt) || !mem::InImage(vt) || !mem::ReadPtr(vt + 8ull * kVtSlot_Handler, &h)) return nullptr;
-        uint8_t b[5] = {};
-        uintptr_t through = h;
-        if (mem::ReadBytes(h, b, sizeof b) && b[0] == 0xE9)
-        {
-            int32_t rel = 0; memcpy(&rel, b + 1, sizeof rel);
-            through = h + 5 + static_cast<intptr_t>(rel);
-        }
+        uintptr_t chain[5] = {};
+        const int n = HandlerChain(desc, chain, 5);
+        if (!n) return nullptr;
         for (const HandlerFn& f : g_handlers)
-            if (f.fn && (f.fn == h || f.fn == through)) return f.cls;
+            for (int i = 0; i < n; ++i)
+                if (f.fn && f.fn == chain[i]) return f.cls;
+        if (mem::Readable(chain[n - 1], 0x40))
+            for (const HandlerFn& f : g_handlers)
+                if (mem::MatchAt(chain[n - 1], f.pat)) return f.cls;
         return nullptr;
+    }
+
+    // Written when a descriptor the mod needs was not named: every
+    // descriptor under the mask that has no name, with its vtable and where
+    // slot 2 leads, so the next log shows what the handler turned into.
+    static void LogUnnamed(uint32_t mask)
+    {
+        const game::Fns& f = game::F();
+        int listed = 0;
+        for (uint32_t id = 1; id <= 0x1FFF; ++id)
+        {
+            void* d = LookupDesc(f.descLookup, id, mask);
+            if (!d || DescClassName(reinterpret_cast<uintptr_t>(d))) continue;
+            uint16_t sz = 0; uintptr_t vt = 0;
+            mem::Read16(reinterpret_cast<uintptr_t>(d) + kOff_Desc_Size, &sz);
+            mem::ReadPtr(reinterpret_cast<uintptr_t>(d), &vt);
+            uintptr_t chain[5] = {};
+            const int n = HandlerChain(reinterpret_cast<uintptr_t>(d), chain, 5);
+            char hops[160] = ""; size_t at = 0;
+            for (int i = 0; i < n && at < sizeof hops; ++i)
+            {
+                const uintptr_t a = chain[i];
+                const int w = mem::InImage(a)
+                    ? snprintf(hops + at, sizeof hops - at, "%s+0x%llX", i ? " -> " : "", static_cast<unsigned long long>(mem::Rva(a)))
+                    : snprintf(hops + at, sizeof hops - at, "%s0x%llX (outside the exe)", i ? " -> " : "", static_cast<unsigned long long>(a));
+                if (w < 0) break;
+                at += static_cast<size_t>(w);
+            }
+            uint8_t b[16] = {};
+            const bool got = n && mem::ReadBytes(chain[n - 1], b, sizeof b);
+            LOG("[desc] unnamed 0x%04X size %u vtable +0x%llX, slot 2 %s, bytes there %s%02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X",
+                id, sz, static_cast<unsigned long long>(mem::Rva(vt)), n ? hops : "unreadable", got ? "" : "(unreadable) ",
+                b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], b[8], b[9], b[10], b[11], b[12], b[13], b[14], b[15]);
+            ++listed;
+        }
+        LOG("[desc] %d descriptor(s) under mask 0x%08X have no name", listed, mask);
     }
 
     static void FindDiscard(uint32_t knownMask)
@@ -311,11 +387,13 @@ namespace ml::events
                 for (const char* k : kOfInterest)
                     if (strstr(d.cls.c_str(), k)) { LOG("[desc] 0x%04X size %-3u %s", d.id, d.size, d.cls.c_str()); break; }
         g_descFound = 0;
+        bool missing = false;
         for (const auto& row : g_desc)
         {
             if (row.ptr) { ++g_descFound; LOG("[desc] 0x%04X size %u %s", row.id, row.size, row.cls); }
-            else LOG_ERR("[desc] %s not found", row.cls);
+            else { LOG_ERR("[desc] %s not found", row.cls); missing = true; }
         }
+        if (missing) LogUnnamed(mask);
     }
 
     static void SelfTest()
