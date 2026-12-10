@@ -144,6 +144,63 @@ namespace ml::input
         Unlock();
     }
 
+    // On game 2.07.00 the OS cursor is free while the menu is open, clipped
+    // to the whole desktop, and it is hidden, so it drifts away from the menu
+    // cursor. In the 10 December log it sat on the second monitor at
+    // 3813,722 while the menu cursor was at 2228,720. A click lands where the
+    // OS cursor is, so clicks went to the taskbar or the other screen, the
+    // game lost the foreground and the menu ignored the mouse until a click
+    // happened to land on the game again. So the OS cursor is held on the
+    // menu cursor while the menu has the input and the game is in front, and
+    // given back when either stops.
+    static bool g_pinned   = false;
+    static bool g_clipSaved = false;
+    static RECT g_clipAtOpen = {};
+    static bool g_fgSaid   = false;
+
+    static void ReleasePin(bool restore)
+    {
+        if (!g_pinned) return;
+        g_pinned = false;
+        if (restore && g_clipSaved) ClipCursor(&g_clipAtOpen);
+        else ClipCursor(nullptr);
+    }
+
+    static void PinOsCursor(float vx, float vy)
+    {
+        if (!g_hwnd) return;
+        if (!State::ForegroundIsOurs())
+        {
+            ReleasePin(false); // never hold the cursor for another program's window
+            if (!g_fgSaid)
+            {
+                g_fgSaid = true;
+                const HWND fg = GetForegroundWindow();
+                char cls[64] = "";
+                if (fg) GetClassNameA(fg, cls, sizeof cls);
+                DWORD pid = 0;
+                if (fg) GetWindowThreadProcessId(fg, &pid);
+                LOG("[input] the game lost the foreground while the menu is open: window %p (class \"%s\", pid %lu) took it. The menu ignores the mouse until the game is in front again.",
+                    (void*)fg, cls, pid);
+            }
+            return;
+        }
+        POINT p = { static_cast<LONG>(vx), static_cast<LONG>(vy) };
+        ClientToScreen(g_hwnd, &p);
+        const RECT want = { p.x, p.y, p.x + 1, p.y + 1 };
+        RECT now = {};
+        GetClipCursor(&now);
+        if (!g_pinned || !EqualRect(&now, &want))
+        {
+            if (!g_pinned && !g_clipSaved) { g_clipAtOpen = now; g_clipSaved = true; }
+            ClipCursor(&want);
+            if (!g_pinned && g_dbgLines < 3)
+                LOG("[input] holding the OS cursor at screen %ld,%ld under the menu cursor, so clicks land on the game (it was clipped to %ld,%ld..%ld,%ld).",
+                    p.x, p.y, now.left, now.top, now.right, now.bottom);
+            g_pinned = true;
+        }
+    }
+
     void FeedMouse(ImGuiIO& io)
     {
         int cw = 0, chh = 0;
@@ -161,6 +218,7 @@ namespace ml::input
         if (g_pendingWheel != 0) { io.AddMouseWheelEvent(0, g_pendingWheel); g_pendingWheel = 0; }
         const float vx = g_vx, vy = g_vy;
         Unlock();
+        PinOsCursor(vx, vy);
 
         // The first few seconds of each opening, which is where a cursor fault
         // shows. Three lines rather than one: the first can catch the menu
@@ -368,9 +426,11 @@ namespace ml::input
         g_centered = true;
         g_topSaid = false;
         g_ncSaid = false;
+        g_fgSaid = false;
+        g_clipSaved = false;
         ReportOnOpen(w, h);
     }
-    void MenuClosed() {}
+    void MenuClosed() { ReleasePin(State::ForegroundIsOurs()); }
 
     // --- window procedure ---------------------------------------------------
     static bool IsMouse(UINT m)    { return m >= WM_MOUSEFIRST && m <= WM_MOUSELAST; }
@@ -506,6 +566,7 @@ namespace ml::input
 
     void Shutdown()
     {
+        ReleasePin(false);
         if (g_original && g_hwnd)
         {
             SetWindowLongPtrW(g_hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(g_original));
