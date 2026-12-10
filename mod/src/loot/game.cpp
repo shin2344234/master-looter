@@ -987,6 +987,13 @@ namespace ml::game
         return obj && ClassMatches(obj, g_clsVt[1], "GimmickActorComponent");
     }
     static void ResolveClasses() { for (auto& c : g_clsVt) EnsureCls(c); }
+    // True from 1.0.0.3999, where the exe names none of the game's classes.
+    bool NoGameRtti()
+    {
+        ClsVt& c = g_clsVt[1];
+        EnsureCls(c);
+        return !c.viaRtti;
+    }
 
     uintptr_t CompByClass(uintptr_t comps, const char* cls)
     {

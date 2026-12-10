@@ -1123,6 +1123,7 @@ namespace ml::loot::hooks
     // there.
     static unsigned short DeadLootPetFallback()
     {
+        if (game::Tables3840() && game::NoGameRtti()) return ml::sig::kInteraction_DeadLootPet3999;
         return game::Tables3840() ? ml::sig::kInteraction_DeadLootPet3840 : ml::sig::kInteraction_DeadLootPet;
     }
 

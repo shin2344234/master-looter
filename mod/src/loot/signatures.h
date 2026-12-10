@@ -422,6 +422,9 @@ namespace ml::sig
     inline constexpr const char*    kRowKey_DeadLootPet      = "Dead_Loot_Pet";
     inline constexpr unsigned short kInteraction_DeadLootPet = 34;
     inline constexpr unsigned short kInteraction_DeadLootPet3840 = 35;
+    // Exe 1.0.0.3999 put one more row in front of it (interactioninfo has 478
+    // rows against 477 on 3850), so 36 there.
+    inline constexpr unsigned short kInteraction_DeadLootPet3999 = 36;
 
     // Event descriptor classes (ids are looked up by class name at runtime).
     inline constexpr const char* kDesc_Search = "TrocTrProcessLootingDeadDropOnceTimer";

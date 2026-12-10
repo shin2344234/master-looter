@@ -93,6 +93,9 @@ namespace ml::game
     // True when obj is a gimmick actor component: by RTTI name through
     // 1.0.0.3850, by vtable from 3999.
     bool IsGimmickComp(uintptr_t obj);
+    // True when the gimmick component class could not be found by RTTI name,
+    // which is every build from 1.0.0.3999.
+    bool NoGameRtti();
     uint8_t  Cat2(uintptr_t e);                 // status category byte; 0x11 worn item, 0 when unreadable
     uintptr_t Transform(uintptr_t comps);
     bool     WorldPos(uintptr_t e, Vec3* out);  // parent-relative position resolved to world
