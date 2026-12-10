@@ -55,7 +55,11 @@ SET_3840 = False
 # whose size depends on the kind. The sizes below are the ones the 3840 data uses, and all
 # 17,192 sets end exactly on their last byte with them. An unseen kind raises, so a new
 # build fails loudly instead of misparsing.
-LEAF_PAYLOAD_3840 = {0x08: 6, 0x0B: 8, 0x24: 11, 0x27: 18, 0x3E: 4, 0x84: 8, 0xA8: 8}
+LEAF_PAYLOAD_3840 = {0x08: 6, 0x0B: 8, 0x24: 11, 0x27: 18, 0x3E: 4, 0x84: 8, 0xA8: 8,
+                     # Seen first in 1.0.0.3999, sized the same way: the size under which every set that holds the
+                     # kind ends on its last byte (all 17,193 base and DLC sets, with 0x09 at 6 the only size
+                     # of 0 to 29 that gets 0xA9's 330 sets through).
+                     0x09: 6, 0x3F: 4, 0x85: 8, 0xA9: 8}
 LEAF_NAMES_3840 = {0x24: "CheckKnowledge", 0x27: "CheckHaveItem", 0x3E: "CheckSpawnPositionRegion"}
 
 

@@ -344,12 +344,22 @@ def inventory_change(r):
     return dict(game_event_execute_data=game_event_execute(r), to_inventory_info=r.u16())
 
 
-def page_data(r, v3732=False):
+def page_data(r, v3732=False, v3999=False):
     p = dict(left=r.cstr(), right=r.cstr(), left_knowledge=r.u32(), right_knowledge=r.u32())
+    if v3999:
+        # 1.0.0.3999 put an optional record of three u32 (a flag byte, then 12
+        # bytes) after the knowledge keys and one more byte at the end of the
+        # page. 1,619 of the 1,620 pages in the base table have the flag at 0.
+        # The one that has it set, item 1000604, is the only record where the
+        # size of what was added is not the same two bytes, and 12 bytes is
+        # what makes the rest of that record line up. Unnamed: nothing reads it.
+        p["page_opt"] = r.optional(lambda r: (r.u32(), r.u32(), r.u32()), "page.opt")
     if v3732:
         # 1.0.0.3732 added a byte at the end of every page. It reads 0 on all
         # 1,233 pages of the base table.
         p["unk_u8_3732"] = r.u8()
+    if v3999:
+        p["unk_u8_3999"] = r.u8()
     return p
 
 
@@ -490,12 +500,18 @@ ITEM_3663 = False
 # a u8 at the end of each fixed and dynamic page record.
 ITEM_3732 = False
 
+# 1.0.0.3999 added two bytes at the end of each page record, after the byte
+# 3732 added. Only items with pages (books and notices) show it.
+ITEM_3999 = False
 
-def parse_item(rec, trace=False, r=None, v3663=None, v3732=None):
+
+def parse_item(rec, trace=False, r=None, v3663=None, v3732=None, v3999=None):
     if v3663 is None:
         v3663 = ITEM_3663
     if v3732 is None:
         v3732 = ITEM_3732
+    if v3999 is None:
+        v3999 = ITEM_3999
     if r is None:
         r = Reader(rec, trace)
     it = {}
@@ -573,8 +589,8 @@ def parse_item(rec, trace=False, r=None, v3663=None, v3732=None):
     it["change_character_docking_child_data_list"] = flag_array(
         r, docking_child, "change_character_docking_child_data_list")
     it["inventory_change_data"] = r.optional(inventory_change, "inventory_change_data")
-    it["fixed_page_data_list"] = flag_array(r, lambda r: page_data(r, v3732), "fixed_page_data_list")
-    it["dynamic_page_data_list"] = flag_array(r, lambda r: page_data(r, v3732), "dynamic_page_data_list")
+    it["fixed_page_data_list"] = flag_array(r, lambda r: page_data(r, v3732, v3999), "fixed_page_data_list")
+    it["dynamic_page_data_list"] = flag_array(r, lambda r: page_data(r, v3732, v3999), "dynamic_page_data_list")
     it["inspect_data_list"] = flag_array(r, inspect_data, "inspect_data_list")
     it["inspect_action"] = r.optional(inspect_action, "inspect_action")
     it["cooltime_data"] = (r.i64("cooltime"), r.i64("cooltime_b"), r.i64("cooltime_c")) if r.u8("cooltime.flag") else None
@@ -602,24 +618,27 @@ def parse_item(rec, trace=False, r=None, v3663=None, v3732=None):
     return it, r
 
 
-def _fits(rec, v3663, v3732=False):
+def _fits(rec, v3663, v3732=False, v3999=False):
     try:
-        _, r = parse_item(rec, v3663=v3663, v3732=v3732)
+        _, r = parse_item(rec, v3663=v3663, v3732=v3732, v3999=v3999)
         return r.p == len(rec)
     except Exception:  # noqa
         return False
 
 
-# (v3663, v3732) for each item layout, oldest first.
-ITEM_LAYOUTS = ((False, False), (True, False), (True, True))
+# (v3663, v3732, v3999) for each item layout, oldest first.
+ITEM_LAYOUTS = ((False, False, False), (True, False, False), (True, True, False), (True, True, True))
 
 
 def parse_all_items(gamedata=GAMEDATA):
-    global ITEM_3663, ITEM_3732
+    global ITEM_3663, ITEM_3732, ITEM_3999
     out, bad = [], []
     rows = load_table("iteminfo", gamedata)
-    sample = [rec for _, rec in rows[:64]]
-    ITEM_3663, ITEM_3732 = max(ITEM_LAYOUTS, key=lambda v: sum(_fits(x, *v) for x in sample))
+    # Every fourth row, so that books (the only items with pages) are in the sample.
+    # A tie goes to the newest layout.
+    sample = [rec for _, rec in rows[::4]]
+    ITEM_3663, ITEM_3732, ITEM_3999 = max(
+        ITEM_LAYOUTS, key=lambda v: (sum(_fits(x, *v) for x in sample), ITEM_LAYOUTS.index(v)))
     for key, rec in rows:
         try:
             it, r = parse_item(rec)
