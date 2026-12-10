@@ -135,6 +135,58 @@ namespace ml::events
     // mod never sends it; it only wants the parser, which names the routine
     // every drop goes through. DROP.md.
     static void* LookupDesc(uintptr_t fn, uint32_t id, uint32_t mask);
+
+    // The class name of a descriptor object. Through 1.0.0.3850 that is its
+    // RTTI name. The exe has none from 3999, and there a descriptor class is
+    // known by its handler, the function in slot 2 of its vtable (or the
+    // function a jump thunk in that slot goes to): kSig_Handler* in
+    // signatures.h, each of which matches one function. Anything else has no
+    // name and is reported as nothing.
+    struct HandlerFn { const char* cls; const char* pat; uintptr_t fn; };
+    static HandlerFn g_handlers[] = {
+        { "TrocTrProcessLootingDeadDropOnceTimer", kSig_HandlerSearch, 0 },
+        { "TrocTrProcessPickUpItemOnceTimer", kSig_HandlerPickUp, 0 },
+        { "TrocTrPushCharacterToInventoryOnceTimer", kSig_HandlerCatch, 0 },
+        { "TrocTrDiscardItemReq", kSig_HandlerDiscard, 0 },
+        { "TrocTrDeleteItemFromInventoryOnceTimer", kSig_HandlerDelete, 0 },
+        { "TrocTrInteractionRewardOnceTimer", kSig_HandlerReward, 0 },
+        { "TrocTrDropItemOnGimmickBreakOnceTimer", kSig_DropCallback, 0 } };
+    static volatile LONG g_handlersState = 0;
+    static void ResolveHandlers()
+    {
+        if (InterlockedCompareExchange(&g_handlersState, 1, 0) != 0)
+        {
+            while (g_handlersState != 2) Sleep(1);
+            return;
+        }
+        int found = 0;
+        for (HandlerFn& h : g_handlers)
+        {
+            size_t hits = 0;
+            h.fn = mem::FindUnique(h.pat, &hits);
+            if (h.fn) ++found; else LOG("[desc] handler of %s: %zu match(es), it will not be named", h.cls, hits);
+        }
+        LOG("[desc] %d of %d descriptor handlers found by pattern", found, static_cast<int>(sizeof g_handlers / sizeof g_handlers[0]));
+        InterlockedExchange(&g_handlersState, 2);
+    }
+    static const char* DescClassName(uintptr_t desc)
+    {
+        if (const char* n = mem::RttiName(desc)) return n;
+        if (g_handlersState != 2) ResolveHandlers();
+        uintptr_t vt = 0, h = 0;
+        if (!mem::ReadPtr(desc, &vt) || !mem::InImage(vt) || !mem::ReadPtr(vt + 8ull * kVtSlot_Handler, &h)) return nullptr;
+        uint8_t b[5] = {};
+        uintptr_t through = h;
+        if (mem::ReadBytes(h, b, sizeof b) && b[0] == 0xE9)
+        {
+            int32_t rel = 0; memcpy(&rel, b + 1, sizeof rel);
+            through = h + 5 + static_cast<intptr_t>(rel);
+        }
+        for (const HandlerFn& f : g_handlers)
+            if (f.fn && (f.fn == h || f.fn == through)) return f.cls;
+        return nullptr;
+    }
+
     static void FindDiscard(uint32_t knownMask)
     {
         const game::Fns& f = game::F();
@@ -146,7 +198,7 @@ namespace ml::events
             {
                 void* d = LookupDesc(f.descLookup, id, mask);
                 if (!d) continue;
-                const char* n = mem::RttiName(reinterpret_cast<uintptr_t>(d));
+                const char* n = DescClassName(reinterpret_cast<uintptr_t>(d));
                 if (n && strstr(n, "TrocTrDiscardItemReq"))
                 {
                     discard = reinterpret_cast<uintptr_t>(d);
@@ -197,7 +249,7 @@ namespace ml::events
                 void* d = LookupDesc(f.descLookup, id, mask);
                 if (!d) continue;
                 ++answered;
-                const char* n = mem::RttiName(reinterpret_cast<uintptr_t>(d));
+                const char* n = DescClassName(reinterpret_cast<uintptr_t>(d));
                 if (!n) continue;
                 // Skip what the known mask already names, unless it is one of
                 // the classes this probe exists for.
@@ -228,7 +280,7 @@ namespace ml::events
         {
             void* d = LookupDesc(f.descLookup, id, mask);
             if (!d) continue;
-            const char* n = mem::RttiName(reinterpret_cast<uintptr_t>(d));
+            const char* n = DescClassName(reinterpret_cast<uintptr_t>(d));
             if (!n) continue;
             {
                 uint16_t sz = 0;
@@ -378,7 +430,7 @@ namespace ml::events
             for (const DescName& d : g_descMap) if (d.cls.find("TrocTrDeleteItemFromInventoryOnceTimer") != std::string::npos) { id = d.id; break; }
             for (uint32_t m : masks) { desc = reinterpret_cast<FnDescLookup>(f.descLookup)(0, id, m); if (desc) { usedMask = m; break; } }
             if (!desc) { LOG_ERR("[delete] descriptor 0x%04X not found under any mask", id); return false; }
-            const char* n = mem::RttiName(reinterpret_cast<uintptr_t>(desc));
+            const char* n = DescClassName(reinterpret_cast<uintptr_t>(desc));
             uint16_t dsz = 0; mem::Read16(reinterpret_cast<uintptr_t>(desc) + kOff_Desc_Size, &dsz);
             static bool s_said = false;
             if (!s_said) { s_said = true; LOG("[delete] descriptor 0x%04X under mask 0x%X: %s size %u", id, usedMask, n ? n : "?", dsz); }
@@ -675,8 +727,7 @@ namespace ml::events
     static bool SackBreakNow(const PendDrive& d)
     {
         {
-            const char* rtti = mem::RttiShort(d.comp);
-            if (!rtti || !strstr(rtti, "GimmickActorComponent"))
+            if (!game::IsGimmickComp(d.comp))
             {
                 LOG("[sack] %08X: its gimmick component no longer reads as one; nothing sent", d.target);
                 return false;
@@ -789,8 +840,7 @@ namespace ml::events
         // The driver refuses a component that was freed after the drive was
         // queued, without a fault, so that case is caught here before the stamp.
         {
-            const char* rtti = mem::RttiShort(d.comp);
-            if (!rtti || !strstr(rtti, "GimmickActorComponent")) return false;
+            if (!game::IsGimmickComp(d.comp)) return false;
         }
         NoteBreakRan(d.target);
         // Stamp the time so the ore bonus knows this vein was broken by the

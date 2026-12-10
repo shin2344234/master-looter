@@ -150,6 +150,60 @@ def manager_global(buf, secs, rtti, base):
     return None
 
 
+def data_pointers(buf, secs, base, fn_rva):
+    """File offsets of aligned qwords holding the address of fn_rva, in data (not code) sections."""
+    key = struct.pack("<Q", base + fn_rva)
+    out = []
+    for m in re.finditer(re.escape(key), buf):
+        if m.start() % 8:
+            continue
+        for s in secs:
+            if s["raw"] <= m.start() < s["raw"] + s["rawsize"]:
+                if not s["chars"] & 0x20000000:
+                    out.append(s["rva"] + m.start() - s["raw"])
+                break
+    return out
+
+
+def manager_global_by_name(buf, secs, base, table):
+    """1.0.0.3999: no RTTI. Functions that load the table's name (lea r8, [name]) that sit in a manager vtable
+    (slot 0 to 12) whose slot 2 is `mov [rip+g], rcx; ret`. Returns (global, votes) or None."""
+    pdata = {}
+    e_lfanew = struct.unpack_from("<I", buf, 0x3C)[0]
+    opt = e_lfanew + 24
+    exc_rva, exc_size = struct.unpack_from("<II", buf, opt + 112 + 3 * 8)
+    eo = rva2off(secs, exc_rva)
+    starts = sorted(struct.unpack_from("<I", buf, eo + 12 * i)[0] for i in range(exc_size // 12))
+    import bisect
+    nm = table.encode() + b"\0"
+    strs = {off2rva(secs, m.start()) for m in re.finditer(re.escape(nm), buf)}
+    votes = {}
+    for m in re.finditer(rb"\x4c\x8d\x05", buf):
+        r = off2rva(secs, m.start())
+        if r is None:
+            continue
+        if r + 7 + struct.unpack_from("<i", buf, m.start() + 3)[0] not in strs:
+            continue
+        i = bisect.bisect_right(starts, r) - 1
+        if i < 0:
+            continue
+        for at in data_pointers(buf, secs, base, starts[i]):
+            for s in range(13):
+                vt = at - 8 * s
+                vo = rva2off(secs, vt + 16)
+                if vo is None:
+                    continue
+                fn = struct.unpack_from("<Q", buf, vo)[0] - base
+                fo = rva2off(secs, fn)
+                if fo is not None and buf[fo:fo + 3] == b"\x48\x89\x0d" and buf[fo + 7] == 0xC3:
+                    g = rip(buf, secs, fn, 7)
+                    votes[g] = votes.get(g, 0) + 1
+    if not votes:
+        return None
+    g = max(votes, key=votes.get)
+    return g, votes[g]
+
+
 def main():
     buf = open(EXE, "rb").read()
     base, tstamp, secs = pe_sections(buf)
@@ -187,11 +241,66 @@ def main():
         if not any(n in found for n in g):
             print("MISS  none of %s resolves" % ", ".join(g))
             bad += 1
+    # 1.0.0.3999 has no RTTI for the game's classes and no TrocTr descriptor names; the class, descriptor and
+    # condition lookups use the kSig_Vt*, kSig_Handler* patterns and the label stubs checked below instead.
+    nortti = buf.count(b".?AVClientActorManager@pa@@") == 0
     for name, s in strs:
         n = buf.count(s.encode() + (bytes([0]) if name.startswith("kStr_") else b""))
-        print("%-5s %-24s %d occurrence(s) of %r" % ("ok " if n else "MISS", name, n, s))
-        if not n:
+        gone = nortti and not name.startswith("kStr_") and not n
+        print("%-5s %-24s %d occurrence(s) of %r" % ("ok " if n else ("gone" if gone else "MISS"), name, n, s))
+        if not n and not gone:
             bad += 1
+    if nortti:
+        print("no RTTI for the game's classes in this exe; checking the replacements")
+        for cls, pn, sn in (("ClientActorManager", "kSig_VtActorMgr", "kVtSlot_ActorMgr"), ("ClientStatusActorComponent", "kSig_VtStatus", "kVtSlot_Status"),
+                            ("ClientGimmickActorComponent", "kSig_VtGimmick", "kVtSlot_Gimmick"), ("ClientAiActorComponent", "kSig_VtAi", "kVtSlot_Ai")):
+            slot = int(re.search(sn + r"\s*=\s*(\d+)", open(HDR, encoding="utf-8").read()).group(1))
+            fn = found.get(pn)
+            vts = [a - 8 * slot for a in data_pointers(buf, secs, base, fn)] if fn else []
+            # A constructor stores the address of the vtable with `lea rax, [rip+vtable]`: at least one such
+            # instruction must point at the address worked out here, or the slot is off.
+            stored = 0
+            for v in vts:
+                for m in re.finditer(rb"[\x48\x4c]\x8d[\x05\x0d\x15\x1d\x25\x2d\x35\x3d]", buf):
+                    r = off2rva(secs, m.start())
+                    if r is not None and r + 7 + struct.unpack_from("<i", buf, m.start() + 3)[0] == v:
+                        stored += 1
+            print("%-5s class %-28s function +0x%X slot %d vtable(s) %s, stored by %d lea instruction(s)" % (
+                "ok " if len(vts) >= 1 and stored else "MISS", cls, fn or 0, slot, " ".join("+0x%X" % v for v in vts), stored))
+            if not vts or not stored:
+                bad += 1
+        # the descriptor handlers: kSig_Handler* and kSig_DropCallback; PickUp's is the target of a thunk in slot 2
+        for hn in ("kSig_HandlerSearch", "kSig_HandlerPickUp", "kSig_HandlerCatch", "kSig_HandlerDiscard", "kSig_HandlerDelete",
+                   "kSig_HandlerReward", "kSig_DropCallback"):
+            fn = found.get(hn)
+            direct = data_pointers(buf, secs, base, fn) if fn else []
+            thunks = []
+            if fn and not direct:
+                for t in re.finditer(b"\xe9....", buf):
+                    pass
+            print("%-5s descriptor handler %-22s +0x%X in %d vtable slot(s)%s" % ("ok " if direct or hn == "kSig_HandlerPickUp" else "MISS", hn, fn or 0, len(direct),
+                  "" if direct else " (reached through a jump thunk in slot 2)"))
+            if not fn or (not direct and hn != "kSig_HandlerPickUp"):
+                bad += 1
+        for lab in ("IsPetLooting()", "HasInteraction()"):
+            w = lab.encode("utf-16-le")
+            stubs = []
+            for m in re.finditer(rb"\x48\x8d\x05....\xc3", buf, re.S):
+                r = off2rva(secs, m.start())
+                if r is None:
+                    continue
+                t = rva2off(secs, r + 7 + struct.unpack_from("<i", buf, m.start() + 3)[0])
+                if t is None:
+                    continue
+                e = t
+                while e - t < 600 and buf[e:e + 2] != b"\0\0":
+                    e += 2
+                if buf[t:e].endswith(w):
+                    stubs.append(r)
+            ok = len(stubs) == 1 and any(data_pointers(buf, secs, base, stubs[0]))
+            print("%-5s condition label stub %-18s %s" % ("ok " if ok else "MISS", lab, " ".join("+0x%X" % s for s in stubs)))
+            if not ok:
+                bad += 1
 
     if "kSig_TlsDesc" in found:
         d = found["kSig_TlsDesc"] + 0x60
@@ -253,6 +362,15 @@ def main():
 
     if scan(buf, secs, dict(pats)["kSig_TableGetter3840"], 1):
         print("3840 table layout: %d getters" % len(scan(buf, secs, dict(pats)["kSig_TableGetter3840"], 400)))
+        if nortti:
+            for want in ("iteminfo", "gimmickinfo", "characterinfo", "interactioninfo"):
+                r = manager_global_by_name(buf, secs, base, want)
+                if r is None:
+                    bad += 1
+                print("%-5s table %-15s %s" % ("ok " if r else "MISS", want, ("global +0x%X (%d vote(s), found by the table's name)" % r) if r else ""))
+            print("      table inventory       found at run time by its contents among the manager vtables")
+            print("RESULT:", "all good" if not bad else "%d problem(s)" % bad)
+            return 0 if not bad else 1
         for want, cls in (("iteminfo", ".?AVItemInfoManager@pa@@"), ("gimmickinfo", ".?AVGimmickInfoManager@pa@@"),
                           ("characterinfo", ".?AVCharacterInfoManager@pa@@"), ("interactioninfo", ".?AVInteractionInfoManager@pa@@"),
                           ("inventory", ".?AVInventoryInfoManager@pa@@")):

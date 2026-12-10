@@ -2270,7 +2270,9 @@ namespace ml::loot
         if (s_armSlot == 101) return comps ? comps : static_cast<uintptr_t>(g_meEid);
         if (s_armSlot >= 0) { const uintptr_t c = comps ? mem::Deref(comps, static_cast<unsigned>(s_armSlot) * 8) : 0; if (c) return c; }
         // Unrelated object: only while it still carries a class vtable.
-        if (mem::RttiName(raw)) return raw;
+        // The RTTI name is gone from 1.0.0.3999, so there the vtable has to
+        // point into the image instead.
+        { uintptr_t vt = 0; if (mem::ReadPtr(raw, &vt) && mem::InImage(vt)) return raw; }
         return static_cast<uintptr_t>(g_meEid);
     }
 
@@ -4981,8 +4983,7 @@ namespace ml::loot
             if (BreakUnsafe(k.d, now)) continue;
             if (WouldStealCached(k) != 0) continue;
             const uintptr_t gc = game::CompByClass(game::Comps(k.ent), kCls_Gimmick);
-            const char* gn = gc ? mem::RttiShort(gc) : nullptr;
-            if (!gn || !strstr(gn, "GimmickActorComponent")) continue;
+            if (!gc || !game::IsGimmickComp(gc)) continue;
             g_breakTried.insert(k.eid);
             BreakTry b{ k.eid, k.pos, now, 0, "", {} };
             snprintf(b.node, sizeof b.node, "%s", k.node);
@@ -8211,8 +8212,7 @@ namespace ml::loot
                         if (g_moveSpeed > kTreeSpeedMps && held("moving too fast to break a sack")) continue;
                         if (g_changeAt && now - g_changeAt < kSettleMs && held("the world just changed; sacks wait a few seconds")) continue;
                         const uintptr_t gc = game::CompByClass(game::Comps(k.ent), kCls_Gimmick);
-                        const char* gn = gc ? mem::RttiShort(gc) : nullptr;
-                        if (!gn || !strstr(gn, "GimmickActorComponent"))
+                        if (!gc || !game::IsGimmickComp(gc))
                         {
                             held("its gimmick component no longer reads as one");
                             continue;
@@ -8243,8 +8243,7 @@ namespace ml::loot
                     if (v.pick)
                     {
                         const uintptr_t gc = game::CompByClass(game::Comps(k.ent), kCls_Gimmick);
-                        const char* pn = gc ? mem::RttiShort(gc) : nullptr;
-                        if (!gc || !pn || !strstr(pn, "GimmickActorComponent"))
+                        if (!gc || !game::IsGimmickComp(gc))
                         {
                             held("its gimmick component no longer reads as one");
                             continue;
@@ -8340,8 +8339,7 @@ namespace ml::loot
                         const uintptr_t gc = game::CompByClass(game::Comps(k.ent), kCls_Gimmick);
                         // A component the game has freed has lost its vtable
                         // name. Ask before driving it, not after the fault.
-                        const char* gcName = gc ? mem::RttiShort(gc) : nullptr;
-                        if (!gcName || !strstr(gcName, "GimmickActorComponent"))
+                        if (!gc || !game::IsGimmickComp(gc))
                         {
                             held("its gimmick component no longer reads as one; the area is unloading");
                             continue;

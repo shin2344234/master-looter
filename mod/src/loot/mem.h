@@ -62,4 +62,18 @@ namespace ml::mem
     uintptr_t FindGlobalHoldingVtable(const uintptr_t* vtables, int n, long* candidates = nullptr);
     // Every global holding one of these vtables, not just the first.
     int FindGlobalsHoldingVtable(const uintptr_t* vtables, int n, uintptr_t* out, int maxOut);
+    // From 1.0.0.3999 the exe has no RTTI for the game's own classes. Aligned
+    // qwords in the module's readable, non-executable pages that hold `value`
+    // (executable pages are skipped because a hook's stub keeps absolute
+    // addresses there).
+    int FindDataPointers(uintptr_t value, uintptr_t* out, int max);
+    // The vtables that hold the one function `pattern` matches, `slot` entries
+    // in. 0 when the pattern does not match exactly once.
+    int FindVtablesByFn(const char* pattern, unsigned slot, uintptr_t* out, int max);
+    // Addresses p in the module's readable, non-executable pages where the
+    // qwords at p + 8 * slotA and p + 8 * slotB are one pointer into the
+    // image. A vtable-shaped lead, to be checked by the caller.
+    int FindVtablesWithSlotPair(unsigned slotA, unsigned slotB, uintptr_t* out, int max);
+    // Start of the function that contains addr, from the exe's unwind table, or 0.
+    uintptr_t FunctionStart(uintptr_t addr);
 }

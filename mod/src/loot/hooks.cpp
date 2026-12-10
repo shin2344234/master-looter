@@ -487,8 +487,7 @@ namespace ml::loot::hooks
         // 0, so a component that is not a gimmick is refused here, before
         // anything is called, and driving stays on for everything else.
         {
-            const char* rtti = mem::RttiShort(comp);
-            if (!rtti || !strstr(rtti, "GimmickActorComponent"))
+            if (!game::IsGimmickComp(comp))
             {
                 static volatile LONG s_refused = 0;
                 if (InterlockedIncrement(&s_refused) <= 10)
@@ -1217,11 +1216,39 @@ namespace ml::loot::hooks
     // after it. No index is written down, and the label goes in the log, so a
     // layout change after a game patch reports itself instead of quietly
     // hooking the wrong question.
+    // Exe 1.0.0.3999 has no RTTI for the condition classes. The label stub
+    // does not need it: it is `lea rax, [text]; ret` with the signature at the
+    // end of the text, so any such stub whose text ends in the label is the
+    // class's, the vtable holds a pointer to it, and the answer is the slot
+    // after. Checked on 3850 and 3999: one stub per label on each.
+    struct StubCtx { const char* label; char* out; size_t n; uintptr_t result; };
+    static bool StubVisit(uintptr_t hit, void* c)
+    {
+        auto* s = static_cast<StubCtx*>(c);
+        if (!LabelAt(hit, s->out, s->n) || !strstr(s->out, s->label)) return false;
+        uintptr_t at[8];
+        const int na = mem::FindDataPointers(hit, at, 8);
+        for (int i = 0; i < na; ++i)
+        {
+            uintptr_t target = 0;
+            if (!mem::ReadPtr(at[i] + 8, &target) || !mem::InImage(target)) continue;
+            s->result = ThroughThunk(target);
+            return true;
+        }
+        return false;
+    }
+    static uintptr_t FindConditionByLabel(const char* label, char* outLabel, size_t n)
+    {
+        StubCtx s{ label, outLabel, n, 0 };
+        mem::FindIf("48 8D 05 ?? ?? ?? ?? C3", StubVisit, &s);
+        return s.result;
+    }
+
     static uintptr_t FindCondition(const char* rtti, const char* label, char* outLabel, size_t n)
     {
         uintptr_t vt[8] = {};
         const int nv = mem::FindVtablesByName(rtti, vt, 8);
-        if (nv <= 0) return 0;
+        if (nv <= 0) return FindConditionByLabel(label, outLabel, n);
         for (int v = 0; v < nv; ++v)
             for (int i = 0; i < 64; ++i)
             {
@@ -1355,8 +1382,12 @@ namespace ml::loot::hooks
             const char* type = mem::RttiName(line);
             if (!type || strcmp(type, ".?AVItemLogData@uiCommonScript@pa@@") != 0)
             {
-                LOG("[itemlog] GroupItemLog kept a line as it was: it is a %s, not an ItemLogData",
-                    type ? type : "type with no name");
+                // From 1.0.0.3999 no class has a name, so ItemLogData's vtable
+                // cannot be told from any other and grouping stays off.
+                static volatile LONG s_said = 0;
+                if (InterlockedIncrement(&s_said) <= 3)
+                    LOG("[itemlog] GroupItemLog kept a line as it was: it is a %s, not an ItemLogData",
+                        type ? type : "type with no name (the exe has no RTTI for the game's classes from 1.0.0.3999)");
                 return false;
             }
             g_itemLogDataVt = vt;

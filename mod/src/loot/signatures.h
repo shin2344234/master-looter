@@ -106,6 +106,12 @@ namespace ml::sig
     inline constexpr unsigned kOff_Gimmick_State0   = 0x270;
     inline constexpr unsigned kOff_Gimmick_Counter0 = 0x358;
     inline constexpr unsigned kOff_Gimmick_TrigMap0 = 0xF0;
+    // 1.0.0.3999 moved the trigger-name map by 0x18 while the state field moved
+    // by 0x28, so it no longer sits at a fixed distance from the state. The
+    // arm dispatcher loads its address as `lea rcx, [r15 + disp32]` at +0xC3
+    // (disp32 at +0xC6), on 3850 and on 3999.
+    inline constexpr unsigned kOff_ArmDispatch_TrigLea  = 0xC3;
+    inline constexpr unsigned kOff_ArmDispatch_TrigDisp = 0xC6;
 
     // The find-or-append over the gimmick component's gather vector: a keyed
     // list of 0x28-byte entries whose data pointer is what Fill reads as the
@@ -217,8 +223,9 @@ namespace ml::sig
     inline constexpr const char* kSig_OwnCheckCaller = "48 8B 89 20 01 00 00 E8 ?? ?? ?? ?? 84 C0 74 05 40 B7 02";
     // 1.0.0.3663 went back to the older tail, unique at +0x2DA26DA.
     inline constexpr const char* kSig_OwnCheckCaller3663 = "48 8B 89 20 01 00 00 E8 ?? ?? ?? ?? 84 C0 74 04 B3 02";
-    // 1.0.0.3840 keeps the answer in a stack byte, `mov byte [rbp+0x68], 2`.
-    inline constexpr const char* kSig_OwnCheckCaller3840 = "48 8B 89 20 01 00 00 E8 ?? ?? ?? ?? 84 C0 74 06 C6 45 68 02";
+    // 1.0.0.3840 keeps the answer in a stack byte, `mov byte [rbp+0x68], 2`. The
+    // displacement is a wildcard since 1.0.0.3999, where it is +0x70.
+    inline constexpr const char* kSig_OwnCheckCaller3840 = "48 8B 89 20 01 00 00 E8 ?? ?? ?? ?? 84 C0 74 06 C6 45 ?? 02";
     inline constexpr unsigned    kOff_OwnCheckCaller_Call = 7;
     inline constexpr const char* kSig_OwnCheckBody =
         "55 41 54 41 55 41 56 41 57 48 8B EC 48 81 EC 80 00 00 00 49 8B ?? 4C 8B ?? 4C 8B ?? 0F B6 7D 50";
@@ -420,6 +427,78 @@ namespace ml::sig
     inline constexpr const char* kDesc_Search = "TrocTrProcessLootingDeadDropOnceTimer";
     inline constexpr const char* kDesc_PickUp = "TrocTrProcessPickUpItemOnceTimer";
     inline constexpr const char* kDesc_Catch  = "TrocTrPushCharacterToInventoryOnceTimer";
+
+    // Exe 1.0.0.3999 carries no RTTI for the game's own classes: 1,665 ".?AV"
+    // names are left in the image, none of them a game class, and a vtable's
+    // slot -1 holds code where the object locator used to be. A class is found
+    // by a function it holds instead. Each pattern below is a function that
+    // sits in exactly one vtable on 3850 and on 3999, with the slot it sits in.
+    // Search the image's data for a pointer to the function and take the
+    // address minus eight times the slot. RTTI stays first on older builds.
+    inline constexpr const char* kSig_VtActorMgr =
+        "48 89 5C 24 08 48 89 54 24 10 55 56 57 41 56 41 57 48 83 EC 30 41 8B F8 "
+        "48 8B F2 48 8B E9 45 33 FF 44 89 7C 24 20 45 85 C0 75 ?? 48 8D 0D ?? ?? "
+        "?? ?? 48 89 0A 4C 89 7A 08 66 44 89 7A 10 4C 89 7A 18 48 8D 05 ?? ?? ?? "
+        "?? 48 89 02 48 8D 05 ?? ?? ?? ?? 48 89 02 C7 44 24 20 01 00 00 00";
+    inline constexpr unsigned kVtSlot_ActorMgr = 3;
+    inline constexpr const char* kSig_VtStatus =
+        "48 89 5C 24 10 48 89 74 24 18 57 48 83 EC 40 C5 F8 29 74 24 30 49 8B D8 "
+        "C5 F8 28 F1 48 8B F9 E8 ?? ?? ?? ??";
+    inline constexpr unsigned kVtSlot_Status = 31;
+    inline constexpr const char* kSig_VtGimmick =
+        "48 89 5C 24 08 48 89 6C 24 18 56 57 41 56 48 81 EC 30 04 00 00 49 8B C1 "
+        "41 0F B6 F0 4C 8B F2 48 8B E9";
+    // The gimmick component's vtable has four more entries in front on 3999
+    // than on 3850: the function is slot 122 of the 3850 table and slot 126
+    // of the 3999 one (its constructor stores the address 0x20 below the
+    // table the 3850 slots line up with). These slots are for 3999 and later.
+    inline constexpr unsigned kVtSlot_Gimmick = 126;
+    inline constexpr const char* kSig_VtAi =
+        "48 89 5C 24 08 48 89 74 24 18 57 48 83 EC 50 48 8B D9 33 F6 48 8D 54 24 "
+        "28 48 8B 0D ?? ?? ?? ?? 48 8B 49 30";
+    inline constexpr unsigned kVtSlot_Ai = 42;
+    inline constexpr const char* kSig_HandlerSearch =
+        "48 89 74 24 08 55 57 41 56 48 8D 6C 24 B9 48 81 EC C0 00 00 00 48 8B FA "
+        "49 8B 40 18";
+    inline constexpr const char* kSig_HandlerCatch =
+        "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 20 41 56 48 83 EC 70 4C 8B F2 "
+        "49 8B 78 18";
+    inline constexpr const char* kSig_HandlerDelete =
+        "48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 "
+        "48 8D 6C 24 C9 48 81 EC D0 00 00 00 4C";
+    inline constexpr const char* kSig_HandlerReward =
+        "48 89 5C 24 08 48 89 54 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8B EC "
+        "48 81 EC 80 00 00 00 49";
+    inline constexpr const char* kSig_HandlerDiscard =
+        "48 89 5C 24 08 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 30 FF FF FF "
+        "48 81 EC E0 01 00 00 49 8B D8 48 8B FA 4C 8B F9 4D 8B 70 18 41 0F B7 4E "
+        "03 41 0F B7 40 10 48 83 E8 05 48 3B C1 0F 85 ?? ?? ?? ?? 41 80 78 38 00 "
+        "75 ?? B8 C1 7F 00 00 66 3B C1 0F 82 ?? ?? ?? ?? 41 80 7F 21 00 74 ?? 33 "
+        "F6 89 32 E9 ?? ?? ?? ?? 48 8D 4D F0 E8 ?? ?? ?? ?? C5 FB 10 05 ?? ?? ?? "
+        "?? C5 FB 11 45 78 8B 05 ?? ?? ?? ?? 89 85 80 00 00 00 C5 E8 57 D2 C5 FA "
+        "11 95 84 00 00 00 C5 FA 11 95 88 00 00 00 C5 FA 11 95 8C 00 00 00 C5 FC "
+        "28 05 ?? ?? ?? ?? C5 FC 11 85 90 00 00 00 C5 FA 11 95 B0 00 00 00 C5 FA "
+        "11 95 B4 00 00 00 C5 FA 11 95 B8 00 00 00 33 F6 89 B5 BC 00 00 00 48 89 "
+        "B5 C0 00 00 00 C5 FA 11 95 C8 00 00 00 66 89 B5 CC 00 00 00 41 0F B7 4E "
+        "03 4C 8D 25 ?? ?? ?? ?? 4C 89 65 80 40 88 75 88 48 89 75 90 48 89 75 98 "
+        "4C 8D 2D ?? ?? ?? ?? 4C 89 6D 80 49 8D 46 05 48 89 45 A0 89 4D A8 89 75 "
+        "AC 48 8B 45 80 4C 8B 48 28 48 8D 05 ?? ?? ?? ?? 41 B8 02 00 00 00 48 8D "
+        "95 20 01 00 00 48 8D 4D 80 C5 F8 77 4C 3B C8 75 ?? E8 ?? ?? ?? ?? EB ?? "
+        "41 FF D1 84 C0 75 ?? 8B 05 ?? ?? ?? ?? 89 07 4C 89 6D 80 4C 89 65 80 E9 "
+        "?? ?? ?? ?? 48 8B 45 80 4C 8B 48 28 48 8D 05 ?? ?? ?? ?? 4C 3B C8 0F 84 "
+        "?? ?? ?? ?? 41 B8 02 00 00 00 48 8D 95 28 01 00 00 48 8D 4D 80 41 FF D1 "
+        "84 C0 0F 84 ?? ?? ?? ?? 48 8B 45 80 4C 8B 48 28 48 8D 05 ?? ?? ?? ?? 4C "
+        "3B C8 0F 84 ?? ?? ?? ?? 41 B8 08";
+    inline constexpr const char* kSig_HandlerPickUp =
+        "48 89 5C 24 08 48 89 74 24 10 55 57 41 56 48 89 E5 48 83 EC 70 49 89 D6 "
+        "49 8B 78 18";
+
+    // The same idea for the descriptors' handler, vtable slot 2 of every
+    // TrocTr descriptor class. kSig_DropCallback is the handler of
+    // TrocTrDropItemOnGimmickBreakOnceTimer. The pick-up handler's slot holds
+    // a jump thunk on both builds, so kSig_HandlerPickUp names the function the
+    // thunk jumps to.
+    inline constexpr unsigned kVtSlot_Handler = 2;
 
     // --- Entity layout (2474 through 2760) ----------------------------------
     inline constexpr unsigned kOff_Ent_Eid       = 0x60; // u32; top byte 0xA0 player, 0xB0 world object

@@ -89,7 +89,10 @@ namespace ml::game
     uint32_t Route(uintptr_t e);
     uint8_t  TypeTag(uintptr_t e);              // 0xFF when unreadable; 6 item, 7 plant/ore
     uintptr_t Comps(uintptr_t e);               // component slot array
-    uintptr_t CompByClass(uintptr_t comps, const char* cls); // RTTI name contains cls
+    uintptr_t CompByClass(uintptr_t comps, const char* cls); // RTTI name contains cls, or the class's vtable on 1.0.0.3999
+    // True when obj is a gimmick actor component: by RTTI name through
+    // 1.0.0.3850, by vtable from 3999.
+    bool IsGimmickComp(uintptr_t obj);
     uint8_t  Cat2(uintptr_t e);                 // status category byte; 0x11 worn item, 0 when unreadable
     uintptr_t Transform(uintptr_t comps);
     bool     WorldPos(uintptr_t e, Vec3* out);  // parent-relative position resolved to world

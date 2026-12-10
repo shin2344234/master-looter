@@ -347,20 +347,66 @@ namespace ml::game
         return mem::InImage(g) ? g : 0;
     }
 
+    // The global a manager vtable names: slot 2 is `mov [rip+global], rcx; ret`.
+    static uintptr_t GlobalOfVtable(uintptr_t vt)
+    {
+        uintptr_t fn = 0;
+        if (!mem::ReadPtr(vt + 8ull * kVtSlot_ManagerSetter, &fn) || !mem::InImage(fn)) return 0;
+        if (!mem::MatchAt(fn, kSig_ManagerSetter3840)) return 0;
+        const uintptr_t g = mem::RipAt(fn, 7);
+        return mem::InImage(g) ? g : 0;
+    }
+
+    // Exe 1.0.0.3999 has no RTTI for the manager classes. A table's name is
+    // still in the exe, and a function of the manager class that names it
+    // (`lea r8, [name]`) sits in the manager's vtable a few slots in. So: every
+    // function that loads the name, every data pointer to one of them, every
+    // vtable that pointer can start (the pointer is at slot 0 to 12), and the
+    // global whose setter that vtable holds in slot 2. A function that names
+    // the table without being in a manager's vtable finds no setter, so it
+    // adds no vote. The global with the most votes wins. On 3850 and on 3999
+    // all four named tables got exactly one global, from two vtables each.
+    struct NameVotes { const char* name; uintptr_t g[8]; int votes[8]; int n; };
+    static bool NameVisit(uintptr_t hit, void* ctx)
+    {
+        auto* v = static_cast<NameVotes*>(ctx);
+        char buf[32];
+        if (!mem::ReadCString(mem::RipAt(hit, 7), buf, sizeof buf) || strcmp(buf, v->name) != 0) return false;
+        const uintptr_t fn = mem::FunctionStart(hit);
+        if (!fn) return false;
+        uintptr_t at[8];
+        const int na = mem::FindDataPointers(fn, at, 8);
+        for (int i = 0; i < na; ++i)
+            for (unsigned s = 0; s <= 12; ++s)
+            {
+                if (at[i] < 8ull * s) break;
+                const uintptr_t g = GlobalOfVtable(at[i] - 8ull * s);
+                if (!g) continue;
+                int k = 0;
+                while (k < v->n && v->g[k] != g) ++k;
+                if (k == v->n) { if (k >= 8) continue; v->g[k] = g; v->votes[k] = 0; ++v->n; }
+                ++v->votes[k];
+            }
+        return false;
+    }
+    static uintptr_t GlobalFromTableName(const char* name)
+    {
+        NameVotes v{ name, {}, {}, 0 };
+        mem::FindIf(kSig_LeaR8Rip, NameVisit, &v);
+        int best = -1;
+        for (int i = 0; i < v.n; ++i) if (best < 0 || v.votes[i] > v.votes[best]) best = i;
+        return best >= 0 ? v.g[best] : 0;
+    }
+
     // 1.0.0.3840: a manager class's vtable slot 2 is `mov [rip+global], rcx; ret`.
-    static uintptr_t GlobalFromManager(const char* rtti)
+    // RTTI names the class on every build before 3999, the table's name after.
+    static uintptr_t GlobalFromManager(const char* rtti, const char* table = nullptr)
     {
         uintptr_t vt[4] = {};
         const int n = mem::FindVtablesByName(rtti, vt, 4);
         for (int i = 0; i < n; ++i)
-        {
-            uintptr_t fn = 0;
-            if (!mem::ReadPtr(vt[i] + 8ull * kVtSlot_ManagerSetter, &fn) || !mem::InImage(fn)) continue;
-            if (!mem::MatchAt(fn, kSig_ManagerSetter3840)) continue;
-            const uintptr_t g = mem::RipAt(fn, 7);
-            if (mem::InImage(g)) return g;
-        }
-        return 0;
+            if (const uintptr_t g = GlobalOfVtable(vt[i])) return g;
+        return table ? GlobalFromTableName(table) : 0;
     }
 
     static void HexOf(const uint8_t* b, size_t n, char* out, size_t outN)
@@ -369,6 +415,8 @@ namespace ml::game
         for (size_t i = 0; i < n && i * 3 + 4 <= outN; ++i)
             snprintf(out + i * 3, 4, "%02X ", b[i]);
     }
+
+    static void ResolveClasses();
 
     // Called when neither the set_state pattern nor its tail matched, so the
     // log shows what is there instead (issue #250, three players on DMM 5.x
@@ -508,6 +556,18 @@ namespace ml::game
         g_gimState  = sd;
         g_gimTrig   = kOff_Gimmick_TrigMap0 + (sd - kOff_Gimmick_State0);
         g_gimLocked = kOff_Gimmick_Locked + (cd - kOff_Gimmick_Counter0);
+        // From 3999 the trigger map is no longer a fixed distance from the
+        // state field. The arm dispatcher names it itself.
+        if (g_f.armFn)
+        {
+            uint8_t lea[3] = {}; uint32_t td = 0;
+            if (mem::ReadBytes(g_f.armFn + kOff_ArmDispatch_TrigLea, lea, sizeof lea) && lea[0] == 0x49 && lea[1] == 0x8D && lea[2] == 0x8F &&
+                mem::Read32(g_f.armFn + kOff_ArmDispatch_TrigDisp, &td) && td >= 0xC0 && td <= 0x200)
+            {
+                if (td != g_gimTrig) LOG("[sig] trigger map +0x%X read from the arm dispatcher, not +0x%X from the state field", td, g_gimTrig);
+                g_gimTrig = td;
+            }
+        }
         LOG("[sig] gimmick layout from set_state +0x%llX: state +0x%X, counter +0x%X, trigger map +0x%X, locked byte +0x%X",
             static_cast<unsigned long long>(mem::Rva(at)), g_gimState, cd, g_gimTrig, g_gimLocked);
     }
@@ -598,8 +658,8 @@ namespace ml::game
         if (mem::Count(kSig_TableGetter3840, 1) && !mem::Count(kSig_TableGetterPtr, 1))
         {
             g_table3840 = true;
-            g_f.itemTableGlobal    = GlobalFromManager(kRtti_ItemInfoManager);
-            g_f.gimmickTableGlobal = GlobalFromManager(kRtti_GimmickInfoManager);
+            g_f.itemTableGlobal    = GlobalFromManager(kRtti_ItemInfoManager, kStr_ItemInfoTable);
+            g_f.gimmickTableGlobal = GlobalFromManager(kRtti_GimmickInfoManager, kStr_GimmickInfoTable);
             LOG("[sig] tables use the 1.0.0.3840 layout: iteminfo +0x%llX, gimmickinfo +0x%llX",
                 static_cast<unsigned long long>(g_f.itemTableGlobal ? mem::Rva(g_f.itemTableGlobal) : 0),
                 static_cast<unsigned long long>(g_f.gimmickTableGlobal ? mem::Rva(g_f.gimmickTableGlobal) : 0));
@@ -636,6 +696,8 @@ namespace ml::game
         if (g_sigN < 16) g_sigs[g_sigN++] = { "gimmickinfo table", g_f.gimmickTableGlobal, g_f.gimmickTableGlobal ? 1u : 0u, false };
         LOG("[sig] iteminfo global %s, gimmickinfo global %s",
             g_f.itemTableGlobal ? "found" : "missing", g_f.gimmickTableGlobal ? "found" : "missing");
+
+        ResolveClasses();
 
         g_requiredOk = g_f.tlsInit && g_f.allocEvent && g_f.enqueue && g_f.descMask && g_f.queue &&
                        (g_f.moveUpdate || g_f.areaSweepHit);
@@ -705,7 +767,10 @@ namespace ml::game
             {
                 g_mgrVtDone = true;
                 g_mgrVtN = mem::FindVtablesByName(kRtti_ActorManager, g_mgrVt, 4);
-                LOG("[mgr] ClientActorManager vtables: %d%s", g_mgrVtN,
+                bool byFn = false;
+                if (!g_mgrVtN) { g_mgrVtN = mem::FindVtablesByFn(kSig_VtActorMgr, kVtSlot_ActorMgr, g_mgrVt, 4); byFn = g_mgrVtN > 0; }
+                LOG("[mgr] ClientActorManager vtables: %d%s%s", g_mgrVtN,
+                    byFn ? " (by the function in slot 3, the exe has no RTTI for it)" : "",
                     g_mgrVtN ? "" : " (class not found in image)");
             }
             if (!g_mgrVtN) return 0;
@@ -870,6 +935,59 @@ namespace ml::game
     struct SlotCache { const char* cls; int off; uintptr_t vt; };
     static SlotCache g_slots[3] = { { kCls_Status, -1, 0 }, { kCls_Gimmick, -1, 0 }, { kCls_Ai, -1, 0 } };
 
+    // Which vtables are a component class. Through 1.0.0.3850 the exe names
+    // them (RTTI) and a component is matched by that name. From 3999 it does
+    // not, so the vtable is found by a function it holds (signatures.h,
+    // kSig_Vt*) and a component is matched by its vtable pointer.
+    struct ClsVt { const char* cls; const char* pat; unsigned slot; uintptr_t vt[4]; int n; bool viaRtti; volatile LONG state; };
+    static ClsVt g_clsVt[3] = {
+        { kCls_Status,  kSig_VtStatus,  kVtSlot_Status,  {}, 0, false, 0 },
+        { kCls_Gimmick, kSig_VtGimmick, kVtSlot_Gimmick, {}, 0, false, 0 },
+        { kCls_Ai,      kSig_VtAi,      kVtSlot_Ai,      {}, 0, false, 0 } };
+    static ClsVt* ClsFor(const char* cls)
+    {
+        for (auto& c : g_clsVt) if (strcmp(c.cls, cls) == 0) return &c;
+        return nullptr;
+    }
+    static void EnsureCls(ClsVt& c)
+    {
+        if (c.state == 2) return;
+        if (InterlockedCompareExchange(&c.state, 1, 0) != 0)
+        {
+            while (c.state != 2) Sleep(1);      // another thread is resolving it
+            return;
+        }
+        char rtti[96];
+        snprintf(rtti, sizeof rtti, ".?AV%s@pa@@", c.cls);
+        uintptr_t vt[4] = {};
+        int n = mem::FindVtablesByName(rtti, vt, 4);
+        bool viaRtti = n > 0;
+        if (!n) n = mem::FindVtablesByFn(c.pat, c.slot, vt, 4);
+        for (int i = 0; i < n; ++i) c.vt[i] = vt[i];
+        c.n = n; c.viaRtti = viaRtti;
+        LOG("[class] %s: %d vtable(s), %s", c.cls, n,
+            viaRtti ? "by RTTI name" : n ? "by a function it holds, the exe has no RTTI for it" : "none found; components of this class will not be recognised");
+        InterlockedExchange(&c.state, 2);
+    }
+    static bool ClassMatches(uintptr_t obj, ClsVt& c, const char* substr)
+    {
+        EnsureCls(c);
+        if (c.viaRtti)
+        {
+            const char* n = mem::RttiName(obj);
+            return n && strstr(n, substr);
+        }
+        uintptr_t vt = 0;
+        if (!c.n || !mem::ReadPtr(obj, &vt)) return false;
+        for (int i = 0; i < c.n; ++i) if (vt == c.vt[i]) return true;
+        return false;
+    }
+    bool IsGimmickComp(uintptr_t obj)
+    {
+        return obj && ClassMatches(obj, g_clsVt[1], "GimmickActorComponent");
+    }
+    static void ResolveClasses() { for (auto& c : g_clsVt) EnsureCls(c); }
+
     uintptr_t CompByClass(uintptr_t comps, const char* cls)
     {
         if (!comps) return 0;
@@ -887,8 +1005,7 @@ namespace ml::game
         {
             const uintptr_t c = mem::Deref(comps, off);
             if (!c) continue;
-            const char* n = mem::RttiName(c);
-            if (!n || !strstr(n, cls)) continue;
+            if (sc ? !ClassMatches(c, g_clsVt[sc - g_slots], cls) : !(mem::RttiName(c) && strstr(mem::RttiName(c), cls))) continue;
             if (sc) { uintptr_t vt = 0; if (mem::ReadPtr(c, &vt)) { sc->off = static_cast<int>(off); sc->vt = vt; } }
             return c;
         }
@@ -1737,6 +1854,26 @@ namespace ml::game
         return JumpLeavesImage(hit) ? CollectTable3663(hit, ctx) : false;
     }
 
+    static bool AddTable(uintptr_t g, const char* name)
+    {
+        for (int i = 0; i < g_tableN; ++i) if (g_tables[i].global == g) return true;
+        uintptr_t table = 0; uint32_t count = 0;
+        if (g_tableN >= 192 || !g || !mem::ReadPtr(g, &table) || !TblCount(table, &count) || !count || count > 0x40000) return false;
+        TableRef& t = g_tables[g_tableN++];
+        t.global = g; t.count = count;
+        strncpy(t.name, name, sizeof t.name - 1); t.name[sizeof t.name - 1] = 0;
+        return true;
+    }
+    static void SweepManagers()
+    {
+        static uintptr_t vts[4096];
+        const int n = mem::FindVtablesWithSlotPair(5, 6, vts, 4096);
+        int added = 0;
+        for (int i = 0; i < n; ++i)
+            if (const uintptr_t g = GlobalOfVtable(vts[i])) { const int before = g_tableN; AddTable(g, ""); added += g_tableN - before; }
+        LOG("[table] sweep of manager vtables: %d candidates, %d more tables", n, added);
+    }
+
     int EnumTables(const TableRef** out)
     {
         if (g_tableN < 0)
@@ -1744,20 +1881,26 @@ namespace ml::game
             g_tableN = 0;
             if (g_table3840)
             {
-                struct One { const char* name; const char* rtti; };
+                struct One { const char* name; const char* rtti; bool named; };
                 static const One tabs[] = {
-                    { "iteminfo", kRtti_ItemInfoManager }, { "gimmickinfo", kRtti_GimmickInfoManager },
-                    { "characterinfo", kRtti_CharacterInfoManager }, { "interactioninfo", kRtti_InteractionInfoManager },
-                    { "inventory", kRtti_InventoryInfoManager } };
+                    { "iteminfo", kRtti_ItemInfoManager, true }, { "gimmickinfo", kRtti_GimmickInfoManager, true },
+                    { "characterinfo", kRtti_CharacterInfoManager, true }, { "interactioninfo", kRtti_InteractionInfoManager, true },
+                    { "inventory", kRtti_InventoryInfoManager, false } };
+                bool haveInventory = false;
                 for (const One& o : tabs)
                 {
-                    const uintptr_t g = GlobalFromManager(o.rtti);
-                    uintptr_t table = 0; uint32_t count = 0;
-                    if (!g || !mem::ReadPtr(g, &table) || !TblCount(table, &count) || !count || count > 0x40000) continue;
-                    TableRef& t = g_tables[g_tableN++];
-                    t.global = g; t.count = count;
-                    strncpy(t.name, o.name, sizeof t.name - 1); t.name[sizeof t.name - 1] = 0;
+                    // RTTI names the class on builds before 3999, the table's
+                    // own string after. The inventory table has no such
+                    // string, so on 3999 it comes from the sweep below.
+                    const uintptr_t g = o.named ? GlobalFromManager(o.rtti, o.name) : GlobalFromManager(o.rtti);
+                    if (g && AddTable(g, o.name) && !o.named) haveInventory = true;
                 }
+                // Exe 1.0.0.3999: every static table's manager is a vtable whose
+                // slots 5 and 6 are one shared function and whose slot 2 is a
+                // `mov [rip+global], rcx; ret`. Take them all, unnamed, so the
+                // inventory-type table is found by its contents the way
+                // InvTypeTableGlobal does.
+                if (!haveInventory) SweepManagers();
             }
             else if (g_table3663)
             {
