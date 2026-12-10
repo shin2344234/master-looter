@@ -196,10 +196,56 @@ namespace ml::events
     // thunk elsewhere by then. Every hop is compared with each handler's
     // address, and the last one is also matched against each handler's
     // pattern, which holds wherever the code was copied to.
+    // The pointer the exe file holds at an address in the running image,
+    // rebased to where the image loaded, or 0. Another plugin can replace a
+    // descriptor's slot 2 with its own hook: on 10 December 2026 the pick-up
+    // descriptor 0x080E had its slot pointing into another plugin, so the
+    // chain left the exe at once and pick-up went unnamed. The file still
+    // holds the game's own pointer.
+    static uintptr_t DiskPtr(uintptr_t at)
+    {
+        static HANDLE file = INVALID_HANDLE_VALUE;
+        static uint64_t fileBase = 0;
+        static int state = 0;   // 0 not tried, 1 open, 2 failed
+        const uintptr_t base = mem::Game().base;
+        if (state == 0)
+        {
+            state = 2;
+            wchar_t path[MAX_PATH] = {};
+            if (GetModuleFileNameW(reinterpret_cast<HMODULE>(base), path, MAX_PATH))
+            {
+                file = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, 0, nullptr);
+                const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(base);
+                OVERLAPPED ov = {};
+                ov.Offset = static_cast<DWORD>(dos->e_lfanew + 4 + sizeof(IMAGE_FILE_HEADER) + offsetof(IMAGE_OPTIONAL_HEADER64, ImageBase));
+                DWORD got = 0;
+                if (file != INVALID_HANDLE_VALUE && ReadFile(file, &fileBase, 8, &got, &ov) && got == 8 && fileBase) state = 1;
+                else LOG_ERR("[desc] could not read the exe file for original vtable slots (error %lu)", GetLastError());
+            }
+        }
+        if (state != 1 || !mem::InImage(at)) return 0;
+        const uint32_t rva = static_cast<uint32_t>(at - base);
+        const auto* nt = reinterpret_cast<const IMAGE_NT_HEADERS64*>(base + reinterpret_cast<const IMAGE_DOS_HEADER*>(base)->e_lfanew);
+        const IMAGE_SECTION_HEADER* s = IMAGE_FIRST_SECTION(nt);
+        for (WORD i = 0; i < nt->FileHeader.NumberOfSections; ++i, ++s)
+        {
+            if (rva < s->VirtualAddress || rva + 8 > s->VirtualAddress + s->SizeOfRawData) continue;
+            OVERLAPPED ov = {};
+            ov.Offset = s->PointerToRawData + (rva - s->VirtualAddress);
+            uint64_t v = 0; DWORD got = 0;
+            if (!ReadFile(file, &v, 8, &got, &ov) || got != 8 || v < fileBase) return 0;
+            const uint64_t r = v - fileBase;
+            return r < mem::Game().size ? base + static_cast<uintptr_t>(r) : 0;
+        }
+        return 0;
+    }
+
     static int HandlerChain(uintptr_t desc, uintptr_t* chain, int cap)
     {
         uintptr_t vt = 0, h = 0;
         if (!mem::ReadPtr(desc, &vt) || !mem::InImage(vt) || !mem::ReadPtr(vt + 8ull * kVtSlot_Handler, &h) || !h) return 0;
+        if (!mem::InImage(h))
+            if (const uintptr_t orig = DiskPtr(vt + 8ull * kVtSlot_Handler)) h = orig;
         int n = 0;
         chain[n++] = h;
         while (n < cap)
