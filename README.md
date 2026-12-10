@@ -1,11 +1,11 @@
 # Master Looter
 
-Auto-loot for Crimson Desert with an in-game menu, built for the DLC update and game 2.06.00 (exe 1.0.0.3840).
+Auto-loot for Crimson Desert with an in-game menu, built for the DLC update and game 2.07.00 (exe 1.0.0.3999).
 
 > [!IMPORTANT]
 > **New in 1.6.28: loot can go straight into storage.** Install [Private Storage Master](https://www.nexusmods.com/crimsondesert/mods/3521) 1.1.0 or later beside Master Looter, and what Master Looter picks up can be moved into your storage as it lands. Nothing you pick up by hand is touched. It starts off; see [Storing loot](#storing-loot) for how to turn it on.
 
-Walk past it and it is in your bag: dropped items, herbs and flowers, ore and stone chunks, timber, insects, fish, small animals, and the carcasses and bodies of anything you kill. Each kind has its own switch. Every item it picks up is checked against a database of 8,379 items with classes and tags, and the game's own Take-or-Steal check decides what is off limits, apart from hostile bodies, which the mod searches without asking it. Searching a body or skinning a carcass is the exception. The game hands over the whole yield before the mod sees any of it, so what your rules refuse arrives anyway unless **Drop refused loot from bodies** under General is on, and then it goes straight back on the ground beside you. Everything is set from a menu inside the game.
+Walk past it and it is in your bag: dropped items, herbs and flowers, ore and stone chunks, timber, insects, fish, small animals, and the carcasses and bodies of anything you kill. Each kind has its own switch. Every item it picks up is checked against a database of 8,363 items with classes and tags, and the game's own Take-or-Steal check decides what is off limits, apart from hostile bodies, which the mod searches without asking it. Searching a body or skinning a carcass is the exception. The game hands over the whole yield before the mod sees any of it, so what your rules refuse arrives anyway unless **Drop refused loot from bodies** under General is on, and then it goes straight back on the ground beside you. Everything is set from a menu inside the game.
 
 [Nexus Mods page](https://www.nexusmods.com/crimsondesert/mods/3402) · [Releases](https://github.com/shin2344234/master-looter/releases) · [Plugin manual](mod/README.md) · [Data pipeline](scripts/README.md)
 
@@ -39,7 +39,7 @@ Walk past it and it is in your bag: dropped items, herbs and flowers, ore and st
 
 New in 1.6.28. With [Private Storage Master](https://www.nexusmods.com/crimsondesert/mods/3521) installed beside it, whatever Master Looter picks up can be moved into your storage a moment after it lands in the bag, the same move you would make standing at the storage.
 
-You need Master Looter 1.6.28 or later and Private Storage Master 1.1.0 or later, both in `bin64`. On game 2.05.00 that is Master Looter 1.6.60 and Private Storage Master 1.1.12. On game 2.06.00, exe 1.0.0.3840, it is Master Looter 1.6.66 and Private Storage Master 1.1.16, the first one that reads the record layout 3840 changed. Playing as Damiane or Oongka takes Master Looter 1.6.29 and Private Storage Master 1.1.1 or later, because neither of them carries a bag of their own and the game fills the one it lends them. Master Looter only stores what it picks up itself, so it has to be looting: auto-loot on, or the loot-everything key.
+You need Master Looter 1.6.28 or later and Private Storage Master 1.1.0 or later, both in `bin64`. On game 2.05.00 that is Master Looter 1.6.60 and Private Storage Master 1.1.12. On game 2.06.00, exe 1.0.0.3840, it is Master Looter 1.6.66 and Private Storage Master 1.1.16, the first one that reads the record layout 3840 changed. On game 2.07.00, exe 1.0.0.3999, it is Master Looter 1.6.71 and Private Storage Master 1.1.19. Playing as Damiane or Oongka takes Master Looter 1.6.29 and Private Storage Master 1.1.1 or later, because neither of them carries a bag of their own and the game fills the one it lends them. Master Looter only stores what it picks up itself, so it has to be looting: auto-loot on, or the loot-everything key.
 
 To turn it on:
 
@@ -72,7 +72,16 @@ Stack Master 1.0.6 adds `StackSize` to `StackMaster.ini`, one stack size for eve
 
 ## Installing
 
-**1.6.70 is built for game 2.06.00, exe 1.0.0.3840.** Every signature it needs also resolves on the 30 November hotfix, exe 1.0.0.3850. On game 2.05.01, exe 1.0.0.3732, use 1.6.65 from [Releases](https://github.com/shin2344234/master-looter/releases). 1.6.70 still resolves its signatures on 3732, but the item table was rebuilt for 3840 and nobody has played 1.6.66 or later on 3732, so 1.6.65 is the one made for it. 1.6.62 stays on [Releases](https://github.com/shin2344234/master-looter/releases) for game 2.05.00, exe 1.0.0.3663. That update moved every table the plugin reads item and gimmick names from. 1.6.56 still loads on it, but with no names it treats every item as unidentified, and with Unidentified nodes on it takes things it should leave. 1.6.56 is there for game 2.04.08, exe 1.0.0.3576, and 1.6.50 for a game still on exe 1.0.0.2976. The DLC update moved every function the plugin hooks, so 1.6.50 loots nothing on anything newer.
+**1.6.71 is built for game 2.07.00, exe 1.0.0.3999.** Its item and node tables come from the 3999 data, so on game 2.06.00 or 2.06.01, exe 1.0.0.3840 or 1.0.0.3850, use 1.6.70 from [Releases](https://github.com/shin2344234/master-looter/releases). On game 2.05.01, exe 1.0.0.3732, use 1.6.65 from [Releases](https://github.com/shin2344234/master-looter/releases). 1.6.70 still resolves its signatures on 3732, but the item table was rebuilt for 3840 and nobody has played 1.6.66 or later on 3732, so 1.6.65 is the one made for it. 1.6.62 stays on [Releases](https://github.com/shin2344234/master-looter/releases) for game 2.05.00, exe 1.0.0.3663. That update moved every table the plugin reads item and gimmick names from. 1.6.56 still loads on it, but with no names it treats every item as unidentified, and with Unidentified nodes on it takes things it should leave. 1.6.56 is there for game 2.04.08, exe 1.0.0.3576, and 1.6.50 for a game still on exe 1.0.0.2976. The DLC update moved every function the plugin hooks, so 1.6.50 loots nothing on anything newer.
+
+What changed in 1.6.71:
+
+- Built for game 2.07.00, exe 1.0.0.3999. That update took the class names out of the exe, so the plugin now finds the game's classes, its tables, the pet condition and the event descriptors by code they hold. RTTI is still tried first. It reads the new optional record on item pages and four new kinds of drop set condition, and the item and node tables were rebuilt from 3999: 8,363 items, sixteen camp building items gone from the DLC table, and one node fewer. Until the interaction table loads, the pet's body search falls back to row 36.
+- Sending works on 3999 when another plugin hooks the pick-up event. Its handler sits behind a chain of jumps there, and a hooked slot points outside the game, so pick-up stayed unnamed and the mod never switched sending on. It follows the chain now, and reads the original slot from `CrimsonDesert.exe` on disk when the one in memory leads elsewhere.
+- The menu takes the mouse straight away on 2.07.00. That update leaves the hidden OS cursor free across the whole desktop while the menu is open, so a click could land on the taskbar or a second monitor and take the game out of the foreground, and the menu ignored the mouse until a click landed on the game again. The mod holds the OS cursor under the menu cursor while the menu is open and lets it go when the menu closes.
+- A click near the screen edge with the menu open no longer reaches the window frame. On 2.07.00 that resized the game window by a pixel and left the taskbar over the game.
+- The menu cursor no longer sticks in the top left corner when the mouse also sends position reports.
+- Played on 3999 by the author: looting came back, and the menu worked from the first click.
 
 What changed in 1.6.70:
 
@@ -169,7 +178,7 @@ One scanner out of sixty-nine flags `MasterLooter.asi` on 1.6.70. Webroot calls 
 
 The number moves release to release without the code changing character: 1.2.1 scored four, 1.4.0 four, 1.5.0 two, 1.5.1 four, 1.6.0 two, 1.6.1 three, 1.6.2 three, 1.6.3 three, 1.6.4 four, 1.6.5 four, 1.6.6 four, 1.6.7 three, 1.6.8 four, 1.6.9 four, 1.6.10, the first signed build, two, 1.6.12 one, 1.6.13 one, 1.6.14 one, 1.6.15 two, 1.6.16 two, 1.6.17 one, 1.6.18 two, 1.6.19 two, 1.6.20 one, 1.6.21 one, 1.6.22 one, 1.6.23 one, 1.6.24 one, 1.6.25 two, 1.6.26 one, 1.6.27 one, 1.6.28 one, 1.6.29 one, 1.6.30 one, 1.6.31 one, 1.6.32 one, 1.6.33 two, 1.6.34 two, 1.6.35 one, 1.6.36 one, 1.6.37 one, 1.6.38 one, 1.6.39 one, 1.6.40 one, 1.6.41 one, 1.6.42 one, 1.6.43 one, 1.6.44 none, with Webroot timing out, 1.6.45 two, 1.6.46 one, 1.6.47 two, 1.6.48 one, 1.6.49 one, 1.6.50 one, 1.6.51 one, 1.6.52 one, 1.6.53 one, 1.6.54 one, 1.6.55 one, 1.6.56 one, 1.6.57 one, 1.6.58 one, 1.6.59 one, 1.6.60 one, 1.6.61 one, 1.6.62 one, 1.6.63 one, 1.6.64 one, 1.6.65 one, 1.6.66 one, 1.6.67 one, 1.6.68 one, 1.6.69 one and 1.6.70 one. Microsoft flagged every one of them up to the signature, went quiet for five releases, came back for two, dropped off for five more, returned on 1.6.25, left again on 1.6.26, came back on 1.6.45 and left on 1.6.46, then flagged only the DMM zip on 1.6.59 and nothing on 1.6.60 through 1.6.70; Symantec flagged every unsigned build and none since. Everything else comes and goes: Deep Instinct flagged early builds, went quiet, came back for 1.6.33 and 1.6.34 and left on 1.6.35, CrowdStrike Falcon stayed three releases and dropped off on 1.6.6, Cynet appeared on 1.6.4, was gone by 1.6.5, came back on 1.6.6, left on 1.6.7, returned on 1.6.9 and left again with the signature, Webroot arrived on 1.6.5, a build whose one change is that it no longer creates a Direct3D device at startup, and Elastic arrived on 1.6.8, was gone again on 1.6.9, came back on 1.6.47 and left on 1.6.48. That is what a model guessing looks like, as against a scanner recognising something.
 
-Reports for 1.6.70: [the plugin](https://www.virustotal.com/gui/file/c28d16e88a899690f51aaa58a362f781ff9992835e532787a679e2606c1c6f69) and [the package](https://www.virustotal.com/gui/file/3b62e1fea8ddeccf23a4e69e97c60eba2e98928eaf053f942986f25ec0aa649c).
+Reports for 1.6.71: [the plugin](https://www.virustotal.com/gui/file/44c5fd52bcc90a19d662963c49b845bcc34f983e048000a1650136c93a06c08b) and [the package](https://www.virustotal.com/gui/file/86418a77959b78acc20c115b295b02a51176f169a6d1027ee4fbcb07b442fbf0).
 
 The guess is easy to explain. The plugin is a DLL that a loader puts inside the game, and once there it rewrites instructions in memory, searches the game's code for byte patterns, reads the keyboard before the game does and draws over Direct3D 12. A trainer does the same things, so a model trained on trainers answers trainer, and a release a day old has no install history to argue back with.
 
@@ -177,11 +186,11 @@ What it does not do is reach the network. It imports no networking library, and 
 
 Since 1.6.10 the plugin is code signed: right-click `MasterLooter.asi`, Properties, Digital Signatures shows Seth Walker, issued through Microsoft's identity-verified signing service and timestamped. A signature carries reputation from one release to the next, where a false-positive report to a vendor clears one file only, so the numbers above should move over the coming releases; this section will say whether they do.
 
-If Defender or your browser quarantines the download, restore it and exclude the game's `bin64` folder, or build from source and use your own binary. SHA-256 for 1.6.70:
+If Defender or your browser quarantines the download, restore it and exclude the game's `bin64` folder, or build from source and use your own binary. SHA-256 for 1.6.71:
 
-    3b62e1fea8ddeccf23a4e69e97c60eba2e98928eaf053f942986f25ec0aa649c  MasterLooter-1.6.70-DMM.zip
-    69062b6f1becdad283d2680fff2dba6a56f7fa7f6fab9e7964c0e8494fe99762  MasterLooter-1.6.70.zip
-    c28d16e88a899690f51aaa58a362f781ff9992835e532787a679e2606c1c6f69  MasterLooter.asi
+    86418a77959b78acc20c115b295b02a51176f169a6d1027ee4fbcb07b442fbf0  MasterLooter-1.6.71-DMM.zip
+    81236253ee61cfc003e2a798469cdd9a3df8407ebd9d6aab17f8f442be29880f  MasterLooter-1.6.71.zip
+    44c5fd52bcc90a19d662963c49b845bcc34f983e048000a1650136c93a06c08b  MasterLooter.asi
 
 ## Controls
 
