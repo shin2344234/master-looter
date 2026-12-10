@@ -65,6 +65,7 @@ namespace ml::input
     static bool    g_topOn   = false;     // the top procedure is somewhere in the chain
     static thread_local int t_below = 0;
     static bool    g_topSaid = false;     // the top procedure has logged its first catch this opening
+    static bool    g_ncSaid  = false;     // a frame click has been logged this opening
 
     static void Lock()   { EnterCriticalSection(&g_cs); }
     static void Unlock() { LeaveCriticalSection(&g_cs); }
@@ -366,6 +367,7 @@ namespace ml::input
         Unlock();
         g_centered = true;
         g_topSaid = false;
+        g_ncSaid = false;
         ReportOnOpen(w, h);
     }
     void MenuClosed() {}
@@ -410,6 +412,19 @@ namespace ml::input
                 return true;
             }
             if (msg == WM_SETCURSOR) { SetCursor(nullptr); *out = TRUE; return true; }
+            // On game 2.07.00 the window has a sizing frame and the game lets
+            // the OS cursor go while the menu is open, so a click near the
+            // screen edge landed on that frame and Windows resized the game
+            // window, 3440 to 3439 wide in the 10 December log, which left the
+            // taskbar showing over it. While the menu holds the input the
+            // whole window is client area and frame clicks go nowhere.
+            if (msg == WM_NCHITTEST) { *out = HTCLIENT; return true; }
+            if (msg >= WM_NCLBUTTONDOWN && msg <= WM_NCXBUTTONDBLCLK)
+            {
+                if (!g_ncSaid) { g_ncSaid = true; LOG("[input] kept a click on the window frame (message 0x%X, hit %llu) from the game window while the menu is open.", msg, static_cast<unsigned long long>(wParam)); }
+                *out = 0;
+                return true;
+            }
             if (msg == WM_MOUSEMOVE || msg == WM_NCMOUSEMOVE || msg == WM_MOUSELEAVE || msg == WM_NCMOUSELEAVE)
             {
                 *out = 0; // the OS cursor position is meaningless here; the virtual cursor is fed each frame
