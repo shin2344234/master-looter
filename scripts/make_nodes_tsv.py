@@ -707,8 +707,29 @@ def yield_candidates(rec, item_keys):
     return out
 
 
+# The three Drifting Boxes the Ocean DLC floats in the sea (a storage box, a
+# barrel and a premium box under /01_aft_artifact/04_prp_prop/). The game files
+# none of them under a collect or catch tag, so no rule above names them. Each
+# row carries the interaction Ship_PickUp and a trigger that answers to the
+# player's vehicle, which is how a sailor picks one up from the deck. The
+# interaction is the game's own word for it, so the row is a vouched pick-up.
+# The trigger would read as a mechanism to the driven test below, so that is
+# cleared for these rows.
+SHIP_PICKUP = "Ship_PickUp"
+
+
+def ship_pickup_key():
+    for key, rec in cdtables.load_table("interactioninfo"):
+        n = struct.unpack_from("<I", rec, 0)[0]
+        if 0 < n <= len(rec) - 4 and rec[4:4 + n].decode("ascii", "replace") == SHIP_PICKUP:
+            return key
+    return 0
+
+
 def main():
     rows = cdtables.load_table("gimmickinfo")
+    ship_key = ship_pickup_key()
+    ship_bytes = struct.pack("<I", ship_key) if ship_key else b"\0\0\0\0\0"
     by_key, by_name = load_items()
     out, seen = [], set()
     stats = {"rows": 0, "with_path": 0, "tagged": 0, "by_name": 0, "with_item": 0, "with_yields": 0,
@@ -827,7 +848,12 @@ def main():
         driven = driven_by_base[base]
         if base in housing_rec and base not in world_rec:
             continue
-        kind, vouched = kind_for(tags_by_base.get(base, tags), name, base, path)
+        ship_crate = ship_bytes in rec and b"player_vehicle" in rec
+        if ship_crate:
+            kind, vouched = "pickup", True
+            stats["ship_crates"] = stats.get("ship_crates", 0) + 1
+        else:
+            kind, vouched = kind_for(tags_by_base.get(base, tags), name, base, path)
         if not kind:
             continue
         # Reached the way it was before, with the pick-up verb: a jar is still
@@ -873,6 +899,8 @@ def main():
         if yields:
             stats["with_yields"] += 1
         label = it["name"] if it else pretty(name, kind)
+        if ship_crate:
+            label = "Drifting Box"
         # A collection socket is one plant or crop handing over one item, and
         # its prefab word is often the botanist's name rather than the game's:
         # gimmick_socket_collection_dulse_01 read "Dulse" in the Nearby list,
@@ -906,7 +934,7 @@ def main():
                     else vouched if isinstance(vouched, str) else ("tag" if vouched else "name"),
                     "1" if breaks else "0",
                     " ".join(yields),
-                    "1" if (driven and kind == "pickup" and not it and not yields) else "0",
+                    "1" if (driven and kind == "pickup" and not it and not yields and not ship_crate) else "0",
                     # Reached with the pick-up verb, whatever kind it is. A
                     # collect_ tag beats a catch_ one when the two disagree
                     # about what a thing is, and that is right: a mine you can
@@ -925,7 +953,7 @@ def main():
                     # 450 rows the game files under the loose-item folder, 229
                     # have a kind of their own: 141 wood, 81 container, 6 plant
                     # and 1 stone. No ore and no tree among them.
-                    "1" if (loose_by_base[base] or lifted) else "0",
+                    "1" if (loose_by_base[base] or lifted or ship_crate) else "0",
                     "1" if statepick else "0"))
     out.sort()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

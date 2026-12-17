@@ -3608,6 +3608,20 @@ namespace ml::loot
         return false;
     }
 
+    // The Drifting Boxes floating in the sea, issue #258. Their prefabs sit
+    // under /01_aft_artifact/, and OffLimits refuses the word "artifact"
+    // because the Abyss artifacts are fast travel, so every one of them was
+    // refused as a protected mechanism before any switch was asked. The node
+    // table carries a row for each, vouched for by the game's Ship_PickUp
+    // interaction; that row is what lifts the refusal, so a prefab under the
+    // same folder with no such row stays refused. A sailor picks one up from
+    // the deck, and a ship is longer than the walking range that suits a
+    // plant, so Decide reaches these at Loot range.
+    static bool ShipCrate(const char* node, const NodeType* type)
+    {
+        return type && type->tagged && type->pickup && node && IStr(node, "/01_aft_artifact/04_prp_prop/me_00_prp_");
+    }
+
     static bool OffLimits(const char* node, bool unwornEquip = false)
     {
         if (!node || !node[0]) return false;
@@ -4183,7 +4197,7 @@ namespace ml::loot
             // stone_wall_break), and because OffLimits stops them being armed
             // they never fill, fall through to the ore branch below, and were
             // reaching the vein break. The mod was swinging at an ice wall.
-            if (OffLimits(c.node, unwornEquip)) return skip(IStr(c.node, "challenge") ? "a world challenge, which is the player's to do"
+            if (!ShipCrate(c.node, c.nodeType) && OffLimits(c.node, unwornEquip)) return skip(IStr(c.node, "challenge") ? "a world challenge, which is the player's to do"
                                                                                        : "puzzle or protected mechanism");
             // Kept in step with OffLimits(), which stops arming touching the same
             // things. The words above are the detail this one summarises.
@@ -4595,6 +4609,7 @@ namespace ml::loot
         // whichever verb takes it, since the vein was broken at that range and
         // its ore lands around it.
         if (spill && lim > 0) lim = (std::max)(lim, cfg.gatherRange) + kSpillReach;
+        if (lim > 0 && ShipCrate(c.node, c.nodeType)) lim = (std::max)(lim, cfg.lootRange);
         if (lim > 0 && c.d > lim) return skip("out of range");
 
         // Searching a body has no stealing form. interactioninfo has Wagon_Steal
