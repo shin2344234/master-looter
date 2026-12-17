@@ -1,9 +1,9 @@
 # Drop sources, exe 1.0.0.3392
 
-- characters: 7602; with reward drop sets: 6377; with equipment: 5129; with a catch/steal set: 178
-- gimmicks: 15617; with a drop block: 511
-- drop sets used by at least one character or gimmick: 631 of 17193
-- items with at least one known source (set via character or gimmick, worn equipment, or catch): 3071 of 8363
+- characters: 7607; with reward drop sets: 6382; with equipment: 5129; with a catch/steal set: 178
+- gimmicks: 15622; with a drop block: 511
+- drop sets used by at least one character or gimmick: 631 of 17194
+- items with at least one known source (set via character or gimmick, worn equipment, or catch): 3071 of 8369
 
 ## How each source was found
 
@@ -21,7 +21,7 @@ NPC gear never points at a drop set: the worn item itself drops. The first perce
 - 0x1 on Human: 1705
 - 0x1 on Faction: 1162
 - 0x800 on Middleclass: 1086
-- 0x401 on Character: 738
+- 0x401 on Character: 743
 - 0x400 on Faction: 700
 - 0x1 on Character: 696
 - 0x800 on Soldier: 599

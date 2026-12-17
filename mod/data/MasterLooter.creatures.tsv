@@ -414,32 +414,32 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 32877	Animal_Donkey_Domestic_Bagpack_32877	Pack Donkey	-1	animal	1000098		0
 32878	Animal_Donkey_Domestic_Bagpack_32878	Pack Donkey	-1	animal	1000098		0
 1003978	Animal_Donkey_Domestic_Bagpack_32879	Pack Donkey	-1	animal	1000098		0
-30055	Animal_Rat_Wild_30055	Rat	1170	animal	0	Item_Rat	0
+30055	Animal_Rat_Wild_30055	Rat	1175	animal	0	Item_Rat	0
 1003940	Animal_Rat_Wild_30056	Gray Rat	-1	animal	0		0
 1003941	Animal_Rat_Wild_30057	Red Rat	-1	animal	0		0
 1003942	Animal_Rat_Wild_30058	Brown Rat	-1	animal	0		0
-30140	Animal_Muskrat_Wild_30140	Muskrat	1171	animal	0	Item_Muskrat	0
-30138	Animal_Possum_Wild_30138	Opossum	1172	animal	0	Item_Possum	0
-32410	Animal_Mole_Wild_32410	Mole	1177	animal	0	Item_Mole	0
-1000812	Animal_Baby_Hedgehog_Wild_1	Baby Hedgehog	1179	animal	0	Item_Baby_Hedgehog	0
-30143	Animal_Frog_Wild_30143	Poison Frog	1279	amphibian	0	frog	0
-30193	Animal_TreeFrog_Wild_30193	Tree Frog	1280	amphibian	0	greenfrog	0
-30145	Animal_Frog_Wild_30145	Toad	1281	amphibian	0	toad	0
-1003943	Animal_Frog_Wild_30146	Toad	1281	amphibian	0	toad	0
-1003944	Animal_Frog_Wild_30147	Toad	1281	amphibian	0	toad	0
-32431	Animal_BurrowingToad_Wild_32431	Burrowing Toad	1282	amphibian	0	burrowingtoad	0
-1003945	Animal_BurrowingToad_Wild_32432	Burrowing Toad	1282	amphibian	0	burrowingtoad	0
-1003946	Animal_BurrowingToad_Wild_32433	Burrowing Toad	1282	amphibian	0	burrowingtoad	0
-32428	Animal_Giant_Salamander_Wild_32428	Burrowing Salamander	1180	amphibian	0	Item_Giant_Salamander	0
-32429	Animal_Salamander_Wild_32429	Salamander	1181	amphibian	0	Item_Salamander	0
-32430	Animal_Axolotl_Wild_32430	Axolotl	1182	amphibian	0	Item_Axolotl	0
-1003947	Animal_Axolotl_Wild_32431	Axolotl	1182	amphibian	0	Item_Axolotl	0
-1003948	Animal_Axolotl_Wild_32432	Axolotl	1182	amphibian	0	Item_Axolotl	0
-31404	Animal_Goanna_Wild_31404	Goanna	1183	animal	0	Item_Goanna	0
-30069	Animal_Iguana_Wild_30069	Iguana	1184	animal	0	Item_Iguana	0
-1003594	Animal_Chameleon_Wild_30070	Chameleon	1185	animal	0	Item_Chameleon	0
-30122	Animal_Hila_Lizard_Wild_30122	Heloderma Lizard	1186	animal	0	Item_Hila_Lizard	0
-1000980	Animal_Frilled_Lizard_Wild_1	Frilled-Neck Lizard	1187	animal	0	Item_Frilled_Lizard	0
+30140	Animal_Muskrat_Wild_30140	Muskrat	1176	animal	0	Item_Muskrat	0
+30138	Animal_Possum_Wild_30138	Opossum	1177	animal	0	Item_Possum	0
+32410	Animal_Mole_Wild_32410	Mole	1182	animal	0	Item_Mole	0
+1000812	Animal_Baby_Hedgehog_Wild_1	Baby Hedgehog	1184	animal	0	Item_Baby_Hedgehog	0
+30143	Animal_Frog_Wild_30143	Poison Frog	1284	amphibian	0	frog	0
+30193	Animal_TreeFrog_Wild_30193	Tree Frog	1285	amphibian	0	greenfrog	0
+30145	Animal_Frog_Wild_30145	Toad	1286	amphibian	0	toad	0
+1003943	Animal_Frog_Wild_30146	Toad	1286	amphibian	0	toad	0
+1003944	Animal_Frog_Wild_30147	Toad	1286	amphibian	0	toad	0
+32431	Animal_BurrowingToad_Wild_32431	Burrowing Toad	1287	amphibian	0	burrowingtoad	0
+1003945	Animal_BurrowingToad_Wild_32432	Burrowing Toad	1287	amphibian	0	burrowingtoad	0
+1003946	Animal_BurrowingToad_Wild_32433	Burrowing Toad	1287	amphibian	0	burrowingtoad	0
+32428	Animal_Giant_Salamander_Wild_32428	Burrowing Salamander	1185	amphibian	0	Item_Giant_Salamander	0
+32429	Animal_Salamander_Wild_32429	Salamander	1186	amphibian	0	Item_Salamander	0
+32430	Animal_Axolotl_Wild_32430	Axolotl	1187	amphibian	0	Item_Axolotl	0
+1003947	Animal_Axolotl_Wild_32431	Axolotl	1187	amphibian	0	Item_Axolotl	0
+1003948	Animal_Axolotl_Wild_32432	Axolotl	1187	amphibian	0	Item_Axolotl	0
+31404	Animal_Goanna_Wild_31404	Goanna	1188	animal	0	Item_Goanna	0
+30069	Animal_Iguana_Wild_30069	Iguana	1189	animal	0	Item_Iguana	0
+1003594	Animal_Chameleon_Wild_30070	Chameleon	1190	animal	0	Item_Chameleon	0
+30122	Animal_Hila_Lizard_Wild_30122	Heloderma Lizard	1191	animal	0	Item_Hila_Lizard	0
+1000980	Animal_Frilled_Lizard_Wild_1	Frilled-Neck Lizard	1192	animal	0	Item_Frilled_Lizard	0
 32281	Animal_KomodoDragon_Wild_32281	Monitor Lizard	-1	animal	1000098		0
 31515	Animal_Cobra_Wild_31515	Cobra	-1	animal	1000058		0
 31405	Animal_Desert_Snake_Wild_31405	Desert Snake	-1	animal	1000058		0
@@ -453,79 +453,79 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 32406	Animal_South_CopperHead_Wild_32406	Meadow Copperhead Viper	-1	animal	1000058		0
 32404	Animal_North_CopperHead_Wild_32404	Northern Copperhead Viper	-1	animal	1000058		0
 32405	Animal_Lancehead_Wild_32405	Fer-de-Lance	-1	animal	1000058		0
-1001381	Animal_Insect_Rhinoceros_Beetle	Rhinoceros Beetle	1274	insect	0	Item_Rhinoceros_Beetle	0
-1002177	Animal_Insect_Beetle	Beetle	1271	insect	0	Item_Beetle	0
-1002178	Animal_Insect_Stag_Beetle	Stag Beetle	1272	insect	0	Item_Stag_Beetle	0
-1002181	Animal_Insect_Longhorn_Beetle	Longhorn Beetle	1273	insect	0	Item_Longhorn_Beetle	0
-1002182	Animal_Insect_Jewel_Beetle	Jewel Beetle	1268	insect	0	Item_Jewel_Beetle	0
-1001167	Animal_Insect_GrassHopper	Grasshopper	1226	insect	0	Item_GrassHopper	0
-1000852	Animal_Insect_Centipede	Centipede	1277	insect	0	centipede	0
-1000853	Animal_Insect_Black_Centipede	Black Centipede	1278	insect	0	Item_Black_Centipede	0
-1000885	Animal_Insect_Cockroach	Cockroach	1265	insect	0	Item_Cockroach	0
-1000856	Animal_Insect_Camel_Cricket	Camel Cricket	1266	insect	0	Item_Camel_Cricket	0
-1000857	Animal_Insect_House_Centipede	House Centipede	1234	insect	0	Item_House_Centipede	0
-1002179	Animal_Insect_Silkworm_Moth	Silkworm Moth	1203	insect	0	Item_Silkworm_Moth	0
-1002180	Animal_Insect_Luna_Moth	Wild Silkworm Moth	1204	insect	0	Item_Luna_Moth	0
-1000781	Animal_Insect_Dragonfly	Dragonfly	1201	insect	0	Item_dragonfly	0
-30051	Animal_Scorpion_Wild_30051	Scorpion	1275	insect	0	scorpion	0
-1000887	Animal_Spider_Wild_1	Spider	1276	insect	0	Spider	0
-1000907	Animal_Insect_Banana_Spider	Yellow Garden Spider	1270	insect	0	Item_BananaSpider	0
-1000909	Animal_Insect_Diadem_Spider	Golden Silk Spider	1202	insect	0	Item_DiademSpider	0
-1000925	Animal_Insect_Snail	Snail	1269	insect	0	Item_Snail	0
-1000787	Animal_Insect_Gnat	Fruit Fly	1240	insect	0	Item_Gnat	0
-1000998	Animal_Insect_GnatWide	Medium Fly	1241	insect	0	Item_GnatWide	0
-1000969	Animal_Insect_firefly	Firefly	1225	insect	0	Item_Firefly	0
-1001051	Animal_Insect_Moth	Mountain Moth	1245	insect	0	Item_Moth	0
-1000886	Animal_Insect_Butterfly	Meadow Butterfly	1238	insect	0	Item_Butterfly	0
-1001151	Animal_Insect_Eastern_Tiger_Swallowtail	Swallowtail	1205	insect	0	Item_Eastern_Tiger_Swallowtail	0
-1001153	Animal_Insect_Ornythion_Swallowtail	Ornythion Swallowtail Butterfly	1206	insect	0	Item_Ornythion_Swallowtail	0
-1001163	Animal_Insect_Spicebush_Swallowtail	Spicebush Swallowtail Butterfly	1223	insect	0	Item_Spicebush_Swallowtail	0
-1001164	Animal_Insect_Pipevine_Swallowtail	Pipevine Swallowtail Butterfly	1224	insect	0	Item_Pipevine_Swallowtail	0
-1001166	Animal_Insect_Polydamas_Swallowtail	Polydamas Swallowtail Butterfly	1207	insect	0	Item_Polydamas_Swallowtail	0
-1001174	Animal_Insect_Zebra_Swallowtail	Zebra Swallowtail	1208	insect	0	Item_Zebra_Swallowtail	0
-1001177	Animal_Insect_Orange_Barred_Sulphur	Orange-Barred Sulphur Butterfly	1249	insect	0	Item_Orange_Barred_Sulphur	0
-1001179	Animal_Insect_Sleepy_Orange	Sleepy Scarlet Butterfly	1259	insect	0	Item_Sleepy_Orange	0
-1001220	Animal_Insect_White_M_Hairstreak	White Streaked butterfly	1235	insect	0	Item_White_M_Hairstreak	0
-1001222	Animal_Insect_Great_Purple_Hairstreak	Great Purple Hairstreak Butterfly	1222	insect	0	Item_Great_Purple_Hairstreak	0
-1001237	Animal_Insect_Common_Buckeye	Buckeye Butterfly	1256	insect	0	Item_Common_Buckeye	0
-1001251	Animal_Insect_Eastern_Tailed_Blue	Blue Tailed Butterfly	1217	insect	0	Item_Eastern_Tailed_Blue	0
-1001256	Animal_Insect_Little_Metalmark	Little Metalmark Butterfly	1219	insect	0	Item_Little_Metalmark	0
-1001257	Animal_Insect_Zebra_Heliconian	Zebra Longwing Butterfly	1209	insect	0	Item_Zebra_Heliconian	0
-1001258	Animal_Insect_Tiger_Mimic_Queen	Tiger Mimic Queen Butterfly	1262	insect	0	Item_Tiger_Mimic_Queen	0
-1001262	Animal_Insect_Diana_Fritillary	Diana Fritillary Butterfly	1255	insect	0	Item_Diana_Fritillary	0
-1001263	Animal_Insect_Crimson_Patch	Crimson Patch Butterfly	1252	insect	0	Item_Crimson_Patch	0
-1001264	Animal_Insect_White_Peacock	White Peacock Butterfly	1246	insect	0	Item_White_Peacock	0
-1001265	Animal_Insect_Banded_Peacock	Banded Peacock Butterfly	1230	insect	0	Item_Banded_Peacock	0
-1001267	Animal_Insect_Malachite	Malachite Butterfly	1214	insect	0	Item_Malachite	0
-1001268	Animal_Insect_Rusty_Tipped_Page	Rusty Tipped Page Butterfly	1258	insect	0	Item_Rusty_Tipped_Page	0
-1001364	Animal_Insect_Myscelia_Ethusa	Bluewing Butterfly	1215	insect	0	Item_Myscelia_Ethusa	0
-1001283	Animal_Insect_Monarch	Monarch Butterfly	1264	insect	0	Item_Monarch	0
-1001284	Animal_Insect_Red_Spotted_Purple	Red-Spotted Purple Butterfly	1253	insect	0	Item_Red_Spotted_Purple	0
-1001293	Animal_Insect_Ruddy_Daggerwing	Ruddy Daggerwing Butterfly	1260	insect	0	Item_Ruddy_Daggerwing	0
-1001337	Animal_Insect_Guava_Skipper	Guava Skipper Butterfly	1220	insect	0	Item_Guava_Skipper	0
-1001365	Animal_Insect_Kallima_Inachus	Orange Oakleaf Butterfly	1210	insect	0	Item_Kallima_Inachus	0
-1001340	Animal_Insect_Blue_Pansy_Butterfly	Southern Blue Peacock Butterfly	1221	insect	0	Item_Blue_Pansy_Butterfly	0
-1001345	Animal_Insect_Common_Nawab	Nawab Butterfly	1211	insect	0	Item_Common_Nawab	0
-1001346	Animal_Insect_Common_Green_Birdwing	Green Birdwing Butterfly	1231	insect	0	Item_Common_Green_Birdwing	0
-1001347	Animal_Insect_88_Butterfly	Eighty-eight Butterfly	1248	insect	0	Item_88_Butterfly	0
-1001359	Animal_Insect_Colias_Nastes	Green Sulphur Butterfly	1213	insect	0	Item_Colias_Nastes	0
-1001363	Animal_Insect_Lycaena_Phlaeas	Spotted Lycaenid Butterfly	1251	insect	0	Item_Lycaena_Phlaeas	0
-1001250	Animal_Insect_Grizzled_Skipper	Grizzled Skipper Butterfly	1242	insect	0	Item_Grizzled_Skipper	0
-1001335	Animal_Insect_Little_Wood_Satyr	Little Wood Satyr Butterfly	1243	insect	0	Item_Little_Wood_Satyr	0
-1001243	Animal_Insect_Milbert_Tortoiseshell	Flame-Bordered Butterfly	1261	insect	0	Item_Milbert_Tortoiseshell	0
-1001246	Animal_Insect_Eastern_Comma	Yellow Comma Butterfly	1257	insect	0	Item_Eastern_Comma	0
-1001247	Animal_Insect_Lustrous_Copper	Red Lycaenid Butterfly	1237	insect	0	Item_Lustrous_Copper	0
-1001248	Animal_Insect_Blue_Copper	Blue Lycaenid Butterfly	1216	insect	0	Item_Blue_Copper	0
-1001261	Animal_Insect_Regal_Fritillary	Regal Fritillary Butterfly	1254	insect	0	Item_Regal_Fritillary	0
-1001279	Animal_Insect_Painted_Lady	Painted Lady Butterfly	1247	insect	0	Item_Painted_Lady	0
-1001282	Animal_Insect_Viceroy	Commander Butterfly	1263	insect	0	Item_Viceroy	0
-1001339	Animal_Insect_Purple_Emperor	Purple Emperor Butterfly	1212	insect	0	Item_Purple_Emperor	0
-1001356	Animal_Insect_Neophasia_Terlooii	White Butterfly	1244	insect	0	Item_Neophasia_Terlooii	0
-1001176	Animal_Insect_Checkered_White	Checkered White Butterfly	1239	insect	0	Item_Checkered_White	0
-1001204	Animal_Insect_Desert_Orange_tip	Scarlet Leafwing Butterfly	1250	insect	0	Item_Desert_Orange_tip	0
-1001360	Animal_Insect_Hypaurotis_Crysalus	Violet Hairstreak Butterfly	1236	insect	0	Item_Hypaurotis_Crysalus	0
-1001254	Animal_Insect_Theona_Checkerspot	Theona Checkerspot Butterfly	1218	insect	0	Item_Theona_Checkerspot	0
-1000811	Animal_Insect_JijeongLeaf_Insect	Palmar Beetle	1232	insect	0	Item_JijeongLeaf_Insect	0
+1001381	Animal_Insect_Rhinoceros_Beetle	Rhinoceros Beetle	1279	insect	0	Item_Rhinoceros_Beetle	0
+1002177	Animal_Insect_Beetle	Beetle	1276	insect	0	Item_Beetle	0
+1002178	Animal_Insect_Stag_Beetle	Stag Beetle	1277	insect	0	Item_Stag_Beetle	0
+1002181	Animal_Insect_Longhorn_Beetle	Longhorn Beetle	1278	insect	0	Item_Longhorn_Beetle	0
+1002182	Animal_Insect_Jewel_Beetle	Jewel Beetle	1273	insect	0	Item_Jewel_Beetle	0
+1001167	Animal_Insect_GrassHopper	Grasshopper	1231	insect	0	Item_GrassHopper	0
+1000852	Animal_Insect_Centipede	Centipede	1282	insect	0	centipede	0
+1000853	Animal_Insect_Black_Centipede	Black Centipede	1283	insect	0	Item_Black_Centipede	0
+1000885	Animal_Insect_Cockroach	Cockroach	1270	insect	0	Item_Cockroach	0
+1000856	Animal_Insect_Camel_Cricket	Camel Cricket	1271	insect	0	Item_Camel_Cricket	0
+1000857	Animal_Insect_House_Centipede	House Centipede	1239	insect	0	Item_House_Centipede	0
+1002179	Animal_Insect_Silkworm_Moth	Silkworm Moth	1208	insect	0	Item_Silkworm_Moth	0
+1002180	Animal_Insect_Luna_Moth	Wild Silkworm Moth	1209	insect	0	Item_Luna_Moth	0
+1000781	Animal_Insect_Dragonfly	Dragonfly	1206	insect	0	Item_dragonfly	0
+30051	Animal_Scorpion_Wild_30051	Scorpion	1280	insect	0	scorpion	0
+1000887	Animal_Spider_Wild_1	Spider	1281	insect	0	Spider	0
+1000907	Animal_Insect_Banana_Spider	Yellow Garden Spider	1275	insect	0	Item_BananaSpider	0
+1000909	Animal_Insect_Diadem_Spider	Golden Silk Spider	1207	insect	0	Item_DiademSpider	0
+1000925	Animal_Insect_Snail	Snail	1274	insect	0	Item_Snail	0
+1000787	Animal_Insect_Gnat	Fruit Fly	1245	insect	0	Item_Gnat	0
+1000998	Animal_Insect_GnatWide	Medium Fly	1246	insect	0	Item_GnatWide	0
+1000969	Animal_Insect_firefly	Firefly	1230	insect	0	Item_Firefly	0
+1001051	Animal_Insect_Moth	Mountain Moth	1250	insect	0	Item_Moth	0
+1000886	Animal_Insect_Butterfly	Meadow Butterfly	1243	insect	0	Item_Butterfly	0
+1001151	Animal_Insect_Eastern_Tiger_Swallowtail	Swallowtail	1210	insect	0	Item_Eastern_Tiger_Swallowtail	0
+1001153	Animal_Insect_Ornythion_Swallowtail	Ornythion Swallowtail Butterfly	1211	insect	0	Item_Ornythion_Swallowtail	0
+1001163	Animal_Insect_Spicebush_Swallowtail	Spicebush Swallowtail Butterfly	1228	insect	0	Item_Spicebush_Swallowtail	0
+1001164	Animal_Insect_Pipevine_Swallowtail	Pipevine Swallowtail Butterfly	1229	insect	0	Item_Pipevine_Swallowtail	0
+1001166	Animal_Insect_Polydamas_Swallowtail	Polydamas Swallowtail Butterfly	1212	insect	0	Item_Polydamas_Swallowtail	0
+1001174	Animal_Insect_Zebra_Swallowtail	Zebra Swallowtail	1213	insect	0	Item_Zebra_Swallowtail	0
+1001177	Animal_Insect_Orange_Barred_Sulphur	Orange-Barred Sulphur Butterfly	1254	insect	0	Item_Orange_Barred_Sulphur	0
+1001179	Animal_Insect_Sleepy_Orange	Sleepy Scarlet Butterfly	1264	insect	0	Item_Sleepy_Orange	0
+1001220	Animal_Insect_White_M_Hairstreak	White Streaked butterfly	1240	insect	0	Item_White_M_Hairstreak	0
+1001222	Animal_Insect_Great_Purple_Hairstreak	Great Purple Hairstreak Butterfly	1227	insect	0	Item_Great_Purple_Hairstreak	0
+1001237	Animal_Insect_Common_Buckeye	Buckeye Butterfly	1261	insect	0	Item_Common_Buckeye	0
+1001251	Animal_Insect_Eastern_Tailed_Blue	Blue Tailed Butterfly	1222	insect	0	Item_Eastern_Tailed_Blue	0
+1001256	Animal_Insect_Little_Metalmark	Little Metalmark Butterfly	1224	insect	0	Item_Little_Metalmark	0
+1001257	Animal_Insect_Zebra_Heliconian	Zebra Longwing Butterfly	1214	insect	0	Item_Zebra_Heliconian	0
+1001258	Animal_Insect_Tiger_Mimic_Queen	Tiger Mimic Queen Butterfly	1267	insect	0	Item_Tiger_Mimic_Queen	0
+1001262	Animal_Insect_Diana_Fritillary	Diana Fritillary Butterfly	1260	insect	0	Item_Diana_Fritillary	0
+1001263	Animal_Insect_Crimson_Patch	Crimson Patch Butterfly	1257	insect	0	Item_Crimson_Patch	0
+1001264	Animal_Insect_White_Peacock	White Peacock Butterfly	1251	insect	0	Item_White_Peacock	0
+1001265	Animal_Insect_Banded_Peacock	Banded Peacock Butterfly	1235	insect	0	Item_Banded_Peacock	0
+1001267	Animal_Insect_Malachite	Malachite Butterfly	1219	insect	0	Item_Malachite	0
+1001268	Animal_Insect_Rusty_Tipped_Page	Rusty Tipped Page Butterfly	1263	insect	0	Item_Rusty_Tipped_Page	0
+1001364	Animal_Insect_Myscelia_Ethusa	Bluewing Butterfly	1220	insect	0	Item_Myscelia_Ethusa	0
+1001283	Animal_Insect_Monarch	Monarch Butterfly	1269	insect	0	Item_Monarch	0
+1001284	Animal_Insect_Red_Spotted_Purple	Red-Spotted Purple Butterfly	1258	insect	0	Item_Red_Spotted_Purple	0
+1001293	Animal_Insect_Ruddy_Daggerwing	Ruddy Daggerwing Butterfly	1265	insect	0	Item_Ruddy_Daggerwing	0
+1001337	Animal_Insect_Guava_Skipper	Guava Skipper Butterfly	1225	insect	0	Item_Guava_Skipper	0
+1001365	Animal_Insect_Kallima_Inachus	Orange Oakleaf Butterfly	1215	insect	0	Item_Kallima_Inachus	0
+1001340	Animal_Insect_Blue_Pansy_Butterfly	Southern Blue Peacock Butterfly	1226	insect	0	Item_Blue_Pansy_Butterfly	0
+1001345	Animal_Insect_Common_Nawab	Nawab Butterfly	1216	insect	0	Item_Common_Nawab	0
+1001346	Animal_Insect_Common_Green_Birdwing	Green Birdwing Butterfly	1236	insect	0	Item_Common_Green_Birdwing	0
+1001347	Animal_Insect_88_Butterfly	Eighty-eight Butterfly	1253	insect	0	Item_88_Butterfly	0
+1001359	Animal_Insect_Colias_Nastes	Green Sulphur Butterfly	1218	insect	0	Item_Colias_Nastes	0
+1001363	Animal_Insect_Lycaena_Phlaeas	Spotted Lycaenid Butterfly	1256	insect	0	Item_Lycaena_Phlaeas	0
+1001250	Animal_Insect_Grizzled_Skipper	Grizzled Skipper Butterfly	1247	insect	0	Item_Grizzled_Skipper	0
+1001335	Animal_Insect_Little_Wood_Satyr	Little Wood Satyr Butterfly	1248	insect	0	Item_Little_Wood_Satyr	0
+1001243	Animal_Insect_Milbert_Tortoiseshell	Flame-Bordered Butterfly	1266	insect	0	Item_Milbert_Tortoiseshell	0
+1001246	Animal_Insect_Eastern_Comma	Yellow Comma Butterfly	1262	insect	0	Item_Eastern_Comma	0
+1001247	Animal_Insect_Lustrous_Copper	Red Lycaenid Butterfly	1242	insect	0	Item_Lustrous_Copper	0
+1001248	Animal_Insect_Blue_Copper	Blue Lycaenid Butterfly	1221	insect	0	Item_Blue_Copper	0
+1001261	Animal_Insect_Regal_Fritillary	Regal Fritillary Butterfly	1259	insect	0	Item_Regal_Fritillary	0
+1001279	Animal_Insect_Painted_Lady	Painted Lady Butterfly	1252	insect	0	Item_Painted_Lady	0
+1001282	Animal_Insect_Viceroy	Commander Butterfly	1268	insect	0	Item_Viceroy	0
+1001339	Animal_Insect_Purple_Emperor	Purple Emperor Butterfly	1217	insect	0	Item_Purple_Emperor	0
+1001356	Animal_Insect_Neophasia_Terlooii	White Butterfly	1249	insect	0	Item_Neophasia_Terlooii	0
+1001176	Animal_Insect_Checkered_White	Checkered White Butterfly	1244	insect	0	Item_Checkered_White	0
+1001204	Animal_Insect_Desert_Orange_tip	Scarlet Leafwing Butterfly	1255	insect	0	Item_Desert_Orange_tip	0
+1001360	Animal_Insect_Hypaurotis_Crysalus	Violet Hairstreak Butterfly	1241	insect	0	Item_Hypaurotis_Crysalus	0
+1001254	Animal_Insect_Theona_Checkerspot	Theona Checkerspot Butterfly	1223	insect	0	Item_Theona_Checkerspot	0
+1000811	Animal_Insect_JijeongLeaf_Insect	Palmar Beetle	1237	insect	0	Item_JijeongLeaf_Insect	0
 1000942	Animal_RatsSwarm	Swarm of Rats	-1	animal	0		0
 1000953	Animal_SpiderSwarm	Spider Colony	-1	insect	0		0
 1000964	Animal_GrassHopperSwarm	Grasshopper Colony	-1	insect	0		0
@@ -535,16 +535,16 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 1001147	Animal_Insect_Hornet	Swarm of Hornets	-1	insect	0		0
 1001148	Animal_Insect_Bumblebee	Swarm of Bumblebees	-1	insect	0		0
 1002062	Animal_Insect_firefly_cluster	Firefly Colony	-1	insect	0		0
-1000782	Animal_Insect_Sea_Slater	Wharf Roach	1267	insect	0	Item_Sea_Siater	0
-1001240	Animal_Insect_Lobster	Crayfish	1484	seafood	0	Food_Crayfish	0
-1000786	Animal_RiceFish	Ricefish	1434	fish	0	Food_Ricefish	0
-1000905	Animal_WaterStrider	Water Strider	1233	insect	0	Item_WaterStrider	0
-1001713	Animal_Insect_Crab	Blue Crab	1482	seafood	0	Food_BlueCrab	0
-1000372	Animal_Insect_StarFish	Starfish	1486	seafood	0	Food_Starfish	0
-1001239	Animal_Insect_Shrimp	Shrimp	1488	seafood	0	Food_Shrimp	0
-1001241	Animal_Insect_Seahorse	Seahorse	1487	seafood	0	Food_Seahorse	0
-1001242	Animal_Insect_Squid	Squid	1485	seafood	0	Food_Squid	0
-1000779	Animal_Insect_river_Crab	Freshwater Crab	1483	seafood	0	Food_river_Crab	0
+1000782	Animal_Insect_Sea_Slater	Wharf Roach	1272	insect	0	Item_Sea_Siater	0
+1001240	Animal_Insect_Lobster	Crayfish	1489	seafood	0	Food_Crayfish	0
+1000786	Animal_RiceFish	Ricefish	1439	fish	0	Food_Ricefish	0
+1000905	Animal_WaterStrider	Water Strider	1238	insect	0	Item_WaterStrider	0
+1001713	Animal_Insect_Crab	Blue Crab	1487	seafood	0	Food_BlueCrab	0
+1000372	Animal_Insect_StarFish	Starfish	1491	seafood	0	Food_Starfish	0
+1001239	Animal_Insect_Shrimp	Shrimp	1493	seafood	0	Food_Shrimp	0
+1001241	Animal_Insect_Seahorse	Seahorse	1492	seafood	0	Food_Seahorse	0
+1001242	Animal_Insect_Squid	Squid	1490	seafood	0	Food_Squid	0
+1000779	Animal_Insect_river_Crab	Freshwater Crab	1488	seafood	0	Food_river_Crab	0
 30015	Animal_Rooster_Domestic_30015	Rooster	-1	animal	1000058		0
 30023	Animal_Hen_Domestic_30023	Hen	-1	animal	1000058		0
 30004	Animal_Hairless_Rooster_Domestic_30004	Featherless Rooster	-1	animal	1000058		0
@@ -597,45 +597,45 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 1003661	Animal_Pigeon_Domestic_30085	Homing Pigeon	-1	animal	0		0
 1003821	Animal_Pigeon_Domestic_30086	Homing Pigeon	-1	animal	0		0
 33125	Animal_Crow_Wild_33125	Eastern Witches' Crow	-1	animal	0		0
-1000389	Animal_Small_BlackbrowBleak_Fish_Wild_1	Small Blackbrow Bleak	1435	fish	0	Food_Blackbrow_Bleak	0
-1000391	Animal_Small_BaliOgluChub_Fish_Wild_1	Small Minnow	1436	fish	0	Food_BaliOgluChub	0
-1000393	Animal_Small_Schneider_Fish_Wild_1	Small Spirlin	1437	fish	0	Food_Schneider	0
-1001183	Animal_Small_Sammy_Fish_Wild_1	Small Gudgeon	1438	fish	0	Food_Sammy	0
-1001185	Animal_Small_Beyaz_Fish_Wild_1	Small Rasbora	1439	fish	0	Food_Beyaz	0
-1001193	Animal_Small_Mudfish_Fish_Wild_1	Pond Loach	1440	fish	0	Food_Mudfish	0
-1001244	Animal_Normal_Dover_Sole_Wild_1	Red Tonguesole	1441	fish	0	Food_Dover_Sole	0
-1001939	Animal_Normal_Mackerel_Wild_1	Mackerel	1442	fish	0	Food_Mackerel	0
-1001669	Animal_Normal_Benjari_Wild_1	Threeline Grunt	1443	fish	0	Food_Benjari	0
-1001192	Animal_Normal_Tench_Wild_1	Tench	1444	fish	0	Food_Tenchi	0
-1001216	Animal_Normal_Perch_Wild_1	Perch	1445	fish	0	Food_Perch	0
-1001217	Animal_Normal_Bass_Wild_1	Bass	1446	fish	0	Food_Bass_I	0
-1001218	Animal_Normal_Yellow_Bass_Wild_1	Yellow Bass	1447	fish	0	Food_Bass_II	0
-1001227	Animal_Normal_Golden_mandarinFish_Wild_1	Leopard Perch	1448	fish	0	Food_Ssogari	0
-1001228	Animal_Normal_Crucian_Carp_Wild_1	Crucian Carp	1449	fish	0	Food_Crucian_Carp	0
-1001788	Animal_Middle_Red_Seabream_Wild_1	Red Seabream	1460	fish	0	Food_Red_Seabream	0
-1001797	Animal_Middle_BlackSeaBream_Wild_1	Blackhead Seabream	1461	fish	0	Food_BlackSeaBream	0
-1001800	Animal_Middle_Red_Snapper_Wild_1	Opaleye	1459	fish	0	Food_Red_Snapper	0
-1001936	Animal_Middle_Rock_Bream_Wild_1	Barred Knifejaw	1462	fish	0	Food_Rock_Bream	0
-1001949	Animal_Middle_Cuvier_Wild_1	Saw-Edged Perch	1463	fish	0	Food_Cuvier	0
-1001965	Animal_Middle_Salmon_Wild_1	Salmon	1455	fish	0	Food_Salmon	0
-1001968	Animal_Middle_Sockeye_Salmon_Wild_1	Sockeye Salmon	1456	fish	0	Food_Sockeye_Salmon	0
-1001191	Animal_Middle_Pikefish_Wild_1	Northern Pike	1450	fish	0	Food_Pikefish	0
-1001971	Animal_Middle_Trout_Wild_1	Trout	1457	fish	0	Food_Trout	0
-1002470	Animal_Middle_Carp_Wild_1	Carp	1452	fish	0	Food_Carp	0
-1001200	Animal_Middle_Catfish_Wild_1	Catfish	1451	fish	0	Food_Catfish	0
-1001208	Animal_Middle_Lenok_Wild_1	Lenok	1453	fish	0	Food_Lenok	0
-1001210	Animal_Middle_Burbot_Wild_1	Burbot	1454	fish	0	Food_Burbot	0
-39105	Animal_Giant_MudFish_Wild_39105	Giant Pond Loach	1465	fish	0	Food_GiantMudfish	0
-39104	Animal_RedOpaleye_Wild_39104	Crimson Opaleye	1466	fish	0	Food_RedSnapper	0
-39111	Animal_FootballFish_Wild_39111	Anglerfish	1467	fish	0	Food_LightCrotch	0
-1001974	Animal_Big_Eel_Wild_1	Freshwater Eel	1458	fish	0	Food_Eel	0
-39103	Animal_PagrusMajor_Wild_39103	Giant Red Seabream	1468	fish	0	Food_GiantRedSeaBream	0
-1001977	Animal_Big_Sturgeon_Wild_1	Sturgeon	1464	fish	0	Food_Sturgeon	1
-35234	Animal_Electric_Eel_Wild_35234	Electric Eel	1470	fish	0	Food_LightningEel	0
-1001945	Animal_VeryBig_Marlin_Wild_1	Striped Marlin	1469	fish	0	Food_Marlin	0
-39106	Animal_SailFish_Wild_39106	Sailfish	1473	fish	0	Food_Sailfish	0
-39101	Animal_PaddleFish_Wild_39101	Paddlefish	1471	fish	0	Food_SpatulaSturgeon	1
-39102	Animal_SevenGill_Wild_39102	Broadnose Sevengill Shark	1472	fish	0	Food_SevenStarShark	1
+1000389	Animal_Small_BlackbrowBleak_Fish_Wild_1	Small Blackbrow Bleak	1440	fish	0	Food_Blackbrow_Bleak	0
+1000391	Animal_Small_BaliOgluChub_Fish_Wild_1	Small Minnow	1441	fish	0	Food_BaliOgluChub	0
+1000393	Animal_Small_Schneider_Fish_Wild_1	Small Spirlin	1442	fish	0	Food_Schneider	0
+1001183	Animal_Small_Sammy_Fish_Wild_1	Small Gudgeon	1443	fish	0	Food_Sammy	0
+1001185	Animal_Small_Beyaz_Fish_Wild_1	Small Rasbora	1444	fish	0	Food_Beyaz	0
+1001193	Animal_Small_Mudfish_Fish_Wild_1	Pond Loach	1445	fish	0	Food_Mudfish	0
+1001244	Animal_Normal_Dover_Sole_Wild_1	Red Tonguesole	1446	fish	0	Food_Dover_Sole	0
+1001939	Animal_Normal_Mackerel_Wild_1	Mackerel	1447	fish	0	Food_Mackerel	0
+1001669	Animal_Normal_Benjari_Wild_1	Threeline Grunt	1448	fish	0	Food_Benjari	0
+1001192	Animal_Normal_Tench_Wild_1	Tench	1449	fish	0	Food_Tenchi	0
+1001216	Animal_Normal_Perch_Wild_1	Perch	1450	fish	0	Food_Perch	0
+1001217	Animal_Normal_Bass_Wild_1	Bass	1451	fish	0	Food_Bass_I	0
+1001218	Animal_Normal_Yellow_Bass_Wild_1	Yellow Bass	1452	fish	0	Food_Bass_II	0
+1001227	Animal_Normal_Golden_mandarinFish_Wild_1	Leopard Perch	1453	fish	0	Food_Ssogari	0
+1001228	Animal_Normal_Crucian_Carp_Wild_1	Crucian Carp	1454	fish	0	Food_Crucian_Carp	0
+1001788	Animal_Middle_Red_Seabream_Wild_1	Red Seabream	1465	fish	0	Food_Red_Seabream	0
+1001797	Animal_Middle_BlackSeaBream_Wild_1	Blackhead Seabream	1466	fish	0	Food_BlackSeaBream	0
+1001800	Animal_Middle_Red_Snapper_Wild_1	Opaleye	1464	fish	0	Food_Red_Snapper	0
+1001936	Animal_Middle_Rock_Bream_Wild_1	Barred Knifejaw	1467	fish	0	Food_Rock_Bream	0
+1001949	Animal_Middle_Cuvier_Wild_1	Saw-Edged Perch	1468	fish	0	Food_Cuvier	0
+1001965	Animal_Middle_Salmon_Wild_1	Salmon	1460	fish	0	Food_Salmon	0
+1001968	Animal_Middle_Sockeye_Salmon_Wild_1	Sockeye Salmon	1461	fish	0	Food_Sockeye_Salmon	0
+1001191	Animal_Middle_Pikefish_Wild_1	Northern Pike	1455	fish	0	Food_Pikefish	0
+1001971	Animal_Middle_Trout_Wild_1	Trout	1462	fish	0	Food_Trout	0
+1002470	Animal_Middle_Carp_Wild_1	Carp	1457	fish	0	Food_Carp	0
+1001200	Animal_Middle_Catfish_Wild_1	Catfish	1456	fish	0	Food_Catfish	0
+1001208	Animal_Middle_Lenok_Wild_1	Lenok	1458	fish	0	Food_Lenok	0
+1001210	Animal_Middle_Burbot_Wild_1	Burbot	1459	fish	0	Food_Burbot	0
+39105	Animal_Giant_MudFish_Wild_39105	Giant Pond Loach	1470	fish	0	Food_GiantMudfish	0
+39104	Animal_RedOpaleye_Wild_39104	Crimson Opaleye	1471	fish	0	Food_RedSnapper	0
+39111	Animal_FootballFish_Wild_39111	Anglerfish	1472	fish	0	Food_LightCrotch	0
+1001974	Animal_Big_Eel_Wild_1	Freshwater Eel	1463	fish	0	Food_Eel	0
+39103	Animal_PagrusMajor_Wild_39103	Giant Red Seabream	1473	fish	0	Food_GiantRedSeaBream	0
+1001977	Animal_Big_Sturgeon_Wild_1	Sturgeon	1469	fish	0	Food_Sturgeon	1
+35234	Animal_Electric_Eel_Wild_35234	Electric Eel	1475	fish	0	Food_LightningEel	0
+1001945	Animal_VeryBig_Marlin_Wild_1	Striped Marlin	1474	fish	0	Food_Marlin	0
+39106	Animal_SailFish_Wild_39106	Sailfish	1478	fish	0	Food_Sailfish	0
+39101	Animal_PaddleFish_Wild_39101	Paddlefish	1476	fish	0	Food_SpatulaSturgeon	1
+39102	Animal_SevenGill_Wild_39102	Broadnose Sevengill Shark	1477	fish	0	Food_SevenStarShark	1
 30066	Animal_Turtle_Wild_30066	Turtle	-1	animal	1000058		0
 1003799	Animal_Turtle_Domestic_30066	Turtle	-1	animal	1000058		0
 35011	Animal_SnappingTurtle_Wild_35011	Snapping Turtle	-1	animal	1000058		0
@@ -673,11 +673,11 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 33121	Animal_Condor_Wild_33121	Condor Carcass	-1	animal	0		0
 33122	Animal_Crow_Wild_33122	Crow Carcass	-1	animal	0		0
 33124	Animal_Crocodile_Wild_33124	Crocodile Carcass	-1	animal	0		0
-1001343	Animal_Dune_Coelacanth	Coelacanth	1477	fish	0	Food_Coelacanth	0
-1001353	Animal_Dune_Golden_Coelacanth	Golden Coelacanth	1476	fish	0	Food_Golden_Coelacanth	0
-39107	Animal_GoldenTench_Wild_39107	Golden Tench	1474	fish	0	Food_GoldTenchi	0
-39109	Animal_GoldenCarp_Wild_39109	Golden Carp	1475	fish	0	Food_GoldCarp	0
-35223	Animal_Marni_MachineFish_Wild_35223	Clockwork Fish	1478	fish	0	Food_MechanicFish	0
+1001343	Animal_Dune_Coelacanth	Coelacanth	1482	fish	0	Food_Coelacanth	0
+1001353	Animal_Dune_Golden_Coelacanth	Golden Coelacanth	1481	fish	0	Food_Golden_Coelacanth	0
+39107	Animal_GoldenTench_Wild_39107	Golden Tench	1479	fish	0	Food_GoldTenchi	0
+39109	Animal_GoldenCarp_Wild_39109	Golden Carp	1480	fish	0	Food_GoldCarp	0
+35223	Animal_Marni_MachineFish_Wild_35223	Clockwork Fish	1483	fish	0	Food_MechanicFish	0
 1000190	Animal_BlueWhale_Wild_35018	Blue Whale	-1	animal	0		0
 30161	Animal_White_Bear_Wild_30161	White Bear	-1	animal	1000098		0
 31377	Animal_White_Horse_Wild_31377	Royler	-1	animal	1000098		0
@@ -908,16 +908,16 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 32411	Animal_Collared_Dove_Wild_32411	Collared Dove	-1	animal	1000058		0
 30081	Animal_Pigeon_Wild_30081	Pigeon	-1	animal	1000058		0
 1003933	Animal_Pigeon_Wild_30082	Pigeon	-1	animal	1000058		0
-30009	Animal_WhiteWing_Flycatcher_Wild_30009	White-Winged Redstart	1196	animal	0	Item_WhiteWing_Flycatcher	0
-30079	Animal_BlueJay_Wild_30079	Blue Jay	1188	animal	0	Item_BlueJay	0
-30071	Animal_Sparrow_Wild_30071	Sparrow	1189	animal	0	Item_Sparrow	0
-30087	Animal_Oriole_Wild_30087	Black-Naped Oriole	1190	animal	0	Item_Oriole	0
-32040	Animal_Wood_Pecker_Wild_32040	Three-Toed Woodpecker	1195	animal	0	Item_Wood_Pecker	0
-32247	Animal_Oxpecker_Wild_32247	Yellow-Billed Oxpecker	1194	animal	0	Item_Oxpecker	0
-32352	Animal_Snowy_Plover_Wild_32352	Kentish Plover	1191	animal	0	Item_Snowy_Plover	0
-32366	Animal_BlackTail_Flycatcher_Wild_32366	Desert Wheatear	1193	animal	0	Item_BlackTail_Flycatcher	0
-32367	Animal_Bunting_Bird_Wild_32367	Meadow Bunting	1192	animal	0	Item_Bunting_Bird	0
-1003779	Animal_Longtailedtit_Wild_32368	Long-Tailed Tit	1197	animal	0	Item_Longtailedtit	0
+30009	Animal_WhiteWing_Flycatcher_Wild_30009	White-Winged Redstart	1201	animal	0	Item_WhiteWing_Flycatcher	0
+30079	Animal_BlueJay_Wild_30079	Blue Jay	1193	animal	0	Item_BlueJay	0
+30071	Animal_Sparrow_Wild_30071	Sparrow	1194	animal	0	Item_Sparrow	0
+30087	Animal_Oriole_Wild_30087	Black-Naped Oriole	1195	animal	0	Item_Oriole	0
+32040	Animal_Wood_Pecker_Wild_32040	Three-Toed Woodpecker	1200	animal	0	Item_Wood_Pecker	0
+32247	Animal_Oxpecker_Wild_32247	Yellow-Billed Oxpecker	1199	animal	0	Item_Oxpecker	0
+32352	Animal_Snowy_Plover_Wild_32352	Kentish Plover	1196	animal	0	Item_Snowy_Plover	0
+32366	Animal_BlackTail_Flycatcher_Wild_32366	Desert Wheatear	1198	animal	0	Item_BlackTail_Flycatcher	0
+32367	Animal_Bunting_Bird_Wild_32367	Meadow Bunting	1197	animal	0	Item_Bunting_Bird	0
+1003779	Animal_Longtailedtit_Wild_32368	Long-Tailed Tit	1202	animal	0	Item_Longtailedtit	0
 32038	Animal_Cuckoo_Wild_32038	Cuckoo	-1	animal	1000058		0
 30029	Animal_Crow_Wild_30029	Crow	-1	animal	1000058		0
 30082	Animal_Parrot_Wild_30082	Parrot	-1	animal	1000058		0
@@ -939,7 +939,7 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 1004045	Animal_Baby_Wyvern_1	Baby Wyvern	-1	animal	0		0
 1004087	Animal_KukuBirdbaby_Wild_1	Kuku Bird Chick	-1	animal	0		0
 30039	Animal_Weasel_Wild_30039	Weasel	-1	animal	1000058		0
-1000979	Animal_Meerkat_Wild_1	Meerkat	1178	animal	1000058	Item_Meerkat	0
+1000979	Animal_Meerkat_Wild_1	Meerkat	1183	animal	1000058	Item_Meerkat	0
 32034	Animal_Snow_Weasel_Wild_32034	Snowfield Weasel	-1	animal	1000058		0
 30042	Animal_Raccoon_Wild_30042	Raccoon	-1	animal	1000058		0
 1004022	Animal_RedPanda_Wild_30052	Red Panda	-1	animal	1000058		0
@@ -965,10 +965,10 @@ character_key	string_key	name	item_row	item_class	skin	item_key	mount
 32355	Animal_Skunky_Wild_32355	Skunky	-1	animal	0		0
 32359	Animal_Wood_Weasel_Wild_32359	Feathered Weasel	-1	animal	0		0
 32357	Animal_Choppy_Wild_32357	Choppy	-1	animal	0		0
-30065	Animal_Squirrel_Wild_30065	Chipmunk	1173	animal	1000058	Item_Squirrel	0
-32035	Animal_Snow_Chipmunk_Wild_32035	Snowfield Chipmunk	1174	animal	1000058	Item_Snow_Chipmunk	0
-32370	Animal_Red_Squirrel_Wild_32370	Red Squirrel	1175	animal	1000058	Item_Red_Squirrel	0
-1000804	Animal_Flying_Squirrel_Wild_1	Flying Squirrel	1176	animal	1000058	Item_Flying_Squirrel	0
+30065	Animal_Squirrel_Wild_30065	Chipmunk	1178	animal	1000058	Item_Squirrel	0
+32035	Animal_Snow_Chipmunk_Wild_32035	Snowfield Chipmunk	1179	animal	1000058	Item_Snow_Chipmunk	0
+32370	Animal_Red_Squirrel_Wild_32370	Red Squirrel	1180	animal	1000058	Item_Red_Squirrel	0
+1000804	Animal_Flying_Squirrel_Wild_1	Flying Squirrel	1181	animal	1000058	Item_Flying_Squirrel	0
 30001	Animal_Rabbit_Wild_30001	Forest Rabbit	-1	animal	1000058		0
 1004055	Animal_Rabbit_Wild_30003	Brown Forest Rabbit	-1	animal	1000058		0
 1004056	Animal_Rabbit_Wild_30004	Gray Forest Rabbit	-1	animal	1000058		0

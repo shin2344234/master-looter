@@ -1,13 +1,13 @@
 # Master Looter item tags, build 2.02.00
 
-8363 items parsed from iteminfo.staticinfobody; 8291 have an English name.
+8369 items parsed from iteminfo.staticinfobody; 8297 have an English name.
 
 ## Class column (one per item, first match in priority order)
 
 - damaged-gear: 1649
 - weapon: 518
 - keepsake: 484
-- furniture: 394
+- furniture: 399
 - document: 303
 - field-cooked: 212
 - abyss-gear: 209
@@ -62,8 +62,8 @@
 - ring: 27
 - household: 26
 - kuku-pot-item: 26
+- chest: 26
 - animal: 25
-- chest: 25
 - elixir: 24
 - earring: 23
 - cooking-facility: 21
@@ -115,11 +115,11 @@
 
 ## All tags
 
-- tier-0: 4762
-- stackable: 3402
+- tier-0: 4768
+- stackable: 3408
 - armor: 2288
 - wild: 1749
-- goods: 1736
+- goods: 1737
 - equipment: 1731
 - damaged-gear: 1666
 - document: 1404
@@ -128,9 +128,9 @@
 - knowledge: 1233
 - no-sell: 1148
 - extractable: 1108
+- furniture: 1044
 - body-armor: 1042
-- furniture: 1039
-- no-discard: 993
+- no-discard: 998
 - tier-2: 897
 - leather: 882
 - tier-3: 805
@@ -234,8 +234,8 @@
 - animal: 28
 - hidden: 28
 - recipe-potion: 28
+- chest: 27
 - cube-key: 27
-- chest: 26
 - warhammer: 26
 - dagger: 24
 - earring: 24
