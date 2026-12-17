@@ -746,12 +746,22 @@ def main():
     # signal that separates a stack of firewood from a tree. Unioned across
     # records for the same reason the tags are.
     loose_by_base = collections.defaultdict(bool)
+    # Prefabs that only ever appear as the placed twin of a piece of furniture.
+    # The game names that row <prefab>_housing, and the prefab itself carries
+    # no such word, so kind_for cannot see it. Game 2.07.02 added the winter
+    # festival trees and gift boxes this way (mo_00_prp_christmastree_000_0001
+    # and the like), and the name guess filed both trees as wood. A prefab
+    # that has a world record as well is left to the other rules.
+    housing_rec, world_rec = set(), set()
     for _key, rec in rows:
         ss = strings(rec)
         path = next((s[:s.find(".prefab") + len(".prefab")] for s in ss if ".prefab" in s), "")
         if not path:
             continue
         base = prefab_key(path)
+        _n = struct.unpack_from("<I", rec, 0)[0]
+        _nm = rec[4:4 + _n].decode("ascii", "replace") if 0 < _n <= len(rec) - 4 else ss[0]
+        (housing_rec if HOUSING_WORD in re.split(r"[^a-z0-9]+", _nm.lower()) else world_rec).add(base)
         tags_by_base[base].update(s for s in ss if s.startswith(("collect", "catch")))
         loose_by_base[base] |= LOOSE_ITEM_FOLDER in path.lower()
         if LOOSE_ITEM_FOLDER not in path.lower():
@@ -815,6 +825,8 @@ def main():
                      and any('Type="Drop"' in g for g in
                              re.findall(r"<GimmickOn[^>]*>(.*?)</GimmickOn>", handler, re.S)))
         driven = driven_by_base[base]
+        if base in housing_rec and base not in world_rec:
+            continue
         kind, vouched = kind_for(tags_by_base.get(base, tags), name, base, path)
         if not kind:
             continue
