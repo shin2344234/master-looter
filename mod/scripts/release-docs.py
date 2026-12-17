@@ -29,9 +29,9 @@ the archive it would describe.
 A VirusTotal link keeps pointing at the file it named. stamp looks its hash up
 in the previous version's private/checksums record: the previous plugin's hash
 becomes this plugin's, the previous DMM zip's becomes this DMM zip's, and the
-same for the manual zip. When every link on a line moves, the previous
-version number on that line becomes this one, so "Reports for 1.6.60" follows
-its links. A link to a hash on neither record is left alone and listed. The
+same for the manual zip. When every link in a sentence moves, the previous
+version number in that sentence becomes this one, so "Reports for 1.6.60"
+follows its links and the history in the sentences around it stays put. A link to a hash on neither record is left alone and listed. The
 antivirus step still rewrites the scores once they are in.
 
 check refuses when a document is missing, a placeholder or TODO is left, the
@@ -220,28 +220,53 @@ def version_word(v):
     return re.compile(r"(?<![\w.])%s(?![\w-]|\.\d)" % re.escape(v))
 
 
+# Where a sentence ends: a stop before white space, or a blank line.
+SENTENCE_END = re.compile(r"[.!?](?=\s)|\n[ \t]*\n")
+
+
+def relabel(text, previous, files, prev_word):
+    """Move the previous version to this one inside each sentence whose
+    VirusTotal links all move to this version's files, such as "Reports for
+    1.6.60 are up for [the plugin](...)". The sentence is the unit, not the
+    line: a Nexus description holds a paragraph on one line, so the line also
+    carries the history ("1.1.22, for the 26 November update, got 0 of 68"),
+    and a wrapped README puts "1.1.22 reports:" on the line above its links.
+    A sentence that still links to some other file keeps its words."""
+    if not prev_word:
+        return text
+    ends = [m.start() for m in SENTENCE_END.finditer(text)]
+    spans = {}
+    for m in VT_HASH.finditer(text):
+        start = max([e + 1 for e in ends if e < m.start()] or [0])
+        end = min([e for e in ends if e >= m.end()] or [len(text)])
+        spans.setdefault((start, end), []).append(m.group(2))
+    for (start, end), hashes in sorted(spans.items(), reverse=True):
+        if all(h in previous and previous[h] in files for h in hashes):
+            text = text[:start] + prev_word.sub(CFG.version, text[start:end]) + text[end:]
+    return text
+
+
 def stamp_text(text, files, pats, previous, prev_version=None):
     text = fill(text, sha_tokens(files))
     current = set(f["sha256"] for f in files.values())
     out, touched, leftover, unknown = [], 0, [], []
     prev_word = version_word(prev_version) if prev_version else None
+    # Labels first, while the links still carry the previous hashes.
+    original = text.splitlines(True)
+    text = relabel(text, previous, files, prev_word)
 
     # A VirusTotal link names its file by its label, not by anything stamp can
     # read, so it follows its own hash from the previous record instead. The
     # line around it can name the plugin and still hold a link to an archive.
-    moved = [0]
-
     def vt(m):
         h = m.group(2)
         if h in previous and previous[h] in files:
-            moved[0] += 1
             return m.group(1) + files[previous[h]]["sha256"]
         if h not in current:
             unknown.append(h)
         return m.group(0)
 
-    for line in text.splitlines(True):
-        before = line
+    for before, line in zip(original, text.splitlines(True)):
         links = set(m.start(2) for m in VT_HASH.finditer(line))
         plain = [m for m in HEX.finditer(line) if m.start() not in links]
         role = line_role(line, pats) if plain else None
@@ -253,14 +278,7 @@ def stamp_text(text, files, pats, previous, prev_version=None):
                 line = pats[role].sub(files[role]["name"], line)
         elif plain:
             leftover.append(line.strip()[:110])
-        moved[0] = 0
         line = VT_HASH.sub(vt, line)
-        # A line whose links all moved to this version's files, such as
-        # "Reports for 1.6.60: [the plugin](...)", names the version it
-        # describes, so its label moves with them. A line that still holds a
-        # link to some other file keeps its words.
-        if moved[0] and prev_word and len(VT_HASH.findall(line)) == moved[0]:
-            line = prev_word.sub(CFG.version, line)
         # The heading over the checksum block names the version.
         line = SHA_HEADING.sub(lambda m: m.group(1) + CFG.version, line)
         if line != before:
