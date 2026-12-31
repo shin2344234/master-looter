@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "breakjudge.h"
+#include "puzzlesafe.h"
 #include "scanretry.h"
 #include "respawn.h"
 #include "events.h"
@@ -3627,6 +3628,7 @@ namespace ml::loot
         if (!node || !node[0]) return false;
         if (PlantedSeed(node)) return true;
         if (CraftStation(node)) return true;
+        if (PuzzleSafe(node)) return true;
         // "puzzle" earns its place: the game tags gimmick_puzzle_ice_wall_break,
         // _ice_block_break, _stone_wall_break and _pickaxe_break_point as
         // collect_mine, so they read as ordinary ore and the mod would open
@@ -4182,6 +4184,18 @@ namespace ml::loot
                 unwornEquip = true;
             }
             if (IStr(c.node, "mission")) return skip("mission object");
+            // Before the switches, the item rules and the ownership check, so
+            // nothing can lift it. OffLimits refuses the same names for the
+            // arm loop. An opened safe is not told apart from a locked one, so
+            // the prize is the player's to take either way.
+            if (PuzzleSafe(c.node))
+            {
+                static std::unordered_set<uint32_t> s_safeSaid;
+                if (s_safeSaid.insert(c.eid).second)
+                    LOG("[safe] left alone, a puzzle safe or its prize: %08X %.1f m parent %08X type %u %s | %s",
+                        c.eid, c.d, c.parent, c.tid, c.db ? c.db->name.c_str() : "contents not named", c.node);
+                return skip("puzzle or protected mechanism");
+            }
             if (AttachedPart(c.node, c.nodeType))
             {
                 if (!DroppedPart(c)) return skip("part of a creature or a mechanism");

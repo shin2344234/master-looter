@@ -21,6 +21,7 @@
 #include "loot/breakjudge.h"
 #include "loot/discardlayout.h"
 #include "loot/itemlog_merge.h"
+#include "loot/puzzlesafe.h"
 #include "loot/scanretry.h"
 #include "loot/respawn.h"
 
@@ -598,6 +599,38 @@ static void PlacedHousing()
     Check(!ItemDb::ByPlacedPrefab(""), "an empty prefab names nothing");
 }
 
+// erikem007, issue #259: the Dagger of Radiance came out of a puzzle safe the
+// player had not solved. Names are from the game's gimmickinfo on 1.0.0.4090.
+static void PuzzleSafes()
+{
+    using loot::PuzzleSafe;
+    const char* refused[] = {
+        "/object/cd_gimmick/00_common/item/gimmick_item_dropset_treasurebox_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_dial_safe_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_allbutton_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_allbutton_03_part_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_padlock_safe_02.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_padlock_01_dial.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_jigsaw_safe_03.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_jigsaw_move_safe_04.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_fitnumber_safe_01_button.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_musicbox_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_onetouchdrawing_01_part_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_scroll_01_dial.prefab",
+        "/Object/CD_Gimmick/00_common/treasurebox/Gimmick_TreasureBox_Dial_Safe_01.prefab" };
+    for (const char* n : refused) Check(PuzzleSafe(n), n);
+    const char* kept[] = {
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_07.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_treasurebox_safe_01.prefab",
+        "/object/cd_gimmick/00_common/treasurebox/gimmick_itembox_a_0001.prefab",
+        "/object/cd_gimmick/00_common/item/gimmick_item_dropset_cabinet_01.prefab",
+        "/object/cd_gimmick/00_common/equip/gimmick_equip_treasurebox_finder.prefab",
+        "" };
+    for (const char* n : kept) Check(!PuzzleSafe(n), n);
+    Check(!PuzzleSafe(nullptr), "no prefab is not a safe");
+}
+
 int main()
 {
     wchar_t tmp[MAX_PATH] = {};
@@ -611,6 +644,7 @@ int main()
     ScanRetry();
     DiscardLayout();
     ItemLogGrouping();
+    PuzzleSafes();
     Respawns();
     SeaMounts();
     ProtectedTags();
