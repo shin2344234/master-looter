@@ -584,6 +584,16 @@
           "help": "Chests, crates and drop-set nodes you open, and anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. What comes out of a chest is not checked against your filters, so for those this switch is all or nothing.",
           "order": 38
         },
+        "LootSafePrizes": {
+          "label": "Puzzle safe prizes",
+          "type": "bool",
+          "group": "What to collect",
+          "default": "0",
+          "true": "1",
+          "false": "0",
+          "help": "The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.",
+          "order": 38
+        },
         "LootFurniture": {
           "label": "Furniture",
           "type": "bool",

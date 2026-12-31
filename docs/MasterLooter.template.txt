@@ -51,7 +51,9 @@ A moment after an item lands in the bag, Private Storage Master moves it into th
 A pet loots whatever it likes and the game has no switch for it. On: a pet is told no before it reaches for a loose item your item rules, tags, classes or value floor refuse, and whatever it takes from a body that your item rules, tags or classes refuse is deleted from the inventory as it lands, with a notice saying what went. Quest and protected items are never deleted, and nothing already in your bag is touched.	
 A pet or a companion that loots a body puts what it found in your bag. On, those items go to storage the same way as Master Looter's own pickups, as long as your item rules allow them. Loose items a pet picks up are reported by the game as your own pickups, so those stay in the bag.	
 a placed Field Pot or Bonfire	
+a sea creature you can ride, never caught	
 a seed planted in your camp farm	
+a trap, not loot	
 A well bucket and the like are never looted, but arming one makes the game offer its interaction so you can use it by hand.	
 Abyss and Kuku	
 Abyss gear, Kuku pots and their parts.	
@@ -326,6 +328,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	
 Put what Master Looter picks up into storage	
 Puts every setting and rule back to what it was at that moment.	
+puzzle or protected mechanism	
+Puzzle safe prizes	
 Quest equipment	
 Quest items	
 quest or memory trigger	
@@ -422,6 +426,7 @@ The key bindings were brought over from PrivateStorageAnywhere.ini on the first 
 the key-block toggle	
 The list is full at %d items.	
 The mod never swings a pickaxe. It drives the vein's own break sequence, and the game walks one drop row for that where a real swing walks two, so your mining tool's bonus pays nothing when the mod does the mining. This adds the missing ore back through the same drop path the game uses, so it is real ore spilled on the ground, not an item copied into your bag. Set it to what your tool pays by hand minus one: a drill that gives three by hand wants 2 here. It only applies to a vein this mod broke, so mining by hand is untouched and the two cannot stack.	
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	
 the size dump	
 The total, purchased expansions and story slots included. The left end keeps the game's size.	
 This chest holds one of each collectible, so its slots cannot be changed.	

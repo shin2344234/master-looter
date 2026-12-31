@@ -69,6 +69,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Sluiten
 container (off)	container (uit)
 Containers	Containers
+Puzzle safe prizes	Prijzen uit puzzelkluizen
 containers off	containers uit
 Controller	Controller
 List price	Catalogusprijs
@@ -222,6 +223,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	naam van beschermd item
 Puts every setting and rule back to what it was at that moment.	Zet alle instellingen en regels terug naar wat ze op dat moment waren.
 puzzle or protected mechanism	puzzel of beschermd mechanisme
+a sea creature you can ride, never caught	een zeedier waarop je kunt rijden, wordt nooit gevangen
+a trap, not loot	een val, geen buit
 Quest items	Missie-items
 quest or memory trigger	missie- of geheugentrigger
 Ranges (metres)	Bereiken (meter)
@@ -288,6 +291,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Schatten en aandenkens
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Twee knoppen tegelijk, nooit één: elke afzonderlijke knop doet al iets in dit spel. De mod leest alleen de controller uit, dus het spel ziet nog steeds beide knoppen. Kies een combinatie die samen niets doet, zoals de twee schouderknoppen, of Back en een frontknop.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Twee dingen die dingen bevatten. De kisten, kratten en buitpunten die je opent, die zelden op de plundergebeurtenis reageren. En alles op de grond waarvan het de taak is iets te bevatten: flessen, potten, aardewerken kruiken, waterzakken, vazen en de opbergkisten die je neerzet. Standaard uit, en uit betekent dat een plank vol aardewerk blijft staan waar hij staat. Beloningskisten vallen er niet onder, want die zijn buit op zichzelf en horen bij Schatten en aandenkens op het tabblad Klassen.\n\nWat er uit een kist komt wordt niet tegen je filters gehouden. Het spel geeft de inhoud in één keer af en de mod ziet die nooit als voorwerpen, dus daarvoor is deze schakelaar alles of niets.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	De prijs in een puzzelkluis. Containers moet ook aan staan. Het spel noemt de prijs pas als die gepakt is, en de mod kan een geopende kluis niet van een gesloten kluis onderscheiden. Aan: de mod kan de prijs pakken voordat je de kluis oplost, waardoor die voor je wordt opgelost, en de prijs kan een quest-item zijn, zoals Dagger of Radiance. Draaischijven, knoppen en andere onderdelen van een kluis blijven in beide gevallen ongemoeid. Standaard uit.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Niet toegewezen totdat je hem instelt. Het spel noemt het meenemen van andermans bezit stelen en zet er een premie op je hoofd voor, dus dit is een schakelaar die je even aan en dan weer uit wilt zetten, wat slecht past bij een menu.
 Unidentified nodes	Niet-geïdentificeerde punten
 unidentified nodes off	niet-geïdentificeerde punten uit

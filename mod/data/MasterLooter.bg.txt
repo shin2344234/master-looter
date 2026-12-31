@@ -73,6 +73,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Затвори
 container (off)	контейнер (изключено)
 Containers	Контейнери
+Puzzle safe prizes	Награди от сейфове с пъзел
 containers off	контейнерите изключени
 Controller	Контролер
 List price	Каталожна цена
@@ -226,6 +227,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	име на защитен предмет
 Puts every setting and rule back to what it was at that moment.	Връща всяка настройка и правило обратно към това, което е било в онзи момент.
 puzzle or protected mechanism	пъзел или защитен механизъм
+a sea creature you can ride, never caught	морско същество, което може да се язди, никога не се лови
+a trap, not loot	капан, не плячка
 Quest items	Предмети за мисии
 quest or memory trigger	мисия или тригер за спомен
 Ranges (metres)	Обхвати (метри)
@@ -292,6 +295,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Съкровища и сувенири
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Два бутона едновременно, никога един: всеки отделен бутон вече прави нещо в тази игра. Модът само чете контролера, затова играта все пак вижда и двата бутона. Избери двойка, която не прави нищо заедно, като двата рамкови бутона или Back и някой лицев бутон.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Две неща, които съдържат неща. Сандъците, касите и точките с плячка, които отваряш и които рядко отговарят на събитието за събиране. И всичко на земята, чиято работа е да съдържа нещо: бутилки, буркани, глинени гърнета, мехове за вода, вази и сандъците за съхранение, които сам поставяш. Изключено по подразбиране, а изключено значи, че един рафт с керамика остава там, където си е. Наградните сандъци не влизат тук, защото те са плячка сами по себе си и спадат към Съкровища и сувенири в раздела Класове.\n\nТова, което излиза от сандък, не се сверява с твоите филтри. Играта предава съдържанието наведнъж и модът никога не го вижда като обекти, така че за тях този превключвател е всичко или нищо.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Наградата в сейф с пъзел. Нужно е да е включено и Контейнери. Играта не назовава наградата, преди да бъде взета, а модът не може да различи отворен сейф от заключен. Когато е включено, модът може да вземе наградата, преди да решите сейфа, което го решава вместо вас, а наградата може да е предмет за мисия като Dagger of Radiance. Дисковете, бутоните и другите части на сейфа не се пипат и в двата случая. Изключено по подразбиране.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Непривързан, докато не го зададеш. Играта нарича взимането на чужди стоки кражба и слага награда за главата ти за това, затова това е превключвател, който искаш включен за миг и после отново изключен – нещо, което не пасва добре на меню.
 Unidentified nodes	Неидентифицирани точки
 unidentified nodes off	неидентифицираните точки изключени

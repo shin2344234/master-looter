@@ -112,6 +112,9 @@ namespace ml
         bool  catchFish      = true;
         bool  catchAnimals   = true;   // chickens, coots, frogs and other small animals
         bool  lootContainers = false;
+        // The prize in a puzzle safe, which can be a quest item the mod cannot
+        // name. Off leaves it to the player. Needs lootContainers too. Issue #259.
+        bool  lootSafePrizes = false;
         bool  lootFurniture  = false;
         bool  lootDyes       = false;  // the 60 dyes, which the game also tags furniture
         // ranges in metres

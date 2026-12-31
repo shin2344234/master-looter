@@ -74,6 +74,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Lukk
 container (off)	beholder (av)
 Containers	Beholdere
+Puzzle safe prizes	Premier i puslespillsafer
 containers off	beholdere av
 Controller	Kontroller
 List price	Listepris
@@ -227,6 +228,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	navn på beskyttet gjenstand
 Puts every setting and rule back to what it was at that moment.	Setter alle innstillinger og regler tilbake til slik de var i det øyeblikket.
 puzzle or protected mechanism	puslespill eller beskyttet mekanisme
+a sea creature you can ride, never caught	et havdyr du kan ri på, fanges aldri
+a trap, not loot	en felle, ikke bytte
 Quest items	Questgjenstander
 quest or memory trigger	quest- eller minneutløser
 Ranges (metres)	Avstander (meter)
@@ -293,6 +296,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Skatter og minner
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	To knapper samtidig, aldri én: hver eneste knapp gjør allerede noe i dette spillet. Modden bare leser paden, så spillet ser fortsatt begge knappene. Velg et par som ikke gjør noe sammen, som de to skulderknappene, eller Back og en frontknapp.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	To ting som inneholder ting. Kistene, kassene og byttepunktene du åpner, som sjelden svarer på plyndringshendelsen. Og alt på bakken hvis oppgave er å inneholde noe: flasker, krukker, leirpotter, vannsekker, vaser og oppbevaringskassene du setter ut. Av som standard, og av betyr at en hylle med keramikk blir stående der den står. Belønningskister omfattes ikke, for de er bytte i seg selv og hører til Skatter og minner under fanen Klasser.\n\nDet som kommer ut av en kiste, holdes ikke opp mot filtrene dine. Spillet gir fra seg innholdet i én omgang, og modden ser det aldri som objekter, så for dem er denne bryteren alt eller ingenting.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Premien inni en puslespillsafe. Beholdere må også være på. Spillet sier ikke hva premien er før den er tatt, og modden kan ikke skille en åpnet safe fra en låst. På: den kan ta premien før du løser safen, noe som løser den for deg, og premien kan være en oppdragsgjenstand som Dagger of Radiance. Skiver, knapper og andre deler av en safe blir latt i fred uansett. Av som standard.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Ubundet til du setter den. Spillet kaller det å ta eide varer for tyveri og setter en dusør på deg for det, så dette er bryteren du vil ha på et øyeblikk og av igjen, noe som passer dårlig i en meny.
 Unidentified nodes	Uidentifiserte punkter
 unidentified nodes off	uidentifiserte punkter av

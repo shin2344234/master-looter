@@ -504,6 +504,11 @@ static void NotVeins()
     Check(WriteText(ini, "[MasterLooter]\r\nConfigVersion=9\r\nPauseWhenMounted=1\r\n"), "the third test ini is written");
     Settings::Load();
     Check(Settings::Snapshot().pauseMounted, "PauseWhenMounted=1 in the ini turns it on");
+    Check(!Settings::Snapshot().lootSafePrizes, "LootSafePrizes is off when the ini does not name it");
+    Check(WriteText(ini, "[MasterLooter]\r\nConfigVersion=9\r\nLootSafePrizes=1\r\n"), "the LootSafePrizes test ini is written");
+    Settings::Load();
+    Check(Settings::Snapshot().lootSafePrizes, "LootSafePrizes=1 in the ini turns it on");
+    Check(!Settings::Snapshot().lootContainers, "LootSafePrizes=1 leaves Containers off");
     Check(!Settings::Snapshot().dropRefusedChests, "DropRefusedChests is off when the ini does not name it");
     Check(WriteText(ini, "[MasterLooter]\r\nConfigVersion=9\r\nDropRefusedChests=1\r\n"), "the DropRefusedChests test ini is written");
     Settings::Load();
@@ -630,6 +635,12 @@ static void PuzzleSafes()
         "" };
     for (const char* n : kept) Check(!PuzzleSafe(n), n);
     Check(!PuzzleSafe(nullptr), "no prefab is not a safe");
+    // LootSafePrizes lifts the refusal for the prize, refused[0], alone.
+    Check(loot::SafePrize(refused[0]) && !PuzzleSafe(refused[0], true), "the switch lets the prize through");
+    for (size_t i = 1; i < sizeof refused / sizeof refused[0]; ++i)
+        Check(!loot::SafePrize(refused[i]) && PuzzleSafe(refused[i], true), refused[i]);
+    for (const char* n : kept) Check(!loot::SafePrize(n) && !PuzzleSafe(n, true), n);
+    Check(!loot::SafePrize(nullptr) && !PuzzleSafe(nullptr, true), "no prefab is not a prize");
 }
 
 // Issue #239: stacking on another mod's MinHook detour changes the address in

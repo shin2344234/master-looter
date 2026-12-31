@@ -70,6 +70,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	닫기
 container (off)	용기 (꺼짐)
 Containers	용기
+Puzzle safe prizes	퍼즐 금고 보상
 containers off	용기 끄기
 Controller	컨트롤러
 List price	정가
@@ -223,6 +224,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	보호된 아이템 이름
 Puts every setting and rule back to what it was at that moment.	모든 설정과 규칙을 그 시점 상태로 되돌립니다.
 puzzle or protected mechanism	퍼즐 또는 보호된 기계 장치
+a sea creature you can ride, never caught	탈 수 있는 바다 생물이라 잡지 않음
+a trap, not loot	전리품이 아닌 함정
 Quest items	퀘스트 아이템
 quest or memory trigger	퀘스트 또는 기억 트리거
 Ranges (metres)	범위 (미터)
@@ -289,6 +292,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	보물과 기념품
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	반드시 버튼 두 개를 동시에, 하나만은 안 됩니다: 이 게임에서는 단일 버튼마다 이미 기능이 배정되어 있습니다. 이 모드는 패드 입력을 읽기만 하므로 게임도 두 버튼을 그대로 인식합니다. 함께 눌러도 아무 동작도 없는 조합을 고르세요. 예를 들어 양쪽 숄더 버튼, 또는 백 버튼과 페이스 버튼 하나.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	무언가를 담는 두 가지. 하나는 당신이 여는 상자와 궤짝, 전리품 노드로, 이들이 수거 처리에 응답하는 일은 드뭅니다. 다른 하나는 땅에 있으면서 무언가를 담는 것이 본분인 것들, 곧 병과 단지, 흙 항아리, 물주머니, 화병, 그리고 당신이 직접 놓는 보관함입니다. 기본값은 꺼짐이며, 꺼져 있으면 도자기가 늘어선 선반은 그 자리에 그대로 남습니다. 보상 상자는 여기에 들지 않습니다. 그것 자체가 전리품이며 분류 탭의 보물과 기념품에 속하기 때문입니다.\n\n상자에서 나온 것은 당신의 필터와 대조되지 않습니다. 게임이 내용물을 한 번에 건네주고 모드는 그것을 개별 객체로 보지 못하므로, 그것들에 대해 이 설정은 전부 아니면 전무입니다.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	퍼즐 금고 안에 든 보상입니다. 용기도 켜져 있어야 합니다. 게임은 보상을 가져가기 전까지 이름을 알려 주지 않으며, 모드는 열린 금고와 잠긴 금고를 구분하지 못합니다. 켜면 금고를 풀기 전에 보상을 가져갈 수 있고, 그러면 금고가 대신 풀립니다. 보상은 Dagger of Radiance 같은 퀘스트 아이템일 수도 있습니다. 다이얼, 버튼 등 금고의 다른 부품은 어느 쪽이든 건드리지 않습니다. 기본값은 꺼짐입니다.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	설정하기 전까지는 지정되지 않습니다. 게임은 소유물을 가져가는 것을 절도로 간주해 현상금을 부과하므로, 이 스위치는 잠깐 켰다가 다시 꺼야 하는 성격이라 메뉴로 다루기에는 적합하지 않습니다.
 Unidentified nodes	미확인 노드
 unidentified nodes off	미확인 노드 끄기

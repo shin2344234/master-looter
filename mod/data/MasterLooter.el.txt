@@ -72,6 +72,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Κλείσιμο
 container (off)	δοχείο (ανενεργό)
 Containers	Δοχεία
+Puzzle safe prizes	Έπαθλα χρηματοκιβωτίων με γρίφο
 containers off	δοχεία ανενεργά
 Controller	Χειριστήριο
 List price	Τιμή καταλόγου
@@ -225,6 +226,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	όνομα προστατευμένου αντικειμένου
 Puts every setting and rule back to what it was at that moment.	Επαναφέρει κάθε ρύθμιση και κανόνα σε αυτό που ήταν εκείνη τη στιγμή.
 puzzle or protected mechanism	γρίφος ή προστατευμένος μηχανισμός
+a sea creature you can ride, never caught	θαλάσσιο πλάσμα που ιππεύεται, δεν πιάνεται ποτέ
+a trap, not loot	παγίδα, όχι λάφυρο
 Quest items	Αντικείμενα αποστολής
 quest or memory trigger	ενεργοποιητής αποστολής ή μνήμης
 Ranges (metres)	Εμβέλειες (μέτρα)
@@ -291,6 +294,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Θησαυρός και ενθύμια
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Δύο πλήκτρα μαζί, ποτέ ένα: κάθε μεμονωμένο πλήκτρο κάνει ήδη κάτι σε αυτό το παιχνίδι. Το mod απλώς διαβάζει το χειριστήριο, οπότε το παιχνίδι εξακολουθεί να βλέπει και τα δύο πλήκτρα. Διάλεξε ένα ζευγάρι που δεν κάνει τίποτα μαζί, όπως τα δύο πλήκτρα ώμου, ή το Back και ένα πλήκτρο όψης.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Δύο πράγματα που περιέχουν πράγματα. Τα σεντούκια, τα κιβώτια και οι κόμβοι λείας που ανοίγεις και που σπάνια απαντούν στο συμβάν μαζέματος. Και οτιδήποτε στο έδαφος έχει ως δουλειά να περιέχει κάτι: μπουκάλια, βάζα, πήλινα δοχεία, ασκιά νερού, αγγεία και τα κιβώτια αποθήκευσης που τοποθετείς εσύ. Ανενεργό εξ ορισμού, και ανενεργό σημαίνει ότι ένα ράφι με κεραμικά μένει εκεί που είναι. Τα κιβώτια ανταμοιβής δεν καλύπτονται, γιατί αυτά είναι λεία από μόνα τους και ανήκουν στο Θησαυρός και ενθύμια στην καρτέλα Κατηγορίες.\n\nΌ,τι βγαίνει από ένα σεντούκι δεν ελέγχεται με τα φίλτρα σου. Το παιχνίδι παραδίδει το περιεχόμενο μονομιάς και το mod δεν το βλέπει ποτέ ως αντικείμενα, οπότε γι' αυτά αυτός ο διακόπτης είναι όλα ή τίποτα.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Το έπαθλο μέσα σε χρηματοκιβώτιο με γρίφο. Πρέπει να είναι ενεργά και τα Δοχεία. Το παιχνίδι δεν ονομάζει το έπαθλο μέχρι να το πάρει κάποιος και το mod δεν ξεχωρίζει ένα ανοιγμένο χρηματοκιβώτιο από ένα κλειδωμένο. Όταν είναι ενεργό, μπορεί να πάρει το έπαθλο πριν λύσετε τον γρίφο, κάτι που τον λύνει για εσάς, και το έπαθλο μπορεί να είναι αντικείμενο αποστολής, όπως το Dagger of Radiance. Οι περιστροφικοί δίσκοι, τα κουμπιά και τα άλλα μέρη δεν πειράζονται σε καμία περίπτωση. Ανενεργό από προεπιλογή.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Χωρίς ανάθεση μέχρι να το ορίσεις. Το παιχνίδι ονομάζει κλοπή το να παίρνεις ιδιόκτητα αγαθά και σου βάζει κεφαλή για αυτό, οπότε αυτός είναι ο διακόπτης που θες ενεργό για μια στιγμή και μετά ανενεργό ξανά, κάτι που ταιριάζει άσχημα σε ένα μενού.
 Unidentified nodes	Αταύτιστοι κόμβοι
 unidentified nodes off	αταύτιστοι κόμβοι ανενεργοί

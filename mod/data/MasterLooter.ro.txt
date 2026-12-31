@@ -70,6 +70,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Închide
 container (off)	recipient (dezactivat)
 Containers	Recipiente
+Puzzle safe prizes	Premiile din seifurile cu puzzle
 containers off	recipiente dezactivate
 Controller	Controler
 List price	Preț de listă
@@ -223,6 +224,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	nume de obiect protejat
 Puts every setting and rule back to what it was at that moment.	Readuce toate setările și regulile la ce erau în acel moment.
 puzzle or protected mechanism	puzzle sau mecanism protejat
+a sea creature you can ride, never caught	o creatură marină pe care o poți călări, nu este prinsă niciodată
+a trap, not loot	o capcană, nu pradă
 Quest items	Obiecte de misiune
 quest or memory trigger	declanșator de misiune sau amintire
 Ranges (metres)	Distanțe (metri)
@@ -289,6 +292,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Comori și suveniruri
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Două butoane deodată, niciodată unul singur: fiecare buton face deja ceva în acest joc. Modul doar citește controllerul, deci jocul tot vede ambele butoane. Alege o pereche care nu face nimic împreună, cum ar fi cele două butoane din spate, sau Back și un buton frontal.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Două lucruri care conțin lucruri. Cuferele, lăzile și punctele de pradă pe care le deschizi și care rareori răspund la evenimentul de jefuire. Și orice de pe jos a cărui treabă este să conțină ceva: sticle, borcane, oale de lut, burdufuri, vaze și lăzile de depozitare pe care le așezi tu. Oprit din start, iar oprit înseamnă că un raft de ceramică rămâne unde este. Cutiile de recompensă nu intră aici, fiindcă acelea sunt pradă în sine și țin de Comori și suveniruri din fila Clase.\n\nCe iese dintr-un cufăr nu este verificat față de filtrele tale. Jocul predă conținutul dintr-o singură mișcare, iar modul nu îl vede niciodată ca obiecte, așa că pentru acelea acest comutator este totul sau nimic.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Premiul dintr-un seif cu puzzle. Trebuie să fie pornit și Recipiente. Jocul nu spune ce este premiul până nu este luat, iar modul nu poate deosebi un seif deschis de unul încuiat. Pornit, poate lua premiul înainte să rezolvi seiful, ceea ce îl rezolvă în locul tău, iar premiul poate fi un obiect de misiune, cum ar fi Dagger of Radiance. Discurile, butoanele și celelalte părți ale seifului nu sunt atinse în niciun caz. Oprit implicit.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Neasignat până îl setezi. Jocul numește furt luarea bunurilor deținute și îți pune recompensă pe cap pentru asta, deci acesta e comutatorul pe care vrei să-l activezi pentru o clipă și să-l dezactivezi la loc, ceva ce se potrivește prost cu un meniu.
 Unidentified nodes	Puncte neidentificate
 unidentified nodes off	puncte neidentificate dezactivate

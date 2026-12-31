@@ -71,6 +71,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Fermer
 container (off)	conteneur (désactivé)
 Containers	Conteneurs
+Puzzle safe prizes	Récompenses des coffres-forts à énigme
 containers off	conteneurs désactivés
 Controller	Manette
 List price	Prix catalogue
@@ -224,6 +225,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	nom d'objet protégé
 Puts every setting and rule back to what it was at that moment.	Remet chaque réglage et chaque règle à ce qu'ils étaient à ce moment-là.
 puzzle or protected mechanism	énigme ou mécanisme protégé
+a sea creature you can ride, never caught	une créature marine que l'on peut monter, jamais capturée
+a trap, not loot	un piège, pas du butin
 Quest items	Objets de quête
 quest or memory trigger	déclencheur de quête ou de mémoire
 Ranges (metres)	Portées (mètres)
@@ -290,6 +293,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Trésors et souvenirs
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Deux boutons à la fois, jamais un seul : chaque bouton fait déjà quelque chose dans ce jeu. Le mod ne fait que lire la manette, donc le jeu voit toujours les deux boutons. Choisissez une paire qui ne fait rien ensemble, comme les deux boutons d'épaule, ou Retour et un bouton de face.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Deux choses qui contiennent des choses. Les coffres, caisses et points de butin que tu ouvres, qui répondent rarement à l'événement de ramassage. Et tout ce qui, au sol, a pour rôle de contenir quelque chose : bouteilles, bocaux, pots en terre, outres, vases et les caisses de rangement que tu poses. Désactivé par défaut, et désactivé veut dire qu'une étagère de poteries reste où elle est. Les coffres de récompense ne sont pas concernés, car ce sont des butins à part entière et ils relèvent de Trésors et souvenirs dans l'onglet Classes.\n\nCe qui sort d'un coffre n'est pas confronté à tes filtres. Le jeu remet le contenu d'un seul coup et le mod ne le voit jamais comme des objets, donc pour ceux-là ce réglage est tout ou rien.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	La récompense contenue dans un coffre-fort à énigme. Conteneurs doit aussi être activé. Le jeu ne nomme pas la récompense avant qu'elle soit prise, et le mod ne peut pas distinguer un coffre-fort ouvert d'un coffre-fort verrouillé. Activé, il peut prendre la récompense avant que vous ayez résolu l'énigme, ce qui la résout à votre place, et cette récompense peut être un objet de quête comme Dagger of Radiance. Les cadrans, boutons et autres pièces du coffre-fort ne sont jamais touchés. Désactivé par défaut.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Non assigné tant que vous ne le réglez pas. Le jeu appelle vol la prise de biens appartenant à autrui et met une prime sur votre tête pour cela, donc c'est un réglage que vous voulez activer un instant puis désactiver aussitôt, ce qui se prête mal à un menu.
 Unidentified nodes	Points non identifiés
 unidentified nodes off	points non identifiés désactivés

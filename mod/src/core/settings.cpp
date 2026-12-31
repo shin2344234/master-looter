@@ -175,6 +175,7 @@ namespace ml::Settings
         else if (k == "CatchFish")        c.catchFish = Flag(v);
         else if (k == "CatchAnimals")     c.catchAnimals = Flag(v);
         else if (k == "LootContainers")   c.lootContainers = Flag(v);
+        else if (k == "LootSafePrizes")   c.lootSafePrizes = Flag(v);
         else if (k == "LootFurniture")    c.lootFurniture = Flag(v);
         else if (k == "LootDyes")         { c.lootDyes = Flag(v); g_sawLootDyes = true; }
         else if (k == "ScanRange")        c.scanRange = Range(v, 5, 200, 40);
@@ -757,11 +758,11 @@ namespace ml::Settings
             c.scanRange, c.lootRange, c.gatherRange, c.catchRange, c.corpseRange, c.armRange, c.minRange);
         LOG("Settings switches: auto %d ground %d plants %d crops %d ore %d wood %d furniture %d dyes %d containers %d unknown %d "
             "corpses %d bodies %d veins %d arm %d owned %d quest %d nosell %d questgear %d pet %d stoppet %d stoppetbodies %d "
-            "petstore %d minvalue %d minhealth %d carriedgear %d spareliving %d.",
+            "petstore %d minvalue %d minhealth %d carriedgear %d spareliving %d safeprizes %d.",
             c.enabled, c.pickUpItems, c.gatherPlants, c.gatherCrops, c.gatherOre, c.gatherWood, c.lootFurniture,
             c.lootDyes, c.lootContainers, c.gatherUnknown, c.lootCorpses, c.searchBodies, c.gatherVeins, c.autoArm,
             c.lootOwned, c.skipQuestItems, c.skipNoSell, c.skipQuestGear, c.petFilter, c.stopPetLooting, c.stopPetBodies,
-            c.petLootToStorage, c.minValueCopper, c.minFoodHealth, c.skipCarriedGear, c.spareLiving);
+            c.petLootToStorage, c.minValueCopper, c.minFoodHealth, c.skipCarriedGear, c.spareLiving, c.lootSafePrizes);
         // RevOGUwU, issue #82, 20 September 2026: two logs of a menu that
         // would not take a click, and neither could be read, because the
         // startup said which ranges and switches were set and never which key
@@ -811,6 +812,7 @@ namespace ml::Settings
                  c.catchInsects, c.catchFish, c.catchAnimals, c.lootContainers, c.lootFurniture, c.lootDyes); s += b;
         snprintf(b, sizeof b, "ScanRange=%.1f\nLootRange=%.1f\nGatherRange=%.1f\nCatchRange=%.1f\nCorpseRange=%.1f\nMinRange=%.2f\n",
                  c.scanRange, c.lootRange, c.gatherRange, c.catchRange, c.corpseRange, c.minRange); s += b;
+        snprintf(b, sizeof b, "LootSafePrizes=%d\n", c.lootSafePrizes); s += b;
         snprintf(b, sizeof b, "AutoArm=%d\nArmRange=%.1f\nArmContainers=%d\nGatherVeins=%d\n", c.autoArm, c.armRange, c.armContainers, c.gatherVeins); s += b;
         snprintf(b, sizeof b, "BreakOre=%d\nDrawWells=%d\n", c.breakOre, c.drawWells); s += b;
         snprintf(b, sizeof b, "LootOwned=%d\nSkipQuestItems=%d\nSkipNoSell=%d\nSkipQuestGear=%d\nMinValueCopper=%d\nTakeUnknownItems=%d\nPetFilter=%d\nStopPetLooting=%d\nStopPetBodies=%d\nDebugLog=%d\nConfigVersion=%d\n",

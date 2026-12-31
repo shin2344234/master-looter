@@ -70,6 +70,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Stäng
 container (off)	behållare (av)
 Containers	Behållare
+Puzzle safe prizes	Priser i pusselkassaskåp
 containers off	behållare av
 Controller	Handkontroll
 List price	Listpris
@@ -223,6 +224,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	skyddat föremålsnamn
 Puts every setting and rule back to what it was at that moment.	Återställer varje inställning och regel till vad den var vid det tillfället.
 puzzle or protected mechanism	pussel eller skyddad mekanism
+a sea creature you can ride, never caught	en havsvarelse du kan rida på, fångas aldrig
+a trap, not loot	en fälla, inte byte
 Quest items	Uppdragsföremål
 quest or memory trigger	uppdrags- eller minnesutlösare
 Ranges (metres)	Avstånd (meter)
@@ -289,6 +292,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Skatter och minnessaker
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Två knappar samtidigt, aldrig en: varje enskild knapp gör redan något i det här spelet. Modden bara läser handkontrollen, så spelet ser fortfarande båda knapparna. Välj ett par som inte gör något tillsammans, som de två axelknapparna, eller Back och en ansiktsknapp.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Två saker som innehåller saker. De kistor, lådor och byteshögar du öppnar, som sällan svarar på plundringshändelsen. Och allt på marken vars uppgift är att innehålla något: flaskor, burkar, lerkrukor, vattensäckar, vaser och de förvaringslådor du ställer ut. Av som standard, och av betyder att en hylla med keramik står kvar där den står. Belöningslådor omfattas inte, för de är byte i egen rätt och hör till Skatter och minnessaker på fliken Klasser.\n\nDet som kommer ur en kista prövas inte mot dina filter. Spelet lämnar över innehållet i ett svep och modden ser det aldrig som föremål, så för dem är den här inställningen allt eller inget.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Priset inuti ett pusselkassaskåp. Behållare måste också vara på. Spelet namnger inte priset förrän det har tagits, och modden kan inte skilja ett öppnat kassaskåp från ett låst. På: den kan ta priset innan du löser kassaskåpet, vilket löser det åt dig, och priset kan vara ett uppdragsföremål som Dagger of Radiance. Vred, knappar och andra delar av ett kassaskåp lämnas i fred i båda fallen. Av som standard.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Obunden tills du ställer in den. Spelet kallar det stöld att ta ägda varor och sätter en belöning på ditt huvud för det, så det här är inställningen du vill slå på ett ögonblick och sedan av igen, vilket passar dåligt i en meny.
 Unidentified nodes	Oidentifierade noder
 unidentified nodes off	oidentifierade noder av

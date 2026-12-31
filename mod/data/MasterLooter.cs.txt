@@ -69,6 +69,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Zavřít
 container (off)	kontejner (vypnuto)
 Containers	Kontejnery
+Puzzle safe prizes	Odměny z trezorů s hádankou
 containers off	kontejnery vypnuty
 Controller	Ovladač
 List price	Ceníková cena
@@ -222,6 +223,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	název chráněného předmětu
 Puts every setting and rule back to what it was at that moment.	Vrátí každé nastavení a pravidlo do stavu, v jakém bylo v ten moment.
 puzzle or protected mechanism	hádanka nebo chráněný mechanismus
+a sea creature you can ride, never caught	mořský tvor, na kterém lze jezdit, nikdy se nechytá
+a trap, not loot	past, ne kořist
 Quest items	Questovní předměty
 quest or memory trigger	questovní nebo vzpomínkový spouštěč
 Ranges (metres)	Dosahy (metry)
@@ -288,6 +291,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Poklady a suvenýry
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Dvě tlačítka najednou, nikdy jedno: každé jednotlivé tlačítko už v této hře něco dělá. Mod jen čte ovladač, takže hra pořád vidí obě tlačítka. Vyber dvojici, která dohromady nic nedělá, například obě ramenní tlačítka, nebo Back a jedno z čelních tlačítek.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Dvě věci, které něco obsahují. Truhly, bedny a uzly s kořistí, které otevíráš a které na událost sbírání odpovídají jen zřídka. A cokoli na zemi, jehož úkolem je něco obsahovat: lahve, sklenice, hliněné hrnce, měchy na vodu, vázy a bedny na zásoby, které sám postavíš. Ve výchozím stavu vypnuto, a vypnuto znamená, že police plná keramiky zůstane tam, kde je. Truhly s odměnou sem nepatří, protože ty jsou kořistí samy o sobě a spadají pod Poklady a suvenýry v záložce Třídy.\n\nTo, co vyjde z truhly, se proti tvým filtrům neprověřuje. Hra předá obsah najednou a mod ho nikdy nevidí jako objekty, takže pro ty je tento přepínač všechno nebo nic.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Odměna uvnitř trezoru s hádankou. Musí být zapnuté i Kontejnery. Hra odměnu nepojmenuje, dokud ji někdo nevezme, a mod nepozná otevřený trezor od zamčeného. Zapnuto: mod může odměnu vzít dřív, než trezor vyřešíte, čímž ho vyřeší za vás, a odměnou může být úkolový předmět, například Dagger of Radiance. Číselníky, tlačítka a ostatní části trezoru zůstávají v obou případech nedotčené. Ve výchozím stavu vypnuto.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Nepřiřazeno, dokud si to nenastavíš. Hra považuje braní vlastněných věcí za krádež a dá za to na tebe odměnu, takže tohle je přepínač, který chceš na chvíli zapnout a zase vypnout, což se do menu moc nehodí.
 Unidentified nodes	Neidentifikované uzly
 unidentified nodes off	neidentifikované uzly vypnuty

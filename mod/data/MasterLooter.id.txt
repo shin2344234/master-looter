@@ -69,6 +69,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Tutup
 container (off)	wadah (nonaktif)
 Containers	Wadah
+Puzzle safe prizes	Hadiah brankas teka-teki
 containers off	wadah nonaktif
 Controller	Kontroler
 List price	Harga daftar
@@ -222,6 +223,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	nama item terlindungi
 Puts every setting and rule back to what it was at that moment.	Mengembalikan semua pengaturan dan aturan ke keadaannya pada saat itu.
 puzzle or protected mechanism	teka-teki atau mekanisme terlindungi
+a sea creature you can ride, never caught	makhluk laut yang bisa ditunggangi, tidak pernah ditangkap
+a trap, not loot	jebakan, bukan jarahan
 Quest items	Item quest
 quest or memory trigger	pemicu quest atau memori
 Ranges (metres)	Jangkauan (meter)
@@ -288,6 +291,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Harta dan kenang-kenangan
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Dua tombol sekaligus, jangan satu: setiap tombol tunggal sudah punya fungsi di game ini. Mod hanya membaca pad, jadi game tetap menerima kedua tombol. Pilih pasangan yang tidak melakukan apa-apa bersamaan, seperti dua tombol bahu, atau Back dengan satu tombol wajah.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Dua hal yang menampung sesuatu. Peti, kotak, dan node rampasan yang kamu buka, yang jarang merespons peristiwa penjarahan. Dan apa pun di tanah yang tugasnya menampung sesuatu: botol, toples, periuk tanah liat, kantung air, vas, dan kotak penyimpanan yang kamu letakkan. Nonaktif secara bawaan, dan nonaktif berarti serak berisi tembikar dibiarkan di tempatnya. Kotak hadiah tidak termasuk, karena itu rampasan tersendiri dan masuk ke Harta dan kenang-kenangan di tab Kelas.\n\nApa yang keluar dari peti tidak diperiksa terhadap filtermu. Gim menyerahkan isinya sekaligus dan mod tidak pernah melihatnya sebagai objek, jadi untuk itu sakelar ini bersifat semua atau tidak sama sekali.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Hadiah di dalam brankas teka-teki. Wadah juga harus aktif. Game tidak menyebut nama hadiahnya sampai diambil, dan mod tidak bisa membedakan brankas yang sudah terbuka dari yang terkunci. Jika aktif, mod bisa mengambil hadiahnya sebelum Anda memecahkan brankas, sehingga teka-tekinya terpecahkan untuk Anda, dan hadiahnya bisa berupa item misi seperti Dagger of Radiance. Tombol putar, tombol, dan bagian lain dari brankas tidak disentuh dalam kedua keadaan. Nonaktif secara bawaan.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Belum terikat sampai kamu mengaturnya. Game menyebut pengambilan barang bertuan sebagai pencurian dan menjadikanmu buronan karenanya, jadi ini sakelar yang ingin kamu aktifkan sebentar lalu nonaktifkan lagi, yang kurang cocok untuk sebuah menu.
 Unidentified nodes	Node tak dikenal
 unidentified nodes off	node tak dikenal nonaktif

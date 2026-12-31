@@ -73,6 +73,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Закрыть
 container (off)	контейнер (выключено)
 Containers	Контейнеры
+Puzzle safe prizes	Награды из сейфов с головоломкой
 containers off	контейнеры выключены
 Controller	Геймпад
 List price	Базовая цена
@@ -226,6 +227,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	имя защищённого предмета
 Puts every setting and rule back to what it was at that moment.	Возвращает все настройки и правила к состоянию на тот момент.
 puzzle or protected mechanism	головоломка или защищённый механизм
+a sea creature you can ride, never caught	морское существо, на котором можно ездить, никогда не ловится
+a trap, not loot	ловушка, не добыча
 Quest items	Квестовые предметы
 quest or memory trigger	квестовый триггер или триггер воспоминания
 Ranges (metres)	Радиусы (в метрах)
@@ -292,6 +295,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Сокровища и памятные вещи
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Две кнопки сразу, никогда одна: каждая отдельная кнопка в этой игре уже что-то делает. Мод только считывает геймпад, поэтому игра всё равно видит обе кнопки. Выберите пару, которая вместе ничего не делает, например обе кнопки-триггеры на плечах, или Back вместе с одной из лицевых кнопок.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Две вещи, которые что-то вмещают. Сундуки, ящики и точки добычи, которые ты открываешь и которые редко отвечают на событие подбора. И всё на земле, чья задача — что-то вмещать: бутылки, банки, глиняные горшки, бурдюки, вазы и ящики для хранения, которые ты ставишь сам. По умолчанию выключено, и выключено значит, что полка с керамикой остаётся там, где стоит. Наградные ящики сюда не входят, потому что это добыча сама по себе и относится к Сокровища и памятные вещи на вкладке Классы.\n\nТо, что выходит из сундука, с твоими фильтрами не сверяется. Игра передаёт содержимое одним махом, и мод никогда не видит его как объекты, так что для них этот переключатель работает по принципу всё или ничего.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Награда в сейфе с головоломкой. Нужно включить и Контейнеры. Игра не называет награду, пока её не заберут, а мод не отличает открытый сейф от запертого. Если включено, мод может забрать награду до того, как вы решите головоломку, и тем самым решит её за вас, а наградой может оказаться квестовый предмет, например Dagger of Radiance. Диски, кнопки и другие части сейфа мод не трогает в любом случае. По умолчанию выключено.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Не назначено, пока вы не зададите. Игра называет забор чужого имущества воровством и назначает за это награду за вашу голову, поэтому этот переключатель хочется включать на мгновение и сразу выключать обратно — а это плохо ложится на меню.
 Unidentified nodes	Неопознанные точки
 unidentified nodes off	неопознанные точки выключены

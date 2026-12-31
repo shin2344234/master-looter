@@ -3623,12 +3623,12 @@ namespace ml::loot
         return type && type->tagged && type->pickup && node && IStr(node, "/01_aft_artifact/04_prp_prop/me_00_prp_");
     }
 
-    static bool OffLimits(const char* node, bool unwornEquip = false)
+    static bool OffLimits(const char* node, bool unwornEquip, bool safePrizes)
     {
         if (!node || !node[0]) return false;
         if (PlantedSeed(node)) return true;
         if (CraftStation(node)) return true;
-        if (PuzzleSafe(node)) return true;
+        if (PuzzleSafe(node, safePrizes)) return true;
         // "puzzle" earns its place: the game tags gimmick_puzzle_ice_wall_break,
         // _ice_block_break, _stone_wall_break and _pickaxe_break_point as
         // collect_mine, so they read as ordinary ore and the mod would open
@@ -4184,11 +4184,19 @@ namespace ml::loot
                 unwornEquip = true;
             }
             if (IStr(c.node, "mission")) return skip("mission object");
-            // Before the switches, the item rules and the ownership check, so
-            // nothing can lift it. OffLimits refuses the same names for the
-            // arm loop. An opened safe is not told apart from a locked one, so
-            // the prize is the player's to take either way.
-            if (PuzzleSafe(c.node))
+            // Before the other switches, the item rules and the ownership check.
+            // OffLimits refuses the same names for the arm loop. An opened safe
+            // is not told apart from a locked one, so the prize is the player's
+            // to take unless LootSafePrizes is on. That lifts this for the prize
+            // alone, and Containers and the ownership check still judge it.
+            if (cfg.lootSafePrizes && SafePrize(c.node))
+            {
+                static std::unordered_set<uint32_t> s_prizeSaid;
+                if (s_prizeSaid.insert(c.eid).second)
+                    LOG("[safe] Puzzle safe prizes is on, so this prize is judged like any container: %08X %.1f m parent %08X, Containers %s | %s",
+                        c.eid, c.d, c.parent, cfg.lootContainers ? "on" : "off", c.node);
+            }
+            if (PuzzleSafe(c.node, cfg.lootSafePrizes))
             {
                 static std::unordered_set<uint32_t> s_safeSaid;
                 if (s_safeSaid.insert(c.eid).second)
@@ -4211,7 +4219,7 @@ namespace ml::loot
             // stone_wall_break), and because OffLimits stops them being armed
             // they never fill, fall through to the ore branch below, and were
             // reaching the vein break. The mod was swinging at an ice wall.
-            if (!ShipCrate(c.node, c.nodeType) && OffLimits(c.node, unwornEquip)) return skip(IStr(c.node, "challenge") ? "a world challenge, which is the player's to do"
+            if (!ShipCrate(c.node, c.nodeType) && OffLimits(c.node, unwornEquip, cfg.lootSafePrizes)) return skip(IStr(c.node, "challenge") ? "a world challenge, which is the player's to do"
                                                                                        : "puzzle or protected mechanism");
             // Kept in step with OffLimits(), which stops arming touching the same
             // things. The words above are the detail this one summarises.
@@ -7973,7 +7981,7 @@ namespace ml::loot
                     if (cfg.spareLiving && ((k.ai && k.dead != 1) || OnLivingCreature(k))) continue;
                     // Never ask the game to open a memory trigger, a puzzle mechanism or a
                     // fast-travel artifact. Refusing to loot one afterwards is too late.
-                    if (OffLimits(k.node)) continue;
+                    if (OffLimits(k.node, false, cfg.lootSafePrizes)) continue;
                     if (Machinery(k.node, k.nodeType, false)) continue;
                     if (Trap(k.node, k.nodeType, false)) continue;
                     if (Mechanism(k.node, k.nodeType, false)) continue;

@@ -70,6 +70,7 @@ Clears what this session worked out from your bag. Nodes named by the prefab tab
 Close	Закрити
 container (off)	контейнер (вимкнено)
 Containers	Контейнери
+Puzzle safe prizes	Нагороди із сейфів з головоломкою
 containers off	контейнери вимкнено
 Controller	Геймпад
 List price	Базова ціна
@@ -223,6 +224,8 @@ Protected by default: a memory chip starts a memory scene when taken, and a puzz
 protected item name	назва захищеного предмета
 Puts every setting and rule back to what it was at that moment.	Повертає всі налаштування та правила до стану на той момент.
 puzzle or protected mechanism	головоломка або захищений механізм
+a sea creature you can ride, never caught	морська істота, на якій можна їздити, ніколи не ловиться
+a trap, not loot	пастка, не здобич
 Quest items	Предмети завдань
 quest or memory trigger	тригер завдання або спогаду
 Ranges (metres)	Радіуси (метри)
@@ -289,6 +292,7 @@ To leave one species alone, set what it becomes to never on the Items tab: Item_
 Treasure and keepsakes	Скарби та пам'ятні речі
 Two buttons at once, never one: every single button already does something in this game. The mod only reads the pad, so the game still sees both buttons. Pick a pair that does nothing together, like the two shoulder buttons, or Back and a face button.	Дві кнопки одночасно, ніколи одна: кожна окрема кнопка вже щось робить у цій грі. Мод лише зчитує геймпад, тож гра все одно бачить обидві кнопки. Оберіть пару, яка разом не робить нічого, наприклад обидва бампери або Back і одну з кнопок обличчя.
 Two things that hold things. The chests, crates and drop-set nodes you open, which rarely answer the loot event. And anything on the ground whose job is to hold something: bottles, jars, clay pots, waterskins, vases and the storage boxes you place. Off by default, and off means a shelf of pottery is left where it stands. Reward boxes are not covered, since those are loot in their own right and belong to Treasure and keepsakes on the Classes tab.\n\nWhat comes out of a chest is not checked against your filters. The game hands the contents over in one go and the mod never sees them as objects, so for those this switch is all or nothing.	Дві речі, що вміщують речі. Скрині, ящики й точки здобичі, які ти відкриваєш і які рідко відповідають на подію підбирання. І все на землі, чиє завдання — щось умістити: пляшки, банки, глиняні горщики, бурдюки, вази та скрині для зберігання, які ти ставиш сам. Типово вимкнено, і вимкнено означає, що полиця з керамікою лишається там, де стоїть. Нагородні скрині сюди не входять, бо це здобич сама собою і належить до Скарби та пам'ятні речі у вкладці Класи.\n\nТе, що виходить зі скрині, з твоїми фільтрами не звіряється. Гра передає вміст одним заходом, і мод ніколи не бачить його як об'єкти, тож для них цей перемикач працює за принципом усе або нічого.
+The prize inside a puzzle safe. Needs Containers on as well. The game does not name the prize until it is taken, and the mod cannot tell an opened safe from a locked one. On, it can take the prize before you solve the safe, which solves it for you, and the prize can be a quest item such as the Dagger of Radiance. The dials, buttons and other parts of a safe are left alone either way. Off by default.	Нагорода в сейфі з головоломкою. Потрібно ввімкнути й Контейнери. Гра не називає нагороду, доки її не заберуть, а мод не відрізняє відкритий сейф від замкненого. Якщо ввімкнено, мод може забрати нагороду до того, як ви розв'яжете головоломку, і цим розв'яже її за вас, а нагородою може бути квестовий предмет, наприклад Dagger of Radiance. Диски, кнопки та інші частини сейфа мод не чіпає в будь-якому разі. Типово вимкнено.
 Unbound until you set it. The game calls taking owned goods stealing and puts a bounty on you for it, so this is the switch you want on for a moment and off again, which is a poor fit for a menu.	Не призначено, доки ви це не налаштуєте. Гра називає забирання чужого майна крадіжкою і призначає за це нагороду, тож це перемикач, який ви захочете увімкнути на мить і одразу вимкнути, а це погано пасує до меню.
 Unidentified nodes	Невизначені точки
 unidentified nodes off	невизначені точки вимкнено
