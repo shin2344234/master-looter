@@ -263,6 +263,24 @@ and the log says `[drop] the drop routine reads its server context at
 +0x260` when it worked. The mod reads the world-root byte nowhere, so its
 move needed no change.
 
+## The inventory-type table from 1.0.0.3999
+
+Issue #260, 31 December 2026. A drop is matched to its bag slot through the
+inventory-type table, and 1.6.71 and 1.6.72 never found that table. A play log
+on 4014 and an offline run on 4090 both show it. The exe has named no classes
+since 3999, so the plugin listed every spot
+in the data with one function pointer in slots 5 and 6, and stopped at 4,096
+of them. 4090 has 144,644 such spots and the first real table manager is
+number 57,920. The log said `sweep of manager vtables: 4096 candidates, 0 more
+tables`, which was the buffer filling up.
+
+The sweep now looks in the code for `mov [rip+global], rcx; ret`, the function
+in slot 2 of every manager. 4090 has 156 of them for 154 globals, and 142 of
+those belong to table managers. A global counts only when the object it holds
+has that same function in its own slot 2. The inventory table's global is
++0x70A7090 on 4014 and +0x70AB150 on 4090. A failed lookup reads the globals
+again, at most every ten seconds, so a table that loads late is found.
+
 ## Chests the mod opens
 
 Issue #89. Sov asked on 27 September 2026 whether the drop could happen on

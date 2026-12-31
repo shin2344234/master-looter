@@ -410,34 +410,6 @@ namespace ml::mem
         return n;
     }
 
-    int FindVtablesWithSlotPair(unsigned slotA, unsigned slotB, uintptr_t* out, int max)
-    {
-        const Module& m = Game();
-        if (!m.base || max <= 0) return 0;
-        const uintptr_t end = m.base + m.size;
-        const unsigned hi = slotA > slotB ? slotA : slotB;
-        int n = 0;
-        uintptr_t a = m.base;
-        MEMORY_BASIC_INFORMATION mbi{};
-        while (a < end && n < max && VirtualQuery(reinterpret_cast<LPCVOID>(a), &mbi, sizeof mbi) == sizeof mbi)
-        {
-            const uintptr_t rb = reinterpret_cast<uintptr_t>(mbi.BaseAddress);
-            uintptr_t re = rb + mbi.RegionSize;
-            if (re > end) re = end;
-            const bool exec = (mbi.Protect & (PAGE_EXECUTE | PAGE_EXECUTE_READ | PAGE_EXECUTE_READWRITE |
-                                              PAGE_EXECUTE_WRITECOPY)) != 0;
-            if (mbi.State == MEM_COMMIT && ReadableProtect(mbi.Protect) && !exec)
-                for (uintptr_t p = (rb + 7) & ~static_cast<uintptr_t>(7); p + 8ull * (hi + 1) <= re && n < max; p += 8)
-                {
-                    const uint64_t v = *reinterpret_cast<const uint64_t*>(p + 8ull * slotA);
-                    if (v >= m.base && v < end && v == *reinterpret_cast<const uint64_t*>(p + 8ull * slotB)) out[n++] = p;
-                }
-            if (mbi.RegionSize == 0) break;
-            a = rb + mbi.RegionSize;
-        }
-        return n;
-    }
-
     int FindVtablesByFn(const char* pattern, unsigned slot, uintptr_t* out, int max)
     {
         size_t hits = 0;

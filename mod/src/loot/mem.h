@@ -70,10 +70,6 @@ namespace ml::mem
     // The vtables that hold the one function `pattern` matches, `slot` entries
     // in. 0 when the pattern does not match exactly once.
     int FindVtablesByFn(const char* pattern, unsigned slot, uintptr_t* out, int max);
-    // Addresses p in the module's readable, non-executable pages where the
-    // qwords at p + 8 * slotA and p + 8 * slotB are one pointer into the
-    // image. A vtable-shaped lead, to be checked by the caller.
-    int FindVtablesWithSlotPair(unsigned slotA, unsigned slotB, uintptr_t* out, int max);
     // Start of the function that contains addr, from the exe's unwind table, or 0.
     uintptr_t FunctionStart(uintptr_t addr);
 }

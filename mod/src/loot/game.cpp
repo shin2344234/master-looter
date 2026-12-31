@@ -1282,6 +1282,14 @@ namespace ml::game
         return n;
     }
 
+    static int InvTypeGlobalFromSetters(uintptr_t* global, uint32_t* count);
+    static bool IsInvTypeTable(uintptr_t global, uint32_t count)
+    {
+        char k[40];
+        if (count < 8 || count > 64) return false;
+        return KeyInTable(global, 0, k, sizeof k) && _stricmp(k, "Money") == 0
+            && KeyInTable(global, 1, k, sizeof k) && _stricmp(k, "Character") == 0;
+    }
     static uintptr_t InvTypeTableGlobal()
     {
         static uintptr_t g = 0; static DWORD lastTry = 0;
@@ -1291,17 +1299,15 @@ namespace ml::game
         lastTry = now;
         const TableRef* t = nullptr;
         const int n = EnumTables(&t);
-        char k0[40], k1[40];
-        for (int i = 0; i < n; ++i)
-        {
-            if (t[i].count < 8 || t[i].count > 64) continue;
-            if (!KeyInTable(t[i].global, 0, k0, sizeof k0) || _stricmp(k0, "Money") != 0) continue;
-            if (!KeyInTable(t[i].global, 1, k1, sizeof k1) || _stricmp(k1, "Character") != 0) continue;
-            g = t[i].global;
-            LOG("[table] inventory types: %u rows, global +0x%llX", t[i].count, static_cast<unsigned long long>(mem::Rva(g)));
-            break;
-        }
-        if (!g) LOG_ERR("[table] no inventory-type table among %d; nothing can be deleted from the inventory", n);
+        uint32_t count = 0;
+        for (int i = 0; i < n && !g; ++i)
+            if (IsInvTypeTable(t[i].global, t[i].count)) { g = t[i].global; count = t[i].count; }
+        // EnumTables lists what was loaded the one time it looked, so a table
+        // that came in later is read here from its global.
+        int setters = 0;
+        if (!g) setters = InvTypeGlobalFromSetters(&g, &count);
+        if (g) LOG("[table] inventory types: %u rows, global +0x%llX", count, static_cast<unsigned long long>(mem::Rva(g)));
+        else LOG_ERR("[table] no inventory-type table among %d tables and %d manager globals; hand drops cannot be recorded and nothing can be deleted from the inventory", n, setters);
         return g;
     }
     static uintptr_t InvTypeTable()
@@ -1871,14 +1877,58 @@ namespace ml::game
         strncpy(t.name, name, sizeof t.name - 1); t.name[sizeof t.name - 1] = 0;
         return true;
     }
+    // Every global a `mov [rip+global], rcx; ret` in the game's code writes:
+    // 142 static table managers and 12 others on 1.0.0.4090.
+    static uintptr_t g_setterGlobals[512];
+    static int       g_setterGlobalN = 0;
+    static bool CollectSetter(uintptr_t hit, void* hits)
+    {
+        ++*static_cast<int*>(hits);
+        const uintptr_t g = mem::RipAt(hit, 7);
+        if (!mem::InImage(g)) return false;
+        for (int i = 0; i < g_setterGlobalN; ++i) if (g_setterGlobals[i] == g) return false;
+        if (g_setterGlobalN >= static_cast<int>(sizeof g_setterGlobals / sizeof g_setterGlobals[0])) return true;
+        g_setterGlobals[g_setterGlobalN++] = g;
+        return false;
+    }
+    // The object a global holds, when it is a table manager: its own vtable has
+    // the setter of that same global in slot 2. The 12 others have no vtable
+    // pointing at their setter at all.
+    static bool ManagerAt(uintptr_t g, uintptr_t* table)
+    {
+        uintptr_t vt = 0;
+        return mem::ReadPtr(g, table) && *table && mem::ReadPtr(*table, &vt) && mem::InImage(vt) && GlobalOfVtable(vt) == g;
+    }
+    // Issue #260. This used to list vtable-shaped data with one function in
+    // slots 5 and 6 and keep the first 4,096 of them. 1.0.0.4090 has 144,644
+    // and the first manager is number 57,920, so it never reached one. The
+    // setters are found directly now.
     static void SweepManagers()
     {
-        static uintptr_t vts[4096];
-        const int n = mem::FindVtablesWithSlotPair(5, 6, vts, 4096);
-        int added = 0;
-        for (int i = 0; i < n; ++i)
-            if (const uintptr_t g = GlobalOfVtable(vts[i])) { const int before = g_tableN; AddTable(g, ""); added += g_tableN - before; }
-        LOG("[table] sweep of manager vtables: %d candidates, %d more tables", n, added);
+        int hits = 0, managers = 0;
+        mem::FindIf(kSig_ManagerSetter3840, CollectSetter, &hits);
+        const int before = g_tableN;
+        for (int i = 0; i < g_setterGlobalN; ++i)
+        {
+            uintptr_t table = 0;
+            if (!ManagerAt(g_setterGlobals[i], &table)) continue;
+            ++managers;
+            AddTable(g_setterGlobals[i], "");
+        }
+        LOG("[table] sweep of manager setters: %d setters, %d globals, %d hold a table manager now, %d more tables",
+            hits, g_setterGlobalN, managers, g_tableN - before);
+    }
+
+    static int InvTypeGlobalFromSetters(uintptr_t* global, uint32_t* count)
+    {
+        for (int i = 0; i < g_setterGlobalN; ++i)
+        {
+            uintptr_t table = 0; uint32_t c = 0;
+            if (!ManagerAt(g_setterGlobals[i], &table) || !TblCount(table, &c) || !IsInvTypeTable(g_setterGlobals[i], c)) continue;
+            *global = g_setterGlobals[i]; *count = c;
+            break;
+        }
+        return g_setterGlobalN;
     }
 
     int EnumTables(const TableRef** out)
@@ -1902,11 +1952,10 @@ namespace ml::game
                     const uintptr_t g = o.named ? GlobalFromManager(o.rtti, o.name) : GlobalFromManager(o.rtti);
                     if (g && AddTable(g, o.name) && !o.named) haveInventory = true;
                 }
-                // Exe 1.0.0.3999: every static table's manager is a vtable whose
-                // slots 5 and 6 are one shared function and whose slot 2 is a
-                // `mov [rip+global], rcx; ret`. Take them all, unnamed, so the
-                // inventory-type table is found by its contents the way
-                // InvTypeTableGlobal does.
+                // Exe 1.0.0.3999: every static table's manager has a
+                // `mov [rip+global], rcx; ret` in slot 2 of its vtable. Take
+                // them all, unnamed, so the inventory-type table is found by
+                // its contents the way InvTypeTableGlobal does.
                 if (!haveInventory) SweepManagers();
             }
             else if (g_table3663)
