@@ -34,6 +34,14 @@ namespace ml::farhook
     // to, or 0 when the entry is not one.
     uintptr_t AbsJumpTarget(uintptr_t target);
 
+    // For an entry whose `jmp rel32` goes to a relay in memory another mod
+    // allocated, which is how MinHook hooks: the address that relay jumps on
+    // to, or 0 when it is not an absolute jump or sits inside a loaded module.
+    // InstallOverAbsJump on the relay then stacks without touching the entry.
+    // InstallOverJump sends the entry through padding in the game image, and
+    // DesertLink True Flight refuses any function whose jump lands there.
+    uintptr_t RelayTarget(uintptr_t relay);
+
     // For one call instruction rather than a whole function: `site` is an E8
     // call rel32 in the game's code. A fourteen-byte relay to the detour goes
     // into int3 padding in reach, the same as InstallOverJump, and only the

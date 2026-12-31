@@ -20,6 +20,7 @@
 #include "core/settings.h"
 #include "loot/breakjudge.h"
 #include "loot/discardlayout.h"
+#include "loot/farhook.h"
 #include "loot/itemlog_merge.h"
 #include "loot/puzzlesafe.h"
 #include "loot/scanretry.h"
@@ -631,6 +632,55 @@ static void PuzzleSafes()
     Check(!PuzzleSafe(nullptr), "no prefab is not a safe");
 }
 
+// Issue #239: stacking on another mod's MinHook detour changes the address in
+// its relay and leaves the game function's entry alone, because True Flight
+// refuses a movement tick whose jump lands inside the game image.
+typedef int (*FnInt)(int);
+static FnInt g_relayOrig = nullptr;
+static int RelayTheirs(int v) { return v + 1; }
+static int RelayOurs(int v) { return g_relayOrig(v) * 10; }
+
+static void PutAbsJump(unsigned char* at, uintptr_t to)
+{
+    const unsigned char head[6] = { 0xFF, 0x25, 0, 0, 0, 0 };
+    memcpy(at, head, 6);
+    memcpy(at + 6, &to, 8);
+}
+
+static void RelayStack()
+{
+    using namespace farhook;
+    auto* page = static_cast<unsigned char*>(VirtualAlloc(nullptr, 4096, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
+    Check(page != nullptr, "a page for the relay");
+    if (!page) return;
+    unsigned char* relay = page + 256;
+    page[0] = 0xE9;
+    const int32_t rel = static_cast<int32_t>(relay - (page + 5));
+    memcpy(page + 1, &rel, 4);
+    memset(page + 5, 0x90, 27);
+    PutAbsJump(relay, reinterpret_cast<uintptr_t>(&RelayTheirs));
+    unsigned char before[32];
+    memcpy(before, page, 32);
+    const FnInt fn = reinterpret_cast<FnInt>(page);
+    Check(fn(4) == 5, "the other mod's detour runs before ours goes in");
+
+    Check(RelayTarget(reinterpret_cast<uintptr_t>(relay)) == reinterpret_cast<uintptr_t>(&RelayTheirs), "the relay names their detour");
+    Check(RelayTarget(reinterpret_cast<uintptr_t>(page + 5)) == 0, "code that is not a jump is not a relay");
+    Check(RelayTarget(0) == 0, "no address is not a relay");
+    static unsigned char s_inModule[16];
+    PutAbsJump(s_inModule, reinterpret_cast<uintptr_t>(&RelayTheirs));
+    Check(AbsJumpTarget(reinterpret_cast<uintptr_t>(s_inModule)) != 0, "the module's bytes do read as a jump");
+    Check(RelayTarget(reinterpret_cast<uintptr_t>(s_inModule)) == 0, "a jump inside a loaded module is left alone");
+
+    char why[96];
+    Check(InstallOverAbsJump("test", reinterpret_cast<uintptr_t>(relay), reinterpret_cast<void*>(&RelayOurs),
+                             reinterpret_cast<void**>(&g_relayOrig), why, sizeof why), "ours goes into the relay");
+    Check(memcmp(before, page, 32) == 0, "the entry is byte for byte what the other mod wrote");
+    Check(fn(4) == 50, "ours runs and then theirs");
+    RemoveAll();
+    Check(fn(4) == 5, "taking ours out leaves theirs running");
+}
+
 int main()
 {
     wchar_t tmp[MAX_PATH] = {};
@@ -645,6 +695,7 @@ int main()
     DiscardLayout();
     ItemLogGrouping();
     PuzzleSafes();
+    RelayStack();
     Respawns();
     SeaMounts();
     ProtectedTags();

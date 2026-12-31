@@ -891,18 +891,37 @@ namespace ml::loot::hooks
         // would refuse it as a relative branch, and its twelve-byte patch
         // would land on the spot that mod's own trampoline jumps back to.
         // MinHook is no way out: it needs a page within 1 GB of the target and
-        // there is none near this image. So the jump is redirected through a
-        // relay in the image's own padding, and ours then calls theirs.
+        // there is none near this image. So ours goes in behind the jump and
+        // then calls theirs.
         uint8_t first = 0;
         if (mem::Read8(target, &first) && first == 0xE9 && !mem::InImage(mem::RipAt(target, 5)))
         {
             char why[96];
+            // MinHook's jump goes to a relay holding the detour's address.
+            // Swapping that address leaves the entry as the other mod wrote
+            // it, which matters to a third mod that checks the function:
+            // DesertLink True Flight follows the jump and refuses to fly when
+            // it lands inside the game image, where the padding relay below
+            // puts it (KnightBlade2's logs, issue #239).
+            const uintptr_t relay = mem::RipAt(target, 5);
+            if (const uintptr_t theirs = farhook::RelayTarget(relay); theirs && !mem::InImage(theirs))
+            {
+                if (farhook::InstallOverAbsJump(what, relay, detour, original, why, sizeof why))
+                {
+                    LOG("[hook] %s hooked at +0x%llX, inside the other mod's relay, so the jump on its entry is unchanged "
+                        "(relay %p, theirs %p)", what, static_cast<unsigned long long>(mem::Rva(target)),
+                        reinterpret_cast<void*>(relay), reinterpret_cast<void*>(theirs));
+                    NoteFreeze();
+                    return true;
+                }
+                LOG("[hook] %s: the other mod's relay could not be changed (%s), so the jump on the entry is redirected instead", what, why);
+            }
             if (!farhook::InstallOverJump(what, target, detour, original, why, sizeof why))
             {
                 LOG_ERR("[hook] %s: could not stack on the other mod's jump: %s", what, why);
                 return false;
             }
-            LOG("[hook] %s hooked at +0x%llX, stacked on another mod's jump", what, static_cast<unsigned long long>(mem::Rva(target)));
+            LOG("[hook] %s hooked at +0x%llX, stacked on another mod's jump through padding in the game image", what, static_cast<unsigned long long>(mem::Rva(target)));
             NoteFreeze();
             return true;
         }

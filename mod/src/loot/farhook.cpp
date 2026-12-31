@@ -308,6 +308,16 @@ namespace ml::farhook
         __except (EXCEPTION_EXECUTE_HANDLER) { return 0; }
     }
 
+    uintptr_t RelayTarget(uintptr_t relay)
+    {
+        // Memory of a loaded module is that module's code, not a relay, so
+        // only an allocation counts.
+        MEMORY_BASIC_INFORMATION mi;
+        if (!relay || !VirtualQuery(reinterpret_cast<const void*>(relay), &mi, sizeof mi)) return 0;
+        if (mi.State != MEM_COMMIT || mi.Type == MEM_IMAGE) return 0;
+        return AbsJumpTarget(relay);
+    }
+
     bool InstallOverAbsJump(const char* name, uintptr_t target, void* detour, void** original, char* why, unsigned whyLen)
     {
         Held held;

@@ -146,8 +146,10 @@ add_executable(ml_tests EXCLUDE_FROM_ALL
     src/core/itemdb.cpp
     src/core/creaturedb.cpp
     src/core/rules.cpp
+    src/loot/farhook.cpp
 )
-target_include_directories(ml_tests PRIVATE src)
+target_include_directories(ml_tests PRIVATE src ${minhook_SOURCE_DIR}/src/hde)
+target_link_libraries(ml_tests PRIVATE minhook ntdll)
 target_compile_definitions(ml_tests PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX _CRT_SECURE_NO_WARNINGS)
 target_compile_options(ml_tests PRIVATE /utf-8 /W3)
 add_custom_command(TARGET ml_tests POST_BUILD
