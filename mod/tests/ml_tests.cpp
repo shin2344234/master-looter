@@ -435,7 +435,7 @@ static void AlwaysOverSwitch()
     Check(quest == 0, "no quest item ever lifts a switch");
 }
 
-// Game 2.05.00: 8,379 rows, our 7,068 base rows in place and the 1,311
+// Game 2.07.02: 8,369 rows, our 7,073 base rows in place and the 1,296
 // DLC-only items after them, where the shipped table gives them no row. The
 // live table is laid out the same way here, with one base row unreadable.
 static void LiveRows()
@@ -450,13 +450,13 @@ static void LiveRows()
     }
     const size_t base = keys.size();
     printf("      %zu base rows, %zu DLC-only items\n", base, dlc.size());
-    Check(base == 7068 && dlc.size() == 1311, "the shipped table has 7,068 base rows and 1,311 DLC-only items");
+    Check(base == 7073 && dlc.size() == 1296, "the shipped table has 7,073 base rows and 1,296 DLC-only items");
     const Item* hidden = ItemDb::ByRow(5);
     keys[5].clear();
     for (const Item* it : dlc) keys.push_back(it->stringKey);
     Check(ItemDb::ByRow(static_cast<int>(base)) == nullptr, "before the live rows, the first DLC row names nothing");
     const ItemDb::LiveRows lr = ItemDb::SetLiveRows(keys);
-    Check(lr.readable == 8378 && lr.sameRow == 7067 && lr.byKey == 1311 && lr.unknown == 0, "every readable row is found, the DLC ones by key");
+    Check(lr.readable == 8368 && lr.sameRow == 7072 && lr.byKey == 1296 && lr.unknown == 0, "every readable row is found, the DLC ones by key");
     bool all = true;
     for (size_t i = 0; i < dlc.size(); ++i)
     {
