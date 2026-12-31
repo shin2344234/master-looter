@@ -18,6 +18,7 @@
 #include "../hooks/dx12_hook.h"
 #include "../loot/engine.h"
 #include "../version.h"
+#include "../integrations/cmm/cmm_integration.h"
 
 namespace ml::Mod
 {
@@ -733,6 +734,7 @@ namespace ml::Mod
 
         Settings::Load();
         Text::Load(Settings::Get().language.c_str());
+        CmmIntegration::Initialize();   // Registers with CMM when CrimsonModMenu.asi is loaded
 
         if (MH_Initialize() != MH_OK)
         {
@@ -941,6 +943,7 @@ namespace ml::Mod
         if (!g_initialized)
             return;
         g_initialized = false;
+        CmmIntegration::Shutdown();   // Unregister from CMM if registered
         LogSelfCheckFaults("this session");
         if (terminating)
         {
