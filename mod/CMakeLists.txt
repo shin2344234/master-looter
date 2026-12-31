@@ -71,6 +71,7 @@ add_library(MasterLooter SHARED
     src/loot/hooks.cpp
     src/loot/engine.cpp
     src/loot/farhook.cpp
+    src/integrations/cmm/cmm_integration.cpp
     src/resources.rc
 )
 
@@ -80,7 +81,10 @@ file(GLOB ML_LANG_FILES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/data/MasterLooter
 set_source_files_properties(src/resources.rc PROPERTIES OBJECT_DEPENDS
     "${CMAKE_SOURCE_DIR}/data/MasterLooter.items.tsv;${CMAKE_SOURCE_DIR}/data/MasterLooter.creatures.tsv;${CMAKE_SOURCE_DIR}/data/MasterLooter.nodes.tsv;${CMAKE_SOURCE_DIR}/data/MasterLooter.inimeta;${ML_LANG_FILES}")
 
-target_include_directories(MasterLooter PRIVATE src ${minhook_SOURCE_DIR}/src/hde)
+# The last include path provides the Crimson Mod Menu SDK headers
+# (crimson_mod_menu_api.h, crimson_mod_menu.hpp) used by
+# src/integrations/cmm/cmm_integration.cpp.
+target_include_directories(MasterLooter PRIVATE src ${minhook_SOURCE_DIR}/src/hde "${CMAKE_CURRENT_SOURCE_DIR}/include/cmm")
 target_link_libraries(MasterLooter PRIVATE imgui minhook d3d12 dxgi dwmapi imm32 xinput9_1_0 ntdll)
 target_compile_definitions(MasterLooter PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX _CRT_SECURE_NO_WARNINGS)
 
@@ -89,6 +93,7 @@ target_compile_definitions(MasterLooter PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX _CR
 # does not depend on somebody editing a file on the machine under test.
 #   cmake -DML_FORCE_NO_WRAP=ON ...
 option(ML_FORCE_NO_WRAP "Force the swapchain wrapper off (test builds only)" OFF)
+
 set(ML_BUILD_TAG "" CACHE STRING "Suffix the plugin reports itself with, e.g. -equipcheck (test builds only)")
 if(NOT ML_BUILD_TAG STREQUAL "")
     if(NOT ML_BUILD_TAG MATCHES "^-[A-Za-z0-9][A-Za-z0-9._-]*$")
