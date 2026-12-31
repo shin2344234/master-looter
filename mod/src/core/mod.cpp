@@ -11,6 +11,7 @@
 #include "nodedb.h"
 #include "itemdb.h"
 #include "log.h"
+#include "faultregs.h"
 #include "paths.h"
 #include "settings.h"
 #include "state.h"
@@ -396,6 +397,18 @@ namespace ml::Mod
         return 0;
     }
 
+    // A stack overflow leaves too little stack for the buffers, and it gets a
+    // dump of its own.
+    static void LogRegisters(const char* tag, const EXCEPTION_POINTERS* xp)
+    {
+        if (!xp->ContextRecord || xp->ExceptionRecord->ExceptionCode == EXCEPTION_STACK_OVERFLOW) return;
+        char text[1700];
+        fault::FormatRegisters(*xp->ContextRecord, text, sizeof text);
+        LOG_ERR("[%s] registers: %s", tag, text);
+        fault::FormatPointed(*xp->ContextRecord, text, sizeof text);
+        LOG_ERR("[%s] memory they point at: %s", tag, text[0] ? text : "none of it readable");
+    }
+
     // A vectored handler, because the top-level filter did not fire.
     //
     // SetUnhandledExceptionFilter has one global slot. The game installs its
@@ -541,6 +554,7 @@ namespace ml::Mod
             LOG_ERR("[fault] first chance 0x%08X at %p (%s+0x%llX) thread %lu%s",
                     c, er->ExceptionAddress, mod, off,
                     static_cast<unsigned long>(GetCurrentThreadId()), access);
+            LogRegisters("fault", xp);
             // Where it faulted without what we were doing has never been enough
             // to answer a crash report. Issue #59 turns entirely on whether a
             // teleport another mod drove was noticed here at all, and that is
@@ -592,6 +606,7 @@ namespace ml::Mod
             LOG_ERR("[crash] unhandled 0x%08X at %p (%s+0x%llX) on thread %lu%s",
                     er->ExceptionCode, at, mod, off,
                     static_cast<unsigned long>(GetCurrentThreadId()), access);
+            LogRegisters("crash", xp);
 
             // Whose thread it is matters as much as where it faulted. Ours are
             // the scan worker and anything the overlay runs on; everything else

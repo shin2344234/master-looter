@@ -17,6 +17,7 @@
 #include "core/itemdb.h"
 #include "core/paths.h"
 #include "core/rules.h"
+#include "core/faultregs.h"
 #include "core/settings.h"
 #include "loot/breakjudge.h"
 #include "loot/discardlayout.h"
@@ -692,6 +693,29 @@ static void RelayStack()
     Check(fn(4) == 5, "taking ours out leaves theirs running");
 }
 
+// Issue #256: a fault line carries the registers and what they point at.
+static void FaultRegisters()
+{
+    CONTEXT c{};
+    c.Rax = 1; c.Rdi = 0x29; c.R15 = 0xFFFFFFFFFFFFFFFFull;
+    uint8_t mem[32] = {}; mem[0] = 0xAB; mem[31] = 0xCD;
+    c.Rbx = reinterpret_cast<uint64_t>(mem);
+    c.R8 = 0x20000000000ull;   // plausible and not mapped
+    char out[1700];
+    fault::FormatRegisters(c, out, sizeof out);
+    Check(!strncmp(out, "rax 1 rbx ", 10) && strstr(out, " rdi 29 ") && strstr(out, " r15 FFFFFFFFFFFFFFFF"), out);
+    fault::FormatPointed(c, out, sizeof out);
+    Check(!strcmp(out, "rbx AB00000000000000 0000000000000000 0000000000000000 00000000000000CD"), out);
+    c.Rax = c.Rcx = c.Rdx = c.Rsi = c.Rdi = c.Rbp = c.Rsp = c.Rbx;
+    c.R8 = c.R9 = c.R10 = c.R11 = c.R12 = c.R13 = c.R14 = c.R15 = c.Rbx;
+    fault::FormatPointed(c, out, sizeof out);
+    Check(strstr(out, " | r15 AB") && strlen(out) < sizeof out - 1, "all sixteen fit on the line");
+    char small[40];
+    fault::FormatRegisters(c, small, sizeof small);
+    fault::FormatPointed(c, small, sizeof small);
+    Check(small[0] == 0, "a short buffer is not overrun");
+}
+
 int main()
 {
     wchar_t tmp[MAX_PATH] = {};
@@ -707,6 +731,7 @@ int main()
     ItemLogGrouping();
     PuzzleSafes();
     RelayStack();
+    FaultRegisters();
     Respawns();
     SeaMounts();
     ProtectedTags();
